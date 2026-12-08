@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoPCE — 20-Year Geothermal Physics in 0.18 Seconds</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --surface-soft: #fafafa;
+      --ink: #1d1d1f;
+      --ink-secondary: #424245;
+      --muted: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+      --blue-tint: #eef6ff;
+      --teal: #0d9488;
+      --teal-tint: #f0fdfa;
+      --green: #15803d;
+      --green-tint: #f0fdf4;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.07);
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    /* Sticky Apple-style translucent header */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 22px;
+    }
+    .pill-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .hero h1 {
+      margin: 0 auto 18px;
+      max-width: 18ch;
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+    .hero-sub {
+      margin: 0 auto 30px;
+      max-width: 64ch;
+      font-size: clamp(16.5px, 2vw, 19.5px);
+      color: var(--muted);
+      font-weight: 400;
+      line-height: 1.55;
+    }
+    .hero-zh {
+      margin: -14px auto 22px;
+      max-width: 62ch;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+    }
+    .hero-authors {
+      margin: 0 auto 28px;
+      max-width: 72ch;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+    .hero-affils {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .team-box {
+      margin-top: 20px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+    .team-box strong { color: var(--ink); }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 46px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 113, 227, 0.24);
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: #ececef;
+      transform: translateY(-1px);
+    }
+
+    /* Metric strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      text-align: left;
+    }
+    .metric-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+    .metric-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .metric-label {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .metric-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Section headers */
+    section { padding: 56px 0; }
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+    }
+    .section-desc {
+      margin: 0;
+      max-width: 64ch;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* 3-card core takeaway */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .card-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .tag-blue { background: var(--blue-tint); color: var(--blue); }
+    .tag-teal { background: var(--teal-tint); color: var(--teal); }
+    .tag-green { background: var(--green-tint); color: var(--green); }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 19.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .card p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+    .card .zh-note {
+      margin: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Architecture flow strip */
+    .flow-shell {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      overflow-x: auto;
+    }
+    .flow-shell svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+    }
+    @keyframes dashMove { to { stroke-dashoffset: -24; } }
+    .flow-dash {
+      stroke-dasharray: 6 6;
+      animation: dashMove 1.4s linear infinite;
+    }
+
+    /* Interactive gallery */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .fig-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .fig-card.hidden { display: none; }
+    .fig-card.featured { grid-column: 1 / -1; }
+    .fig-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .fig-media {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fig-media img {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .fig-body {
+      padding: 20px 24px 22px;
+    }
+    .fig-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .fig-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .fig-caption {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Code & Citation */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .panel-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .panel-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .copy-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--blue); color: var(--blue); }
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* Lightbox modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-card {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 1040px;
+      width: 100%;
+      max-height: 92vh;
+      overflow: auto;
+      padding: 22px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .lightbox-close {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lightbox-img {
+      width: 100%;
+      height: auto;
+      max-height: 68vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .metrics-strip, .cards-3, .gallery-grid, .split-2 {
+        grid-template-columns: 1fr;
+      }
+      .fig-card.featured { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-dash { animation: none; }
+      .card, .fig-card, .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span>GeoPCE</a>
+      <nav class="nav-links">
+        <a href="#takeaways">Core Ideas</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#gallery">Figures (1–6)</a>
+        <a href="#reproduce">Code &amp; Cite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="pill"><span class="pill-live"></span>Open-Science Research Showcase · Lifecycle Geothermal AI</div>
+      <h1>20 years of underground physics, solved in 0.18 seconds.</h1>
+      <p class="hero-sub">
+        GeoPCE pairs a fast physics-coupled AI simulator with a safety-buffered well controller—turning slow 3D reservoir runs into 0.18-second, zero-violation decisions over a field’s full 20-year life.
+      </p>
+      <p class="hero-zh">
+        <strong>一句话读懂 GeoPCE：</strong>把传统要算几分钟到几小时的三维地热模拟器压缩到 <strong>0.18 秒</strong>，再配上守住安全红线的智能调水控制器——易窜流的地层主动分流护井，本来就稳的地层绝不瞎折腾。
+      </p>
+      <div class="hero-authors">
+        <div><strong>Yongan Zhang</strong><sup>1,2</sup> &middot; <strong>Junwei Zhang</strong><sup>3</sup> &middot; <strong>Yizheng Li</strong><sup>1,2,*</sup> &middot; <strong>Zhiling Guo</strong><sup>1,*</sup> &middot; <strong>Yuntian Chen</strong><sup>2,*</sup> &middot; <strong>Zhangxing Chen</strong><sup>2,*</sup></div>
+        <div class="hero-affils"><sup>1</sup>The Hong Kong Polytechnic University (PolyU) &nbsp;&middot;&nbsp; <sup>2</sup>Eastern Institute of Technology (EIT) &nbsp;&middot;&nbsp; <sup>3</sup>University of Chinese Academy of Sciences (UCAS) &nbsp;&middot;&nbsp; <sup>*</sup>Corresponding authors</div>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#gallery">Explore Visual Results (Figs. 1–6) &rarr;</a>
+        <a class="btn btn-secondary" href="../README.md">GitHub Portal README</a>
+        <a class="btn btn-secondary" href="#reproduce">Quick-Start &amp; Citation</a>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-val">&gt;1,100&times;</div>
+          <div class="metric-label">Faster 20-Year Inference</div>
+          <div class="metric-sub">~0.18 s on GPU vs. 206 s in open-DARTS</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">115 Blind</div>
+          <div class="metric-label">Unseen 3D Reservoirs</div>
+          <div class="metric-sub">Strict geological fingerprint split</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">10,000</div>
+          <div class="metric-label">Well Schedules Screened</div>
+          <div class="metric-sub">5,000 plans per contrasting reservoir</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">30 / 30</div>
+          <div class="metric-label">Zero-Violation Safety</div>
+          <div class="metric-sub">100% verified by full-physics DARTS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 CORE TAKEAWAYS -->
+    <section id="takeaways">
+      <div class="section-head">
+        <div class="kicker">Why GeoPCE Matters</div>
+        <h2 class="section-title">Three simple ideas behind the breakthrough</h2>
+        <p class="section-desc">No jargon walls—here is what GeoPCE fixes compared with conventional geothermal simulators and black-box AI surrogates.</p>
+      </div>
+
+      <div class="cards-3">
+        <article class="card">
+          <span class="card-tag tag-blue">01 · Coupled Physics</span>
+          <h3>Pressure steers heat, just like real rock</h3>
+          <p>Previous AI models predicted pressure and temperature separately. GeoPCE feeds Darcy water flow straight into heat prediction and enforces global water balance (+0.21% weights)—cutting overall, near-well, and late-year heat errors by 4.1%, 5.2%, and 3.9%, mass/energy residuals by 19.9% and 16.1%, and restoring 100% strategy ranking accuracy.</p>
+          <p class="zh-note">把“水往哪流”直接送进“热怎么传”，再加全场水量守恒校正，全域/近井/后期温度误差分别降 4.1%/5.2%/3.9%，质量与能量误差降 19.9%/16.1%，方案排序一致率恢复 100%。</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag tag-teal">02 · Smart Autopilot</span>
+          <h3>Knows when to adjust—and when to leave well alone</h3>
+          <p>In channel-prone Reservoir 1 (Case 0675), the GeoPCE Agent rebalances injectors across up to 76 of 80 well-years to cut worst-well cooling by 19.3% (3.27 &deg;C &rarr; 2.64 &deg;C). In steady Reservoir 2 (Case 0062), it makes 0 needless changes over 40 well-years to hit 4.30 $/MWh lowest heating cost (vs. 24.03 $/MWh static power cost).</p>
+          <p class="zh-note">易水窜储层主动动态调水护井（温降 −19.3%）；稳态热缓冲储层保持“零多余动作”并取得 4.30 $/MWh 最低核验供热成本。</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag tag-green">03 · Calibrated Safety</span>
+          <h3>Zero boundary cheating in full-physics replay</h3>
+          <p>Raw AI optimizers often gamble near engineering limits and fail in real simulators. GeoPCE learns a safety cushion from 123 validation reservoirs (+5.73 &deg;C drawdown, +0.77 MPa pressure), keeping 30 out of 30 full-physics open-DARTS runs cleanly inside 10 &deg;C and 35 MPa redlines.</p>
+          <p class="zh-note">用 123 个验证油藏标定安全余量（+5.73 &deg;C、+0.77 MPa），堵住 AI 踩红线冒进；30 条 20 年全物理复算 100% 零越界。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="workflow">
+      <div class="section-head">
+        <div class="kicker">Architecture At a Glance</div>
+        <h2 class="section-title">How GeoPCE turns rock maps into safe 20-year control</h2>
+      </div>
+      <div class="flow-shell">
+        <svg viewBox="0 0 920 132" role="img" aria-label="GeoPCE end-to-end workflow diagram">
+          <defs>
+            <linearGradient id="gBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#eef6ff" />
+              <stop offset="100%" stop-color="#f0fdfa" />
+            </linearGradient>
+          </defs>
+          <rect x="8" y="20" width="185" height="92" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5" />
+          <text x="100" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">1. Reservoir Inputs</text>
+          <text x="100" y="75" text-anchor="middle" font-size="11.5" fill="#6e6e73">3D Rock Permeability</text>
+          <text x="100" y="93" text-anchor="middle" font-size="11.5" fill="#6e6e73">&amp; Multi-Well Layout</text>
+
+          <line x1="193" y1="66" x2="236" y2="66" stroke="#0071e3" stroke-width="2.2" class="flow-dash" />
+          <polygon points="236,61 246,66 236,71" fill="#0071e3" />
+
+          <rect x="248" y="14" width="215" height="104" rx="16" fill="url(#gBlue)" stroke="#0071e3" stroke-width="1.6" />
+          <text x="355" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">2. Coupled Neural AI</text>
+          <text x="355" y="70" text-anchor="middle" font-size="11.5" fill="#0071e3">Pressure &rarr; Darcy Flow &rarr; Heat</text>
+          <text x="355" y="90" text-anchor="middle" font-size="11.5" fill="#424245">20 Years Predicted in ~0.18 s</text>
+
+          <line x1="463" y1="66" x2="506" y2="66" stroke="#0d9488" stroke-width="2.2" class="flow-dash" />
+          <polygon points="506,61 516,66 506,71" fill="#0d9488" />
+
+          <rect x="518" y="14" width="180" height="104" rx="16" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" />
+          <text x="608" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">3. Flow &amp; Safety</text>
+          <text x="608" y="70" text-anchor="middle" font-size="11.5" fill="#0f766e">Mass-Balance Projection</text>
+          <text x="608" y="90" text-anchor="middle" font-size="11.5" fill="#424245">+ Calibrated Safety Margin</text>
+
+          <line x1="698" y1="66" x2="740" y2="66" stroke="#1d1d1f" stroke-width="2.2" class="flow-dash" />
+          <polygon points="740,61 750,66 740,71" fill="#1d1d1f" />
+
+          <rect x="752" y="20" width="160" height="92" rx="16" fill="#1d1d1f" />
+          <text x="832" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4. Smart Control</text>
+          <text x="832" y="75" text-anchor="middle" font-size="11.5" fill="#a1a1a6">Well-by-Well Rates</text>
+          <text x="832" y="93" text-anchor="middle" font-size="11.5" fill="#6ee7b7">30/30 DARTS Safe</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FIGURE GALLERY -->
+    <section id="gallery">
+      <div class="section-head">
+        <div class="kicker">Visual Evidence (Figs. 1–6)</div>
+        <h2 class="section-title">Interactive figure gallery</h2>
+        <p class="section-desc">Filter by theme or click any figure to inspect it full-screen.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Figure category filter">
+        <button class="filter-btn active" data-filter="all">All Figures (6)</button>
+        <button class="filter-btn" data-filter="arch">Architecture (Fig. 1)</button>
+        <button class="filter-btn" data-filter="physics">Blind Physics (Figs. 2–3)</button>
+        <button class="filter-btn" data-filter="control">Control &amp; Economics (Figs. 4–6)</button>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="fig-card featured" data-cat="arch" data-title="Fig. 1 | End-to-End GeoPCE Architecture" data-desc="4-step closed loop uniting 3D geological maps, pressure-steered heat AI, water-balance flow projection, and safety-buffered multi-well control.">
+          <div class="fig-media"><img src="../figures/final/fig1.png" alt="Fig. 1 GeoPCE Architecture" loading="lazy" /></div>
+          <div class="fig-body">
+            <div class="fig-kicker">Fig. 1 · Architecture</div>
+            <h3 class="fig-title">From 3D Rock Maps to Closed-Loop Well Control</h3>
+            <p class="fig-caption">How GeoPCE links underground water flow, mass balance, and safety-checked well decisions into one fast 0.18 s loop.</p>
+          </div>
+        </article>
+
+        <article class="fig-card" data-cat="physics" data-title="Fig. 2 | 3D Underground Temperature &amp; Pressure Fields" data-desc="Year-10 and Year-20 snapshots across three unseen reservoirs (Cases 0516, 0539, 0062). GeoPCE tracks uneven cold plumes accurately and cuts inter-well pressure error by up to 25.4%.">
+          <div class="fig-media"><img src="../figures/final/fig2.png" alt="Fig. 2 3D Spatiotemporal Fields" loading="lazy" /></div>
+          <div class="fig-body">
+            <div class="fig-kicker">Fig. 2 · 3D Field Accuracy</div>
+            <h3 class="fig-title">Tracking Cold Plumes in Unseen 3D Reservoirs</h3>
+            <p class="fig-caption">Captures uneven cold-water fronts at Years 10 and 20 while cutting inter-well pressure error by up to 25.4% over decoupled baselines.</p>
+          </div>
+        </article>
+
+        <article class="fig-card" data-cat="physics" data-title="Fig. 3 | 115-Reservoir Blind Benchmark &amp; Conservation" data-desc="Across 115 unseen reservoirs, GeoPCE holds 1.50% mean temperature error and 0.40% pressure error, cutting overall, near-well, and late-year temperature errors by 4.1%, 5.2%, and 3.9% and mass/energy conservation residuals by 19.9% and 16.1%.">
+          <div class="fig-media"><img src="../figures/final/fig3.png" alt="Fig. 3 115-Case Blind Benchmark" loading="lazy" /></div>
+          <div class="fig-body">
+            <div class="fig-kicker">Fig. 3 · Blind Generalization</div>
+            <h3 class="fig-title">Consistent Gains Across 115 Held-Out Reservoirs</h3>
+            <p class="fig-caption">Keeps 1.50% temperature error (−4.1% overall, −5.2% near-well, −3.9% late-year) and cuts mass and energy conservation residuals by 19.9% and 16.1%.</p>
+          </div>
+        </article>
+
+        <article class="fig-card" data-cat="control" data-title="Fig. 4 | Dynamic Well Reallocation vs. Principled Restraint" data-desc="Full-physics open-DARTS verification on two contrasting blind formations: channel-prone Reservoir 1 (Case 0675) sees up to 76 of 80 well-years dynamically reallocated to cut worst-well cooling by 19.3% (3.27 °C to 2.64 °C); steady Reservoir 2 (Case 0062) shows 0 of 40 well-year deviations from optimal 3-stage control.">
+          <div class="fig-media"><img src="../figures/final/fig4.png" alt="Fig. 4 Subsurface Flow Redistribution" loading="lazy" /></div>
+          <div class="fig-body">
+            <div class="fig-kicker">Fig. 4 · Control Behavior</div>
+            <h3 class="fig-title">Active Protection vs. Principled Restraint</h3>
+            <p class="fig-caption">In channel-prone Reservoir 1, the Agent rebalances wells to keep the producer 19.3% warmer; in steady Reservoir 2, it leaves optimal staged schedules untouched.</p>
+          </div>
+        </article>
+
+        <article class="fig-card" data-cat="control" data-title="Fig. 5 | 10,000-Scheme Energy &amp; Pumping Trade-Offs" data-desc="Evaluates 5,000 static well schedules per reservoir. Pushing injection pressure boosts raw heat steadily, yet net electricity peaks and declines in tighter rock as rising cold-water viscosity pumping drag grows.">
+          <div class="fig-media"><img src="../figures/final/fig5.png" alt="Fig. 5 Energy Output and Pumping Ratio" loading="lazy" /></div>
+          <div class="fig-body">
+            <div class="fig-kicker">Fig. 5 · Physics Trade-Offs</div>
+            <h3 class="fig-title">Why Pumping Harder Doesn’t Always Mean More Net Power</h3>
+            <p class="fig-caption">Across 10,000 screened plans, tighter rock suffers rising cold-water pumping losses that eventually eat into net electricity output.</p>
+          </div>
+        </article>
+
+        <article class="fig-card featured" data-cat="control" data-title="Fig. 6 | Lifecycle Cost Map &amp; 30 Full-Physics Audits" data-desc="Maps LCOH and LCOE across all 10,000 static plans (open diamonds mark 5,000-scheme static Pareto frontiers) alongside all 30 independent 20-year open-DARTS replays (optimal static triangles, 3-stage open circles, GeoPCE Agent squares). Every replay passes safety limits (30/30), reaching 4.30 $/MWh minimum LCOH (24.03 $/MWh static LCOE) and clearly contrasting front-loaded static vs. protective dynamic 20-year power NPV ($1.73M vs. $1.57M in Reservoir 1; $3.55M vs. $3.39M in Reservoir 2).">
+          <div class="fig-media"><img src="../figures/final/fig6.png" alt="Fig. 6 Cost Allocation and DARTS Audits" loading="lazy" /></div>
+          <div class="fig-body">
+            <div class="fig-kicker">Fig. 6 · 30/30 Verification</div>
+            <h3 class="fig-title">Cost-Allocation Landscape &amp; 100% Verified Safety</h3>
+            <p class="fig-caption">Plots 10,000 screened plans and Pareto diamonds against 30 open-DARTS replays (static triangles, 3-stage open circles, Agent squares)—confirming 30/30 safety compliance, 4.30 $/MWh lowest LCOH (24.03 $/MWh static LCOE), and clear 20-year power NPV vs. thermal-longevity trade-offs ($1.73M vs. $1.57M; $3.55M vs. $3.39M).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- REPRODUCE & CITE -->
+    <section id="reproduce">
+      <div class="section-head">
+        <div class="kicker">Open Science</div>
+        <h2 class="section-title">Quick-start verification &amp; citation</h2>
+        <p class="section-desc">Run our physics invariant checks and lifecycle benchmarks locally, or cite the staged manuscript.</p>
+      </div>
+
+      <div class="split-2">
+        <div class="panel-box">
+          <div class="panel-head">
+            <h3>Reproducibility Commands</h3>
+            <button class="copy-btn" data-copy="cmd-block">Copy</button>
+          </div>
+          <pre id="cmd-block"># 1. Verify physics &amp; lifecycle invariants
+OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python -m pytest -q \
+  tests/test_m2_invariants.py tests/test_v31.py tests/test_lifecycle.py
+
+# 2. Evaluate 115-case blind test suite
+OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python experiments/evaluate-m3-frozen.py
+
+# 3. Calibrate safety margins &amp; run lifecycle screening
+OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python experiments/calibrate-lifecycle.py
+OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python experiments/screen-lifecycle-static.py
+OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python experiments/run-lifecycle-policies.py
+
+# 4. Rebuild locked publication figures (Figs. 1–6)
+OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python scripts/build_fig1_final_pptx.py
+for n in 2 3 4 5 6; do
+  OMP_NUM_THREADS=1 PYTHONPATH=src:scripts .venv/bin/python scripts/clone_base_fig${n}.py --mode real
+done</pre>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-head">
+            <h3>BibTeX Citation</h3>
+            <button class="copy-btn" data-copy="bib-block">Copy</button>
+          </div>
+          <pre id="bib-block">@article{geopce2026lifecycle,
+  title   = {Thermo-Hydraulic Coupled Neural Operators and
+             State-Aware Dynamic Control for Lifecycle
+             Geothermal Reservoir Development},
+  author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and
+             Guo, Zhiling and Chen, Yuntian and Chen, Zhangxing},
+  journal = {Petroleum Science},
+  year    = {2026},
+  note    = {Submitted manuscript; DOI assigned upon publication},
+  url     = {https://github.com/YonganZhang/GeoPCE}
+}</pre>
+        </div>
+      </div>
+
+      <div class="team-box">
+        <div><strong>Authors &amp; Affiliations:</strong> Yongan Zhang (PolyU / EIT) &middot; Junwei Zhang (University of Chinese Academy of Sciences) &middot; Yizheng Li* (PolyU / EIT) &middot; Zhiling Guo* (PolyU) &middot; Yuntian Chen* (EIT) &middot; Zhangxing Chen* (EIT). <em>*Corresponding authors.</em></div>
+        <div style="margin-top:6px;"><strong>Funding:</strong> None — this research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>GeoPCE Open-Science Showcase &middot; PolyU &middot; UCAS &middot; EIT</span>
+      <span>Code &amp; Figures in <code>submission_kit/</code> &middot; Funding: None &middot; Plain-language open science</span>
+    </footer>
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lightbox-card">
+      <div class="lightbox-top">
+        <strong id="lb-title" style="font-size:16px;">Figure Preview</strong>
+        <button id="lb-close" class="lightbox-close">Close (Esc)</button>
+      </div>
+      <img id="lb-img" class="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Expanded figure preview" />
+      <p id="lb-desc" style="margin:12px 0 0; font-size:14px; color:#424245; line-height:1.55;"></p>
+    </div>
+  </div>
+
+  <script>
+    // Category filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const figCards = document.querySelectorAll('.fig-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.filter;
+        figCards.forEach((card) => {
+          const show = target === 'all' || card.dataset.cat === target;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    // Lightbox modal
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbClose = document.getElementById('lb-close');
+
+    figCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        lbImg.src = img.getAttribute('src');
+        lbImg.alt = img.getAttribute('alt');
+        lbTitle.textContent = card.dataset.title || '';
+        lbDesc.textContent = card.dataset.desc || '';
+        lb.classList.add('open');
+      });
+    });
+
+    function closeLightbox() { lb.classList.remove('open'); }
+    lbClose.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Copy buttons
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        } catch {
+          btn.textContent = 'Select manually';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

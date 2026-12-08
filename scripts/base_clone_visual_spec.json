@@ -1,0 +1,33 @@
+{
+  "stage": "mock verification",
+  "2": {
+    "reference_pixels": [787, 874],
+    "grid": "3 case bands of 3 rows by 6 columns",
+    "schema": {"cases": "3 entries, each with k and phi [36,36,14], temp, pressure and error [2,36,36,14], wells [n,2]", "depth,spacing,flow": "[3]"},
+    "layers": ["rock tiles and specification tables", "two years of temperature and pressure triplets", "orthographic cutaway, white frame, well symbols", "local vertical colorbars"]
+  },
+  "3": {
+    "reference_pixels": [799, 696],
+    "grid": "3 by 3 with nested time-series stacks",
+    "schema": {"curve,pred": "[13,20]", "bundle": "[2,1000,20]", "densities": "3 populations of 5000", "hist": "2 populations of 10000", "loss": "[4,101]"},
+    "layers": ["a–c actual and predicted trajectories with error fills", "d–e individual paths and pointwise quantiles", "f ridgeline KDE", "g–h histograms", "i training and validation traces"]
+  },
+  "4": {
+    "reference_pixels": [800, 376],
+    "grid": "2 reservoir bands, each 7 columns and 2 volume rows under a heading",
+    "schema": {"reservoirs": "2 groups of 6 scenario entries with the same volume schema as Figure 2"},
+    "layers": ["reservoir properties", "permeability and six strategy columns", "temperature and pressure rows", "white outlines and local vertical colorbars"]
+  },
+  "5": {
+    "reference_pixels": [799, 746],
+    "grid": "4 rows by 3 columns, right column approximately double width",
+    "schema": {"reservoirs": "2 groups with 1000 paired heat, power, drop class and eight metric values", "drop": "2 arrays of 1000 percentages"},
+    "layers": ["a–h filled and hatched Tukey boxes with means", "independent drop scale for e and g", "i–l five drop-class KDEs and aligned barcode rugs"]
+  },
+  "6": {
+    "reference_pixels": [798, 800],
+    "grid": "2 rows by 2 columns, left narrow with two stacked distributions, right nested scatter and broken zero strip",
+    "schema": {"pools": "2 entries, each with heat, power, shutdown, score, drop [1000] and jitter [2,1000]"},
+    "layers": ["left box and black square mean", "right KDE-width Sina cloud", "bubble area keyed to temperature drop", "shared discrete ten-step BoundaryNorm", "visible break and zero cluster", "top ten circled and ranked"]
+  }
+}
