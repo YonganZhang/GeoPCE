@@ -192,7 +192,8 @@ Evaluated as paired three-seed exponential moving average ensembles across **`11
 Run the self-contained offline CPU verification capsule (`23 / 23` unit & physics-conservation tests + blind smoke audit) with a single command:
 
 ```bash
-git clone https://github.com/YonganZhang/GeoPCE.git && cd GeoPCE/code_ocean_capsule && bash code/run
+git clone https://github.com/YonganZhang/GeoPCE.git && cd GeoPCE
+cd code_ocean_capsule && bash code/run
 ```
 
 Browse full schemas, cryptographic `SHA-256` manifests, and interactive portals via the **[Project Website](https://yonganzhang.github.io/GeoPCE/)**, **[Hugging Face Dataset](https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark)**, **[DATA_CARD.md](DATA_CARD.md)**, and **[REPRODUCE.md](REPRODUCE.md)**.
@@ -262,8 +263,10 @@ If you use **GeoPCE** or the **GeoPCE Geothermal Reservoir Benchmark** in your r
 
 ```bibtex
 @article{zhang2026geopce,
-  title   = {A physics-coupled neural operator agent for autonomous lifecycle geothermal resource development},
-  author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and Chen, Yuntian and Chen, Zhangxing},
+  title   = {A physics-coupled neural operator agent for autonomous lifecycle
+             geothermal resource development},
+  author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and
+             Chen, Yuntian and Chen, Zhangxing},
   journal = {Petroleum Science},
   year    = {2026},
   url     = {https://github.com/YonganZhang/GeoPCE}

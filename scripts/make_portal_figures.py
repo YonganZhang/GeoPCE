@@ -31,33 +31,10 @@ FONTS = ASSETS / "fonts"
 
 DATA = json.loads((ASSETS / "figure_data.json").read_text(encoding="utf-8"))
 
-SANS_B64 = base64.b64encode((FONTS / "plus-jakarta-sans-latin.woff2").read_bytes()).decode("ascii")
-MONO_B64 = base64.b64encode((FONTS / "jetbrains-mono-latin.woff2").read_bytes()).decode("ascii")
-GREEK_B64 = base64.b64encode((FONTS / "jetbrains-mono-greek.woff2").read_bytes()).decode("ascii")
-
-FONT_SANS = "'GeoSans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-FONT_MONO = "'GeoMono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Plus Jakarta Sans', Helvetica, Arial, sans-serif"
+FONT_MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
 
 THEME_CSS = f"""
-  @font-face {{
-    font-family: 'GeoSans';
-    src: url('data:font/woff2;base64,{SANS_B64}') format('woff2');
-    font-weight: 400 800;
-    font-style: normal;
-  }}
-  @font-face {{
-    font-family: 'GeoMono';
-    src: url('data:font/woff2;base64,{MONO_B64}') format('woff2');
-    font-weight: 400 700;
-    font-style: normal;
-  }}
-  @font-face {{
-    font-family: 'GeoMono';
-    src: url('data:font/woff2;base64,{GREEK_B64}') format('woff2');
-    font-weight: 400 700;
-    font-style: normal;
-    unicode-range: U+0370-03FF, U+2200-22FF;
-  }}
   :root {{
     --bg: #FCFBF7;
     --surface: #F4F1E8;
@@ -506,10 +483,10 @@ def build_logo_animated() -> str:
     out.append(pill(362, 57, 326, 26, "PHYSICS-COUPLED NEURAL OPERATOR AGENT", "blue", mono=True, fs=10.6))
     out.append(pill(698, 57, 198, 26, "~0.18 s / 20-YR 4D (>1,100×)", "amber", mono=True, fs=10.4))
 
-    # Crisp 1-line positioning descriptor
+    # Crisp 1-line positioning descriptor (sized cleanly for wide Linux DejaVu Sans fallback too)
     out.append(
-        '<text x="164" y="108" class="ink2" style="font-size: 12.8px; font-weight: 600">'
-        "Directed 3D Darcy Advection · Whole-Reservoir Pore-Volume Mass Closure · Safety-Calibrated Multi-Well Control</text>"
+        '<text x="164" y="108" class="ink2" style="font-size: 11.8px; font-weight: 600">'
+        "Directed 3D Darcy Advection · Pore-Volume Mass Closure · Safety-Calibrated Multi-Well Control</text>"
     )
 
     # Bottom live sprite telemetry strip
