@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 356" width="1160" height="356" role="img" aria-label="GeoPCE: Physics-coupled neural operator agent for autonomous lifecycle geothermal resource development">
+  <title>GeoPCE — Four-Dimensional Thermo-Hydraulic Forecasting and Breakthrough-Resistant Dynamic Control</title>
+  <defs>
+    <pattern id="warmDots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="var(--dot)"/>
+    </pattern>
+    <radialGradient id="rockWarmth" cx="50%" cy="50%" r="62%">
+      <stop offset="0%" stop-color="var(--halo-core)"/>
+      <stop offset="65%" stop-color="var(--rock-mid)"/>
+      <stop offset="100%" stop-color="var(--rock-edge)"/>
+    </radialGradient>
+  </defs>
+  <style>
+    :root {
+      --bg: #FCFBF7;
+      --panel: #F5F1E8;
+      --card: #FFFDF9;
+      --dot: #DCD4C0;
+      --line: #E4DECB;
+      --line-strong: #CFC7B2;
+      --ink: #1A1D24;
+      --ink-2: #3F4450;
+      --muted: #6A6F7C;
+      --blue: #1D4ED8;
+      --blue-soft: #EEF3FC;
+      --blue-border: #C3D4F6;
+      --crimson: #B91C1C;
+      --crimson-soft: #FCEEEF;
+      --crimson-border: #EFB9BC;
+      --teal: #0D9488;
+      --teal-soft: #EAF8F6;
+      --teal-border: #A9DFD9;
+      --rock-mid: #FAF3E3;
+      --rock-edge: #F2E9D5;
+      --halo-core: #FDE8C8;
+      --streak: #F5DFDF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111317;
+        --panel: #181B21;
+        --card: #14171D;
+        --dot: #262B35;
+        --line: #282D37;
+        --line-strong: #383F4D;
+        --ink: #F5F2EB;
+        --ink-2: #CBD0DA;
+        --muted: #939AA8;
+        --blue: #60A5FA;
+        --blue-soft: #172338;
+        --blue-border: #27406B;
+        --crimson: #F87171;
+        --crimson-soft: #2D191C;
+        --crimson-border: #5C282D;
+        --teal: #2DD4BF;
+        --teal-soft: #132A29;
+        --teal-border: #20524E;
+        --rock-mid: #1B1E24;
+        --rock-edge: #15181E;
+        --halo-core: #2B241B;
+        --streak: #2A1D21;
+      }
+    }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+    @keyframes darcyStream {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes darcySlow {
+      from { stroke-dashoffset: 32; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes traceAgent {
+      0%, 76% { stroke-dashoffset: 0; opacity: 1; }
+      82% { stroke-dashoffset: 240; opacity: 0.25; }
+      96%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    .stream-active {
+      stroke-dasharray: 7 5;
+      animation: darcyStream 2.4s linear infinite;
+    }
+    .stream-throttled {
+      stroke-dasharray: 4 6;
+      animation: darcySlow 3.6s linear infinite;
+    }
+    .warm-halo {
+      animation: haloPulse 3.6s ease-in-out infinite;
+    }
+    .agent-curve {
+      stroke-dasharray: 240;
+      animation: traceAgent 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stream-active, .stream-throttled, .warm-halo, .agent-curve {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+
+  <!-- Outer Warm-Parchment Frame -->
+  <rect x="0.5" y="0.5" width="1159" height="355" rx="14" fill="var(--bg)" stroke="var(--line-strong)"/>
+  <rect x="1" y="1" width="564" height="354" rx="13" fill="url(#warmDots)" opacity="0.72"/>
+
+  <!-- Left Editorial Column -->
+  <rect x="30" y="25" width="7" height="7" rx="1.5" fill="var(--crimson)"/>
+  <text x="44" y="32.5" class="sans" font-size="11.5" font-weight="600" fill="var(--muted)">Petroleum Science · Lifecycle Geothermal Resource Development</text>
+
+  <text x="30" y="78" class="sans" font-size="42" font-weight="780" letter-spacing="-1.5" fill="var(--ink)">GeoPCE</text>
+  <text x="198" y="73" class="mono" font-size="11" font-weight="600" fill="var(--blue)">~0.18 s / 20-yr 4D</text>
+  <text x="30" y="103" class="sans" font-size="12.4" font-weight="600" letter-spacing="-0.15" fill="var(--ink-2)">Four-Dimensional Thermo-Hydraulic Forecasting &amp; Breakthrough-Resistant Control</text>
+
+  <!-- 4 Locked Single-Core Concept Pills (2x2 Verbatim) -->
+  <!-- Pill 01 -->
+  <rect x="30" y="120" width="258" height="50" rx="8" fill="var(--card)" stroke="var(--blue-border)"/>
+  <rect x="38" y="130" width="20" height="16" rx="4" fill="var(--blue-soft)" stroke="var(--blue-border)"/>
+  <text x="48" y="141.5" class="mono" font-size="9.5" font-weight="700" fill="var(--blue)" text-anchor="middle">01</text>
+  <text x="64" y="142" class="sans" font-size="10.8" font-weight="700" fill="var(--ink)">Physics-coupled neural operator</text>
+  <text x="38" y="159.5" class="mono" font-size="9.6" fill="var(--muted)">1.50% T · 0.40% P MRE · −19.9% Mass PDE</text>
+
+  <!-- Pill 02 -->
+  <rect x="298" y="120" width="262" height="50" rx="8" fill="var(--card)" stroke="var(--blue-border)"/>
+  <rect x="305" y="130" width="20" height="16" rx="4" fill="var(--blue-soft)" stroke="var(--blue-border)"/>
+  <text x="315" y="141.5" class="mono" font-size="9.5" font-weight="700" fill="var(--blue)" text-anchor="middle">02</text>
+  <text x="330" y="142" class="sans" font-size="10.1" font-weight="700" fill="var(--ink)">Agent-driven multi-well policy optimization</text>
+  <text x="305" y="159.5" class="mono" font-size="9.6" fill="var(--muted)">10,000-plan CEM-MPC · 28–55 s GPU search</text>
+
+  <!-- Pill 03 -->
+  <rect x="30" y="178" width="258" height="50" rx="8" fill="var(--card)" stroke="var(--crimson-border)"/>
+  <rect x="38" y="188" width="20" height="16" rx="4" fill="var(--crimson-soft)" stroke="var(--crimson-border)"/>
+  <text x="48" y="199.5" class="mono" font-size="9.5" font-weight="700" fill="var(--crimson)" text-anchor="middle">03</text>
+  <text x="64" y="200" class="sans" font-size="10.3" font-weight="700" fill="var(--ink)">Breakthrough-resistant dynamic control</text>
+  <text x="38" y="217.5" class="mono" font-size="9.6" fill="var(--muted)">−19.3% peak cooling · 76/80 dipole well-yr</text>
+
+  <!-- Pill 04 -->
+  <rect x="298" y="178" width="262" height="50" rx="8" fill="var(--card)" stroke="var(--teal-border)"/>
+  <rect x="305" y="188" width="20" height="16" rx="4" fill="var(--teal-soft)" stroke="var(--teal-border)"/>
+  <text x="315" y="199.5" class="mono" font-size="9.5" font-weight="700" fill="var(--teal)" text-anchor="middle">04</text>
+  <text x="330" y="200" class="sans" font-size="10.5" font-weight="700" fill="var(--ink)">Geology-adaptive control principles</text>
+  <text x="305" y="217.5" class="mono" font-size="9.6" fill="var(--muted)">$4.30 LCOH vs. $24.03 LCOE · 0/40 restraint</text>
+
+  <!-- 4-Column Hairline Telemetry Ledger -->
+  <line x1="30" y1="248" x2="560" y2="248" stroke="var(--line)"/>
+
+  <text x="30" y="279" class="mono" font-size="18.5" font-weight="700" letter-spacing="-0.6" fill="var(--blue)">&gt;1,100×</text>
+  <text x="30" y="298" class="sans" font-size="10.8" font-weight="600" fill="var(--ink-2)">4D Speedup</text>
+  <text x="30" y="313" class="sans" font-size="10" fill="var(--muted)">~0.18 s vs. 206 s DARTS</text>
+
+  <line x1="158" y1="258" x2="158" y2="320" stroke="var(--line)"/>
+  <text x="170" y="279" class="mono" font-size="18.5" font-weight="700" letter-spacing="-0.6" fill="var(--blue)">1.50%</text>
+  <text x="170" y="298" class="sans" font-size="10.8" font-weight="600" fill="var(--ink-2)">Blind Temp MRE</text>
+  <text x="170" y="313" class="sans" font-size="10" fill="var(--muted)">0.40% P · 115 reservoirs</text>
+
+  <line x1="298" y1="258" x2="298" y2="320" stroke="var(--line)"/>
+  <text x="310" y="279" class="mono" font-size="18.5" font-weight="700" letter-spacing="-0.6" fill="var(--crimson)">−19.3%</text>
+  <text x="310" y="298" class="sans" font-size="10.8" font-weight="600" fill="var(--ink-2)">Cooling Cut</text>
+  <text x="310" y="313" class="sans" font-size="10" fill="var(--muted)">3.27 °C → 2.64 °C peak</text>
+
+  <line x1="434" y1="258" x2="434" y2="320" stroke="var(--line)"/>
+  <text x="446" y="279" class="mono" font-size="18.5" font-weight="700" letter-spacing="-0.6" fill="var(--teal)">30 / 30</text>
+  <text x="446" y="298" class="sans" font-size="10.8" font-weight="600" fill="var(--ink-2)">DARTS Verified</text>
+  <text x="446" y="313" class="sans" font-size="10" fill="var(--muted)">≤10 °C &amp; ≤35 MPa safe</text>
+
+  <!-- Right Subsurface Instrument Panel -->
+  <rect x="576" y="16" width="568" height="324" rx="11" fill="var(--panel)" stroke="var(--line-strong)"/>
+  <text x="594" y="38" class="sans" font-size="11.5" font-weight="700" fill="var(--ink-2)">Subsurface Darcy Streamlines &amp; Dipole Control · Blind Case 0675 (4+1)</text>
+  <rect x="1002" y="23" width="126" height="21" rx="10.5" fill="var(--teal-soft)" stroke="var(--teal-border)"/>
+  <circle cx="1015" cy="33.5" r="3.5" fill="var(--teal)"/>
+  <text x="1025" y="37" class="mono" font-size="9.8" font-weight="700" fill="var(--teal)">30/30 VERIFIED</text>
+  <line x1="576" y1="51" x2="1144" y2="51" stroke="var(--line)"/>
+
+  <!-- Sub-Panel A: Flowing 4+1 Darcy Streamline Field -->
+  <rect x="590" y="62" width="260" height="238" rx="8" fill="var(--card)" stroke="var(--line)"/>
+  <text x="602" y="80" class="sans" font-size="10.8" font-weight="700" fill="var(--ink)">4+1 Darcy Velocity Sweep (Yr 20)</text>
+  <text x="838" y="80" class="mono" font-size="9.5" fill="var(--muted)" text-anchor="end">80×80×5</text>
+
+  <!-- Reservoir Domain Box -->
+  <rect x="602" y="89" width="236" height="178" rx="6" fill="url(#rockWarmth)" stroke="var(--line-strong)"/>
+
+  <!-- High-permeability channeling corridor (I1 -> P1) -->
+  <path d="M622,107 C654,112 688,136 715,172 C698,184 662,154 618,128 Z" fill="var(--streak)" opacity="0.88"/>
+  <rect x="610" y="156" width="76" height="15" rx="3.5" fill="var(--card)" stroke="var(--crimson-border)" stroke-width="0.8" opacity="0.94"/>
+  <text x="648" y="166.5" class="mono" font-size="8.4" font-weight="600" fill="var(--crimson)" text-anchor="middle">230 mD streak</text>
+
+  <!-- Protective warm thermal buffer halo around P1 -->
+  <circle cx="720" cy="178" r="29" fill="var(--halo-core)" stroke="var(--teal)" stroke-width="1.1" stroke-dasharray="3 3" class="warm-halo"/>
+
+  <!-- Throttled I1 streamlines (0.72x, damped crimson) -->
+  <path d="M630,115 C662,126 686,148 708,170" fill="none" stroke="var(--crimson)" stroke-width="1.6" class="stream-throttled"/>
+  <path d="M630,115 C648,142 676,162 706,176" fill="none" stroke="var(--crimson)" stroke-width="1.3" opacity="0.7" class="stream-throttled"/>
+
+  <!-- Reallocated buffered streamlines (I2, I3, I4 -> P1, active slate-blue & teal) -->
+  <path d="M810,115 C782,128 756,148 732,170" fill="none" stroke="var(--blue)" stroke-width="2.1" class="stream-active"/>
+  <path d="M810,115 C796,148 766,166 734,176" fill="none" stroke="var(--teal)" stroke-width="1.6" class="stream-active"/>
+
+  <path d="M630,241 C658,228 684,208 708,186" fill="none" stroke="var(--blue)" stroke-width="2.1" class="stream-active"/>
+  <path d="M630,241 C666,240 694,218 714,191" fill="none" stroke="var(--teal)" stroke-width="1.6" class="stream-active"/>
+
+  <path d="M810,241 C782,228 756,208 732,186" fill="none" stroke="var(--blue)" stroke-width="2.1" class="stream-active"/>
+  <path d="M810,241 C774,240 746,218 726,191" fill="none" stroke="var(--teal)" stroke-width="1.6" class="stream-active"/>
+
+  <!-- Injector & Producer Well Markers -->
+  <!-- I1 Throttled -->
+  <circle cx="630" cy="115" r="7.5" fill="var(--crimson-soft)" stroke="var(--crimson)" stroke-width="1.8"/>
+  <text x="630" y="118.2" class="mono" font-size="8.5" font-weight="700" fill="var(--crimson)" text-anchor="middle">I1</text>
+  <text x="642" y="110" class="mono" font-size="8.8" font-weight="700" fill="var(--crimson)">0.72×</text>
+
+  <!-- I2 Boosted -->
+  <circle cx="810" cy="115" r="7.5" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.8"/>
+  <text x="810" y="118.2" class="mono" font-size="8.5" font-weight="700" fill="var(--blue)" text-anchor="middle">I2</text>
+  <text x="798" y="110" class="mono" font-size="8.8" font-weight="700" fill="var(--blue)" text-anchor="end">1.18×</text>
+
+  <!-- I3 Boosted -->
+  <circle cx="630" cy="241" r="7.5" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.8"/>
+  <text x="630" y="244.2" class="mono" font-size="8.5" font-weight="700" fill="var(--blue)" text-anchor="middle">I3</text>
+  <text x="642" y="253" class="mono" font-size="8.8" font-weight="700" fill="var(--blue)">1.14×</text>
+
+  <!-- I4 Boosted -->
+  <circle cx="810" cy="241" r="7.5" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.8"/>
+  <text x="810" y="244.2" class="mono" font-size="8.5" font-weight="700" fill="var(--blue)" text-anchor="middle">I4</text>
+  <text x="798" y="253" class="mono" font-size="8.8" font-weight="700" fill="var(--blue)" text-anchor="end">1.16×</text>
+
+  <!-- Central Producer P1 -->
+  <circle cx="720" cy="178" r="9.5" fill="var(--teal)" stroke="var(--card)" stroke-width="2"/>
+  <text x="720" y="181.3" class="mono" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">P1</text>
+
+  <text x="602" y="286" class="mono" font-size="9.6" fill="var(--ink-2)">Dipole rotation: <tspan font-weight="700" fill="var(--teal)">76 / 80</tspan> well-years active</text>
+
+  <!-- Sub-Panel B: 20-Year Producer Cooling & Safety Envelope -->
+  <rect x="862" y="62" width="268" height="238" rx="8" fill="var(--card)" stroke="var(--line)"/>
+  <text x="874" y="80" class="sans" font-size="10.8" font-weight="700" fill="var(--ink)">Producer Cooling &amp; Safety Margin</text>
+  <text x="1118" y="80" class="mono" font-size="9.5" fill="var(--muted)" text-anchor="end">ΔT (°C)</text>
+
+  <!-- Plot Area (x: 896..1116, y: 92..248; Y scale: 0°C=248, 12°C=92 => 13px/°C) -->
+  <rect x="896" y="92" width="220" height="156" fill="var(--bg)" stroke="var(--line)"/>
+  <!-- Redline Hazard Band (10..12 °C => y: 92..118) -->
+  <rect x="896" y="92" width="220" height="26" fill="var(--crimson-soft)" opacity="0.85"/>
+
+  <!-- Gridlines -->
+  <line x1="896" y1="118" x2="1116" y2="118" stroke="var(--crimson)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="896" y1="170" x2="1116" y2="170" stroke="var(--line)" stroke-width="0.8"/>
+  <line x1="896" y1="192.5" x2="1116" y2="192.5" stroke="var(--teal)" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <line x1="896" y1="222" x2="1116" y2="222" stroke="var(--line)" stroke-width="0.8"/>
+
+  <!-- Y-axis Labels -->
+  <text x="890" y="121.5" class="mono" font-size="9.2" font-weight="700" fill="var(--crimson)" text-anchor="end">10°</text>
+  <text x="890" y="173.5" class="mono" font-size="9.2" fill="var(--muted)" text-anchor="end">6°</text>
+  <text x="890" y="196" class="mono" font-size="9.0" font-weight="600" fill="var(--teal)" text-anchor="end">4.3°</text>
+  <text x="890" y="225.5" class="mono" font-size="9.2" fill="var(--muted)" text-anchor="end">2°</text>
+  <text x="890" y="250" class="mono" font-size="9.2" fill="var(--muted)" text-anchor="end">0°</text>
+
+  <!-- Threshold Annotations -->
+  <text x="902" y="112" class="mono" font-size="8.6" font-weight="700" fill="var(--crimson)">10 °C Redline Ceiling</text>
+  <rect x="900" y="177.5" width="138" height="12.5" rx="2.5" fill="var(--bg)" opacity="0.92"/>
+  <text x="902" y="187" class="mono" font-size="8.3" font-weight="600" fill="var(--teal)">Calibrated Buffer (+5.73 °C)</text>
+
+  <!-- Unbuffered fast-turnover tail failure reference -->
+  <path d="M896,247 C962,245 1018,226 1056,176 C1078,146 1096,114 1112,96" fill="none" stroke="var(--crimson)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.76"/>
+
+  <!-- Optimal Static (Case 0675: 0 -> 3.27 °C => y=205.5) -->
+  <path d="M896,247 C945,246 998,236 1052,220 C1076,213 1096,208 1116,205.5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-dasharray="5 3"/>
+
+  <!-- GeoPCE Agent (Case 0675: 0 -> 2.64 °C => y=213.7) -->
+  <path d="M896,247 C948,246.5 1004,239 1056,226 C1080,220 1098,216 1116,213.7" fill="none" stroke="var(--blue)" stroke-width="2.7" stroke-linecap="round" class="agent-curve"/>
+  <circle cx="1116" cy="213.7" r="3.4" fill="var(--blue)"/>
+
+  <!-- X-axis Labels -->
+  <text x="896" y="262" class="mono" font-size="9" fill="var(--muted)">Yr 1</text>
+  <text x="1006" y="262" class="mono" font-size="9" fill="var(--muted)" text-anchor="middle">Yr 10</text>
+  <text x="1116" y="262" class="mono" font-size="9" fill="var(--muted)" text-anchor="end">Yr 20</text>
+
+  <text x="874" y="286" class="mono" font-size="9.6" fill="var(--ink-2)">Peak ΔT: <tspan font-weight="700" fill="var(--blue)">2.64 °C</tspan> vs. 3.27 °C (<tspan font-weight="700" fill="var(--crimson)">−19.3%</tspan>)</text>
+
+  <!-- Instrument Footer Legend -->
+  <line x1="590" y1="322" x2="606" y2="322" stroke="var(--blue)" stroke-width="2.5"/>
+  <text x="612" y="325.5" class="sans" font-size="10.2" font-weight="600" fill="var(--ink)">GeoPCE Agent (2.64 °C)</text>
+
+  <line x1="752" y1="322" x2="768" y2="322" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="774" y="325.5" class="sans" font-size="10.2" fill="var(--muted)">Optimal Static (3.27 °C)</text>
+
+  <line x1="916" y1="322" x2="932" y2="322" stroke="var(--crimson)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="938" y="325.5" class="sans" font-size="10.2" fill="var(--muted)">Unbuffered Tail Collapse (&gt;10 °C)</text>
+</svg>

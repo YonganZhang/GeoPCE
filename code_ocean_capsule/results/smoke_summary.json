@@ -9,7 +9,7 @@
       21,
       2
     ],
-    "cpu_smoke_elapsed_s": 0.1992,
+    "cpu_smoke_elapsed_s": 0.1947,
     "darcy_components": 3
   },
   "mass_conservation": {

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="22" viewBox="0 0 232 22" role="img" aria-label="Target Journal: Petroleum Science">
+  <title>Target Journal: Petroleum Science</title>
+  <rect width="107" height="22" rx="3" fill="#2c303a"/>
+  <rect x="104" width="128" height="22" rx="3" fill="#1d4ed8"/>
+  <rect x="104" width="3" height="22" fill="#1d4ed8"/>
+  <g fill="#ffffff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600">
+    <text x="53.5" y="14.8">Target Journal</text>
+    <text x="169.5" y="14.8">Petroleum Science</text>
+  </g>
+</svg>
