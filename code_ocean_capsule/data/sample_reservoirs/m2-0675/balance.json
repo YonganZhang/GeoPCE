@@ -1,0 +1,20 @@
+{
+  "storage_change": [
+    205107525.2244606,
+    -4374223747233.8125
+  ],
+  "net_advective_transport": [
+    205079777.09030342,
+    -4374036682195.256
+  ],
+  "relative_balance_error": [
+    8.942488046641418e-07,
+    -1.8682160762794934e-05
+  ],
+  "rate_orientation": 1,
+  "units": [
+    "kg",
+    "kJ"
+  ],
+  "increments": 746
+}

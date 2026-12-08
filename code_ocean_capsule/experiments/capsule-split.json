@@ -1,0 +1,131 @@
+{
+  "seed": 240603,
+  "splits": {
+    "fit": [
+      {
+        "chunk": "chunk_06.pt",
+        "index": 0,
+        "geology_sha256": "7ebdc088b76a5dd44a74f9884855f37f9f4ea275d75747b627448dada7266006"
+      },
+      {
+        "chunk": "chunk_06.pt",
+        "index": 1,
+        "geology_sha256": "11e63743b31f1043e519d97c6d9f414fc872a92cd2deafc98380e555b20e2cfe"
+      },
+      {
+        "chunk": "chunk_06.pt",
+        "index": 2,
+        "geology_sha256": "11acd56464e3b878ebed04930f5bea5c41ccb60f969319df29e700728e7fc6dd"
+      },
+      {
+        "chunk": "chunk_00.pt",
+        "index": 0,
+        "geology_sha256": "5cb4af7ab2778af3d89edaa06d82040869e284e99cdecff186287ea9ddebb548"
+      },
+      {
+        "chunk": "chunk_03.pt",
+        "index": 2,
+        "geology_sha256": "5cb4af7ab2778af3d89edaa06d82040869e284e99cdecff186287ea9ddebb548"
+      },
+      {
+        "chunk": "chunk_05.pt",
+        "index": 0,
+        "geology_sha256": "0675981bc58f9bb660530509a2707890ce3825b8fca4e40bd36530c5aa0efae1"
+      },
+      {
+        "chunk": "chunk_01.pt",
+        "index": 1,
+        "geology_sha256": "b1fc6f8c25bddf6499d740a6545c95d1d6f55c5c0de6a5346d4cd27b4ba82f6b"
+      },
+      {
+        "chunk": "chunk_02.pt",
+        "index": 2,
+        "geology_sha256": "5134e3cf277c4b7b75aa0cda72fe4c496f6428f7e6bdb087867409042c58afef"
+      },
+      {
+        "chunk": "chunk_04.pt",
+        "index": 0,
+        "geology_sha256": "f2084007bb430d244350398ac88a55892f09456bbc564332213031f308b439c9"
+      },
+      {
+        "chunk": "chunk_05.pt",
+        "index": 2,
+        "geology_sha256": "f6c5159b3b41765a2e9d11c3f88512d76eeae95168d2e552c5b483ef0e603ccf"
+      },
+      {
+        "chunk": "chunk_05.pt",
+        "index": 1,
+        "geology_sha256": "b55cfbc8e5092955c53f3f430f211fb8bd24cc3a5b72a4d955199e0b8fb01f16"
+      },
+      {
+        "chunk": "chunk_02.pt",
+        "index": 0,
+        "geology_sha256": "6485273667db43c6e9c3ffd4a3a902cadb0c68822ef09bbe901b5ca6754eb884"
+      },
+      {
+        "chunk": "chunk_07.pt",
+        "index": 2,
+        "geology_sha256": "ae93776d23010a9e9a9305170c3468d31d5d5ee476d2d2f6d20f26381a0e77ab"
+      },
+      {
+        "chunk": "chunk_01.pt",
+        "index": 0,
+        "geology_sha256": "913b39d97a3c9d4be5b759d93d5d9cbbf7f214d9090ebebcc085ca60f04d519b"
+      },
+      {
+        "chunk": "chunk_04.pt",
+        "index": 1,
+        "geology_sha256": "7e5240cb095f7613e7eb1bfb60f96adf675a9fcdfed12935f5f9bce33f411ee2"
+      },
+      {
+        "chunk": "chunk_00.pt",
+        "index": 1,
+        "geology_sha256": "19a483ac27842f91b650681a12c523c22ee272472fe939a5a360b3c4b52038be"
+      }
+    ],
+    "val": [
+      {
+        "chunk": "chunk_00.pt",
+        "index": 2,
+        "geology_sha256": "b810a61fffb31106c590167076ddd589de8c290431c15b035a92a3f0fd802087"
+      },
+      {
+        "chunk": "chunk_04.pt",
+        "index": 2,
+        "geology_sha256": "1aaf29b7c63f29a687528de50b14378a1aea0196009ecf72e23ed014e2bfd0fc"
+      },
+      {
+        "chunk": "chunk_03.pt",
+        "index": 0,
+        "geology_sha256": "9ce25789d54fa530999e0ba5fc599423a72651c2e6436d2ae3a4c9e49339ca97"
+      },
+      {
+        "chunk": "chunk_01.pt",
+        "index": 2,
+        "geology_sha256": "38410672affdb01ac3fe02a616667444e351ff3f5217c14a5593684243c66626"
+      }
+    ],
+    "test": [
+      {
+        "chunk": "chunk_02.pt",
+        "index": 1,
+        "geology_sha256": "1066d542972642d8d1b7aa62d560fda2026f641192d4bd5ada42f8f0b0555b49"
+      },
+      {
+        "chunk": "chunk_07.pt",
+        "index": 1,
+        "geology_sha256": "a2c5e5fd2f0c7ee82742351266a7cdfff662f441152eb1617d1ab870dc4a695b"
+      },
+      {
+        "chunk": "chunk_07.pt",
+        "index": 0,
+        "geology_sha256": "177a745a4f49be1aa9c49638c6c0d9381ecc564f813b4eab283bbd7b6c522e9f"
+      },
+      {
+        "chunk": "chunk_03.pt",
+        "index": 1,
+        "geology_sha256": "438e3fd1ca0172f8bcad68236396c2754c75304858af582cd83eb994cbbc728a"
+      }
+    ]
+  }
+}

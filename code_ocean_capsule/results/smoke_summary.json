@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "operator_smoke": {
+    "cpu_smoke_shape": [
+      1,
+      8,
+      8,
+      5,
+      21,
+      2
+    ],
+    "cpu_smoke_elapsed_s": 0.1992,
+    "darcy_components": 3
+  },
+  "mass_conservation": {
+    "mass_projection_max_residual": 0.0
+  },
+  "safety_calibration": {
+    "validation_cases": 123,
+    "calibrated_drawdown_margin_c": 5.7304,
+    "calibrated_pressure_margin_mpa": 0.7658
+  },
+  "benchmark_verification": {
+    "sample_reservoirs": {
+      "m2-0675": {
+        "pattern": "4+1",
+        "year20_shape": [
+          80,
+          80,
+          5,
+          2
+        ],
+        "well_keys": [
+          "Heat_wh",
+          "P_inj",
+          "Temp_wh"
+        ],
+        "relative_balance_error": [
+          8.942488046641418e-07,
+          -1.8682160762794934e-05
+        ]
+      },
+      "m2-0062": {
+        "pattern": "2+2",
+        "year20_shape": [
+          80,
+          80,
+          5,
+          2
+        ],
+        "well_keys": [
+          "Heat_wh",
+          "P_inj",
+          "Temp_wh"
+        ],
+        "relative_balance_error": [
+          2.6197659058534926e-06,
+          -3.905169748450461e-05
+        ]
+      }
+    },
+    "static_design_space_plans": 10000,
+    "darts_verified_replays": 30,
+    "darts_all_safe": true
+  }
+}

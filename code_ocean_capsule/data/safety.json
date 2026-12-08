@@ -1,0 +1,14 @@
+{
+  "n": 123,
+  "seeds": [
+    7,
+    19,
+    31
+  ],
+  "screening_rule": "max_validation_residual",
+  "drawdown_c": 5.7303619384765625,
+  "injector_mpa": 0.7657833099365234,
+  "q90_drawdown_c": 1.997406005859375,
+  "q90_injector_mpa": 0.25757408142089844,
+  "q90_empirical_joint_coverage": 0.8536585365853658
+}

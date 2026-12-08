@@ -1,145 +1,163 @@
-# GeoPCE: Smart Physics-Guided AI for 20-Year Geothermal Reservoir Control
+<div align="center">
 
-> **20 years of underground heat and pressure physics, solved in 0.18 seconds — with 100% verified engineering safety.**
->
-> **用不到 0.2 秒算清地下二十年水热变化，像“智能自动驾驶”一样按井况动态调水，零越界守住工程安全底线。**
+# A physics-coupled neural operator agent for autonomous lifecycle geothermal resource development
 
-[![Author Homepage](https://img.shields.io/badge/Author%20Homepage-yonganzhang.github.io-1D1D1F?style=flat-square&logo=homepage&logoColor=white)](https://yonganzhang.github.io/)
-[![Status](https://img.shields.io/badge/Status-Submitted%20to%20Applied%20Energy-0284c7?style=flat-square)](#citation)
-[![Speedup](https://img.shields.io/badge/Speedup-%3E1%2C100%C3%97%20vs%20open--DARTS-0d9488?style=flat-square)](#)
-[![Safety](https://img.shields.io/badge/Full--Physics%20Safety-30%2F30%20Zero%20Violations-16a34a?style=flat-square)](#)
-[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-Assigned%20Upon%20Publication-64748b?style=flat-square)](#citation)
+**GeoPCE** — Unifying four-dimensional thermo-hydraulic neural forecasting with breakthrough-resistant dynamic control for multi-decade heterogeneous geothermal reservoirs
 
-**Authors:** Yongan Zhang<sup>1,2</sup>, Junwei Zhang<sup>3</sup>, Yizheng Li<sup>1,2,*</sup>, Zhiling Guo<sup>1,*</sup>, Yuntian Chen<sup>2,*</sup>, Zhangxing Chen<sup>2,*</sup>  
-<sub><sup>1</sup>The Hong Kong Polytechnic University (PolyU) &nbsp;·&nbsp; <sup>2</sup>Eastern Institute of Technology (EIT) &nbsp;·&nbsp; <sup>3</sup>University of Chinese Academy of Sciences (UCAS) &nbsp;·&nbsp; <sup>*</sup>Corresponding authors &nbsp;·&nbsp; **Funding:** None</sub>
+[![Target Journal](https://img.shields.io/badge/Target%20Journal-Petroleum%20Science-0284c7?style=flat-square)](#citation)
+[![Project Website](https://img.shields.io/badge/Project%20Website-yonganzhang.github.io%2FGeoPCE-0d9488?style=flat-square&logo=googlechrome&logoColor=white)](https://yonganzhang.github.io/GeoPCE/)
+[![Hugging Face Datasets](https://img.shields.io/badge/Hugging%20Face-GeoPCE--Geothermal--Benchmark-f59e0b?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark)
+[![Code Ocean Capsule](https://img.shields.io/badge/Code%20Ocean%20Capsule-23%2F23%20CPU%20Verified-16a34a?style=flat-square&logo=docker&logoColor=white)](https://github.com/YonganZhang/GeoPCE/tree/main/code_ocean_capsule)
+[![License](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-334155?style=flat-square)](https://github.com/YonganZhang/GeoPCE/blob/main/LICENSE)
+[![Author Homepage](https://img.shields.io/badge/Author%20Homepage-yonganzhang.github.io-1d1d1f?style=flat-square)](https://yonganzhang.github.io/)
 
----
+**Yongan Zhang**<sup>1,2</sup>, **Junwei Zhang**<sup>2,3,\*</sup>, **Yizheng Li**<sup>1,2</sup>, **Yuntian Chen**<sup>2,\*</sup>, **Zhangxing Chen**<sup>2,\*</sup>
 
-## Executive Summary (EN)
+<sub>
+<sup>1</sup> State Key Laboratory of Climate Resilience for Coastal Cities, Department of Building Environment and Energy Engineering, The Hong Kong Polytechnic University, Hong Kong, China<br/>
+<sup>2</sup> Zhejiang Key Laboratory of Industrial Intelligence and Digital Twin, Eastern Institute of Technology, Ningbo, China<br/>
+<sup>3</sup> University of Chinese Academy of Sciences, Beijing, China<br/>
+<sup>\*</sup> Corresponding authors &nbsp;·&nbsp; <strong>Funding:</strong> None
+</sub>
 
-Designing a geothermal field is a 20-year balancing act. If you pump cold water back underground too aggressively along easy rock channels, it rushes straight to production wells and cools them down early. If you pump rigidly without adapting over decades, you leave heat trapped in rock or waste electricity pushing thicker, harder-to-pump cold water. Traditional 3D reservoir simulators are accurate, yet each 20-year run takes minutes to hours—far too slow to test thousands of multi-well plans or adjust injection rates year by year.
-
-**GeoPCE** solves this bottleneck in plain terms: it pairs a **physics-coupled AI simulator** (predicting 3D underground pressure and temperature over 20 years in **~0.18 seconds**, over **1,100× faster** than open-DARTS at 206 seconds) with a **mass-conserving flow checker** and a **safety-buffered control agent**. Instead of blindly trusting raw AI numbers, the agent steps in only when uneven rock channels threaten early cooling, keeping every well safely within strict engineering limits (`ΔT ≤ 10 °C`, `BHP ≤ 35 MPa`).
-
-## 一句话总结（中文摘要）
-
-地热田一开就是二三十年，核心难点在于：**既要多采热发电，又不能让回灌冷水顺着高渗通道“抄近路”把生产井提前浇凉，还得防住井底憋压超限。** 传统三维数值模拟器算一次 20 年要好几分钟甚至几小时，根本没法做上万套方案比选，更谈不上逐年动态调井。
-
-**GeoPCE** 把“物理耦合 AI 秒级推演”和“带安全防线的多井智能调控”装进同一个闭环：先由热流耦合神经网络在 **0.18 秒**内推演出地下 20 年水热演化（比 open-DARTS 提速 **1,100 倍以上**），再通过全场质量守恒校正流量，最后由带安全余量的智能体逐年微调各口注水井水量——**易水窜的复杂地层主动拦水护井，本来就很稳的地层绝不瞎折腾**，在 30 条独立全物理复算中实现 **100% 安全零越界**。
+</div>
 
 ---
 
-## Key Findings in 3 Takeaways
+<p align="center">
+  <img src="docs/assets/fig1.png" alt="Fig. 1 — The GeoPCE framework for autonomous lifecycle geothermal development" width="100%" />
+</p>
 
-1. **Physics-Coupled AI Beats Black-Box Speedups (+0.21% Weights, −19.9% Mass Error)**  
-   Connecting underground pressure flow directly to heat transport (instead of predicting them separately) cuts overall, near-well, and late-year temperature errors by **4.1%**, **5.2%**, and **3.9%**, and cuts global mass and energy conservation residuals by **19.9%** and **16.1%** across **115 unseen blind reservoirs**—at **>1,100× speedup** over open-DARTS. A parameter-free water-balance step (pore-volume mass projection) restores **100%** lifecycle strategy ranking accuracy.
-   > **核心突破 1（物理耦合不靠堆参数）**：把“压力怎么驱水”直接送进“温度怎么传热”，仅增加 **0.21%** 参数量，就在 115 个全新盲测油藏上把全域、近井与后期温度误差分别压低 **4.1%**、**5.2%** 与 **3.9%**，质量与能量误差分别直降 **19.9%** 与 **16.1%**；不新增训练参数的全局水量守恒校正，更将方案经济排序一致率恢复至 **100%**。
-
-2. **Smart Autopilot Intervenes Only Where Geology Demands It**  
-   Across **10,000 screened 20-year well schedules** (`5,000` per blind reservoir), GeoPCE adapts to the rock: in channel-prone Reservoir 1 (`Case 0675`), the Agent rebalances wells across up to **76 of 80 well-years** to cut worst-well cooling by **19.3%** (`3.27 °C → 2.64 °C`); in steady, thermally buffered Reservoir 2 (`Case 0062`), it makes **0 needless changes** over 40 well-years, reaching the lowest verified heating cost of **4.30 $/MWh** (while moderate static flow hits the lowest electricity cost at **24.03 $/MWh**). Under fixed energy tariffs, front-loaded static plans earn slightly higher 20-year discounted power NPV (**$1.73M vs. $1.57M** in Reservoir 1; **$3.55M vs. $3.39M** in Reservoir 2), whereas dynamic control buys long-term protection against channeling.
-   > **核心突破 2（看地层下菜碟的智能体）**：在两类典型盲测油藏的 10,000 套方案比选与调控中，面对易发生冷水窜流的强非均质储层 1（`Case 0675`），智能体动态重分配 **76/80 井年**，将最差生产井温降压低 **19.3%**（`3.27 °C → 2.64 °C`）；面对深部热缓冲储层 2（`Case 0062`），智能体主动克制实现 **0 次多余改动（0/40 井年）** 并取得 **4.30 $/MWh** 最低核验供热成本（稳流静态方案取得 **24.03 $/MWh** 最低发电成本），同时清晰给出固定电价下“静态早产电 vs. 动态保寿命”的 20 年折现发电净现值对照（储层 1 为 **$1.73M vs. $1.57M**，储层 2 为 **$3.55M vs. $3.39M**）。
-
-3. **30 / 30 Zero-Violation Full-Physics Safety Verification**  
-   Raw AI optimizers tend to gamble right against engineering limits. By calibrating a safety cushion from **123 validation reservoirs** (`+5.73 °C` drawdown margin, `+0.77 MPa` pressure margin), all **30 independent 20-year open-DARTS replays** pass with **zero violations** (worst observed cooling `3.27 °C ≤ 10 °C`, peak injector pressure `21.89 MPa ≤ 35 MPa`).
-   > **核心突破 3（全物理复算 100% 零越界）**：用 123 个验证油藏提前算出安全余量（温降预留 `+5.73 °C`、井底压力预留 `+0.77 MPa`），彻底堵住 AI 踩红线冒进的漏洞；抽取 30 条 20 年全物理 open-DARTS 独立复算轨迹，全部 **30/30** 严格守住工程红线（最差产井温降 `3.27 °C ≤ 10 °C`，最高注水压力 `21.89 MPa ≤ 35 MPa`）。
+> **Overview — Fig. 1:** **GeoPCE** bridges fast subsurface physics forecasting and adaptive multi-well management across twenty-year production lifecycles: **a**, Three-dimensional heterogeneous geological properties and surface boundary schedules; **b**, Directed thermo-hydraulic coupled neural operator routing pore-scale Darcy velocity and cumulative sweep unidirectionally from pressure to temperature; **c**, Parameter-free whole-reservoir pore-volume mass-conservation flow projection and organic Rankine cycle surface valuation; **d**, Validation-calibrated dynamic control agent executing multi-well rate reallocation within strict engineering limits.
 
 ---
 
-## Visual Showcase (Figs. 1–6)
+## Core Scientific Contributions
 
-### Fig. 1 — How GeoPCE Works End-to-End
-![GeoPCE Architecture](figures/final/fig1.png)
-*Plain takeaway: 4-step closed loop—3D rock maps → pressure-steered heat AI → water-balance flow check → safety-buffered multi-well control.*
-
-### Fig. 2 — 3D Underground Temperature & Pressure Fields on Blind Reservoirs
-![3D Blind-Test Fields](figures/final/fig2.png)
-*Plain takeaway: Year-10 and Year-20 3D snapshots across three unseen reservoirs (Cases 0516, 0539, and 0062), tracking uneven cold-water plumes while cutting inter-well pressure error by up to 25.4%.*
-
-### Fig. 3 — Accuracy & Conservation Across 115 Blind Reservoirs
-![115-Case Blind Benchmark](figures/final/fig3.png)
-*Plain takeaway: Across 115 unseen reservoirs, GeoPCE keeps 20-year mean temperature error at 1.50% and pressure error at 0.40%—beating the decoupled baseline on heat accuracy (−4.1% overall, −5.2% near-well, −3.9% late-year) and cutting mass/energy residuals by 19.9% and 16.1%.*
-
-### Fig. 4 — Dynamic Well Reallocation vs. Principled Restraint (Full-Physics Replay)
-![Dynamic Control vs Negative Control](figures/final/fig4.png)
-*Plain takeaway: In channel-prone Reservoir 1 (top, Case 0675), the Agent shifts water away from fast streaks over up to 76 of 80 well-years to keep the central producer 19.3% warmer; in steady Reservoir 2 (bottom, Case 0062), it keeps optimal 3-stage schedules untouched (0 deviations across 40 well-years).*
-
-### Fig. 5 — 10,000-Plan Energy Output & Pumping Trade-Offs
-![10,000-Scheme Distributions](figures/final/fig5.png)
-*Plain takeaway: Comparing 5,000 designs per reservoir shows why pushing injection pressure increases raw heat steadily, yet net electricity peaks and falls in tighter rock as superlinear cold-water pumping drag catches up.*
-
-### Fig. 6 — Cost vs. Well-Balancing Map & 30 Full-Physics Audits
-![Cost-Allocation Cloud and DARTS Verification](figures/final/fig6.png)
-*Plain takeaway: Maps heating cost (LCOH) and electricity cost (LCOE) across 10,000 static plans (5,000-plan static Pareto frontiers shown as open diamonds) alongside all 30 open-DARTS replays—optimal static triangles, 3-stage open circles, and GeoPCE Agent squares—confirming 30/30 zero-violation safety, 4.30 $/MWh lowest LCOH, 24.03 $/MWh static LCOE, and clear separation between heat-optimal and power-optimal regimes.*
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>01 · Physics-coupled neural operator<br/><sub>物理耦合神经算子</sub></h3>
+      <p>Embeds directed four-dimensional Darcy advection and parameter-free whole-reservoir pore-volume mass conservation inside the neural operator at <strong>0.21%</strong> parameter overhead. Achieves <strong>1.50%</strong> temperature error, <strong>0.40%</strong> pressure error, <strong>19.9%</strong> lower mass residual, and <strong>16.1%</strong> lower energy residual across <strong>115</strong> sealed blind 3D reservoirs while sustaining over <strong>1,100-fold</strong> acceleration at <strong>~0.18 s</strong> per twenty-year trajectory and restoring <strong>100%</strong> ordinal NPV ranking agreement.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>02 · Agent-driven multi-well policy optimization<br/><sub>智能体多井策略优化</sub></h3>
+      <p>Replaces blind random sampling and static pre-commissioning schedules with constrained cross-entropy model predictive control across a <strong>10,000-plan</strong> multi-well design space. Links evolving four-dimensional subsurface pressure and temperature fields directly to wellbore thermodynamics, district heating, and organic Rankine cycle power economics in <strong>28–55 s</strong> per twenty-year policy run on a single workstation GPU.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>03 · Breakthrough-resistant dynamic control<br/><sub>抗热突破动态调控</sub></h3>
+      <p>Calibrates conservative worst-case thermal drawdown margins of <strong>5.73 °C</strong> and bottom-hole pressure margins of <strong>0.77 MPa</strong> across <strong>123</strong> held-out validation reservoirs to eliminate surrogate boundary optimism. Dynamically reallocates up to <strong>76 of 80</strong> injector well-years in channelized formations to cut peak producer cooling by <strong>19.3%</strong> from <strong>3.27 °C to 2.64 °C</strong> while holding all <strong>30</strong> independent <code>open-DARTS</code> verification replays strictly inside <strong>10 °C</strong> drawdown and <strong>35 MPa</strong> pressure ceilings.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>04 · Geology-adaptive control principles<br/><sub>地质适配调控规律</sub></h3>
+      <p>Establishes physical criteria governing when dynamic well control yields net lifecycle gains across contrasting formations. Pressure-dipole rotation actively suppresses premature cold-front breakthrough in channelized rock, whereas superlinear cold-viscosity pumping drag caps net electrical output in tighter thermally buffered rock—separating heat-optimal <strong>4.30 $/MWh</strong> LCOH from power-optimal <strong>24.03 $/MWh</strong> LCOE frontiers and rendering staged restraint physically optimal with <strong>0 of 40</strong> unnecessary well-year deviations.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Quick-Start Reproducibility
+## Open-Science Resources
 
-All commands below assume you are at the repository root (`pcno-subsurface-ai/`) with the `.venv` Python environment configured.
+| Resource | Access Link | Scope & Verification Status |
+| :--- | :--- | :--- |
+| **Interactive Project Website** | [yonganzhang.github.io/GeoPCE](https://yonganzhang.github.io/GeoPCE/) | Full interactive visual gallery of Figs. 1–6, architecture flow, benchmark comparisons, and citation tools |
+| **GitHub Source Repository** | [github.com/YonganZhang/GeoPCE](https://github.com/YonganZhang/GeoPCE) | Sanitized `GeoPCE` operator modules, physics conservation kernels, invariant tests, and figure pipelines under MIT License |
+| **Hugging Face Datasets** | [ZhangYA9989/GeoPCE-Geothermal-Benchmark](https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark) | Sealed 115-reservoir blind metrics, 123-case safety calibration, 10,000-plan exploration logs, and 30 `open-DARTS` replays under CC-BY-4.0 |
+| **Code Ocean Capsule** | [`code_ocean_capsule/`](https://github.com/YonganZhang/GeoPCE/tree/main/code_ocean_capsule) | Lightweight reproducible compute capsule verified offline on CPU across all `23/23` unit and physics-conservation tests via `bash code/run` |
+| **Figshare Static Archive** | *Permanent DOI reserved upon peer review* | Immutable archival benchmark snapshot with cryptographic `SHA256SUMS.txt` manifest |
 
-### 1. Run Core Physics & Control Invariant Tests
+---
+
+## Key Benchmark Results
+
+### 1. Blind 3D Subsurface Forecasting & Physical Conservation
+
+Evaluated across `115` strictly sealed blind three-dimensional heterogeneous reservoirs using matched three-seed exponential moving average ensembles against full-physics single-threaded `open-DARTS` simulations:
+
+| Evaluation Category | Physical Metric / Diagnostic Slice | Base PCNO | GeoPCE | Improvement |
+| :--- | :--- | :---: | :---: | :---: |
+| **Blind Temperature MRE** | Overall reservoir volume across Years 1–20 | 1.567% | **1.502%** | **−4.1%** |
+| **Blind Temperature MRE** | Near-well high-gradient cold-viscosity cone | 3.25% | **3.08%** | **−5.2%** |
+| **Blind Temperature MRE** | Late-time breakthrough window across Years 15–20 | 2.59% | **2.49%** | **−3.9%** |
+| **Blind Field RMSE** | Near-well pore pressure in MPa | 0.150 | **0.137** | **−8.9%** |
+| **Blind Field RMSE** | High-permeability channel temperature in °C | 3.284 | **3.197** | **−2.7%** |
+| **Global PDE Conservation** | Scaled 3D mass-conservation residual | 0.001430 | **0.001145** | **−19.9%** |
+| **Global PDE Conservation** | Scaled 3D energy-conservation residual | 1.125 × 10⁻⁵ | **9.431 × 10⁻⁶** | **−16.1%** |
+| **Runtime & Parameter Overhead** | Model size and twenty-year trajectory runtime | 42.77M / ~0.18 s | **42.86M / ~0.18 s** | **+0.21% params · >1,100× vs. DARTS** |
+
+### 2. Full-Physics Lifecycle Control Verification
+
+Verified across `30` independent twenty-year full-physics `open-DARTS` replay simulations spanning `Optimal Static`, `Preset 3-Stage`, and `GeoPCE Agent` policies under `10 °C` producer cooling and `35 MPa` peak injector pressure limits:
+
+| Blind Benchmark Formation | Control Policy | Max Drawdown (°C) | Peak BHP (MPa) | Verified LCOH ($/MWh) | Verified LCOE ($/MWh) | Power NPV ($M) | Active Reallocations |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Reservoir 1 · Case 0675 · 4+1 Channeling** | Optimal Static | 3.04–3.27 | 18.07–18.09 | 5.21–5.27 | 34.66–35.21 | **1.67–1.73** | — |
+| **Reservoir 1 · Case 0675 · 4+1 Channeling** | Preset 3-Stage | 2.64–2.86 | 18.06–18.08 | 5.35–5.41 | 36.14–36.81 | 1.49–1.57 | — |
+| **Reservoir 1 · Case 0675 · 4+1 Channeling** | **GeoPCE Agent** | **2.64–2.86 · −19.3% peak** | **18.06–18.08** | 5.35–5.41 | 36.14–36.81 | 1.49–1.57 | **Up to 76 / 80 well-years** |
+| **Reservoir 2 · Case 0062 · 2+2 Tight Zones** | Optimal Static | 0.00 | 21.72–21.78 | 4.32 | **24.03** | **3.55** | — |
+| **Reservoir 2 · Case 0062 · 2+2 Tight Zones** | Preset 3-Stage | 0.00–1.08 | 21.79–21.89 | **4.30–4.40** | 24.68–25.17 | 3.28–3.39 | — |
+| **Reservoir 2 · Case 0062 · 2+2 Tight Zones** | **GeoPCE Agent** | **0.00–1.08** | **21.79–21.89** | **4.30–4.40** | 24.68–25.17 | 3.28–3.39 | **0 / 40 principled restraint** |
+
+---
+
+## Quick 3-Step Reproduction
+
+### Step 1 — Run the Offline CPU Code Ocean Capsule
+
+Execute all `23` physics-conservation, operator-equivalence, and lifecycle-control unit tests together with the bundled blind-reservoir smoke verification offline on CPU:
+
 ```bash
-OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python -m pytest -q \
+cd code_ocean_capsule && bash code/run
+```
+
+### Step 2 — Verify Core Repository Invariants
+
+From the repository root with Python 3.10+ and PyTorch installed:
+
+```bash
+OMP_NUM_THREADS=1 PYTHONPATH=src pytest -q \
   tests/test_m2_invariants.py \
   tests/test_v31.py \
   tests/test_lifecycle.py
 ```
 
-### 2. Audit Frozen 115-Case Blind Benchmark
+### Step 3 — Reproduce Publication Figures & Benchmark Audits
+
 ```bash
-OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python experiments/evaluate-m3-frozen.py
-```
-
-### 3. Calibrate Safety Envelope & Run Lifecycle Screening / Policies
-```bash
-# Calibrate validation safety buffers (123 validation reservoirs)
-OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python experiments/calibrate-lifecycle.py
-
-# Screen 5,000 static multi-well configurations per blind reservoir (10,000 total)
-OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python experiments/screen-lifecycle-static.py
-
-# Run 3-stage open-loop & GeoPCE Agent closed-loop policies + 30 DARTS replays
-OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python experiments/run-lifecycle-policies.py
-
-# Rebuild editable Fig. 1 PPTX and locked publication figures (Figs. 2–6)
-OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python scripts/build_fig1_final_pptx.py
+# Rebuild hybrid-editable Fig. 1 PPTX and locked quantitative figures Figs. 2–6
+OMP_NUM_THREADS=1 PYTHONPATH=src python scripts/build_fig1_final_pptx.py
 for n in 2 3 4 5 6; do
-  OMP_NUM_THREADS=1 PYTHONPATH=src:scripts .venv/bin/python scripts/clone_base_fig${n}.py --mode real
+  OMP_NUM_THREADS=1 PYTHONPATH=src:scripts python scripts/clone_base_fig${n}.py --mode real
 done
 ```
 
-### Repository Structure
+### Repository Layout
+
 ```text
-pcno-subsurface-ai/
-├── src/geopce/           # Coupled neural operator (v31.py, models.py), physics residuals, lifecycle control
-├── experiments/          # 115-case blind eval, 10,000-scheme screening, and 30 full-physics DARTS replays
-├── scripts/              # Locked publication figure builders (build_fig1_final_pptx.py, clone_base_fig2..6.py)
-├── tests/                # Physics conservation, operator equivalence, and lifecycle invariant tests
-├── figures/final/        # Locked main figures (fig1..6.{png,pdf} + hybrid-editable fig1.pptx)
-├── manuscript/           # Full manuscript & supplementary material sources
-└── submission_kit/       # Staged journal submission docs, Apple-style showcase site, and lab sync pack
+GeoPCE/
+├── src/geopce/            # Directed Darcy-coupled U-FNO, pore-volume mass closure, CEM-MPC control agent
+├── code_ocean_capsule/    # Self-contained offline CPU capsule passing 23/23 tests via code/run
+├── scripts/               # Deterministic publication figure pipelines for Figs. 1–6
+├── tests/                 # Mass/energy conservation, causal coupling, and safety-envelope invariant tests
+├── docs/                  # Interactive Project Website served via GitHub Pages
+└── LICENSE                # MIT License for source code and CC-BY-4.0 notice for benchmark artifacts
 ```
 
 ---
 
-## Authors, Funding & Citation
+## Citation
 
-- **Yongan Zhang** — Department of Building Environment and Energy Engineering, The Hong Kong Polytechnic University; Ningbo Institute of Digital Twin, Eastern Institute of Technology
-- **Junwei Zhang** — University of Chinese Academy of Sciences
-- **Yizheng Li\*** — Department of Building Environment and Energy Engineering, The Hong Kong Polytechnic University; Eastern Institute of Technology
-- **Zhiling Guo\*** — Department of Building Environment and Energy Engineering, The Hong Kong Polytechnic University
-- **Yuntian Chen\*** — Ningbo Institute of Digital Twin, Eastern Institute of Technology
-- **Zhangxing Chen\*** — Eastern Institute of Technology  
-  *(\*Corresponding authors)*
-- **Funding:** None (this research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors).
+If you find **GeoPCE** or the **GeoPCE Geothermal Benchmark** useful in your research, please cite our manuscript:
 
 ```bibtex
-@article{geopce2026lifecycle,
-  title   = {Thermo-Hydraulic Coupled Neural Operators and State-Aware Dynamic Control for Lifecycle Geothermal Reservoir Development},
-  author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and Guo, Zhiling and Chen, Yuntian and Chen, Zhangxing},
+@article{zhang2026geopce,
+  title   = {A physics-coupled neural operator agent for autonomous lifecycle geothermal resource development},
+  author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and Chen, Yuntian and Chen, Zhangxing},
   journal = {Petroleum Science},
   year    = {2026},
-  note    = {Submitted manuscript; DOI assigned upon publication},
   url     = {https://github.com/YonganZhang/GeoPCE}
 }
 ```
