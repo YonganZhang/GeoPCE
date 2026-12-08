@@ -1,10 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="232" height="22" viewBox="0 0 232 22" role="img" aria-label="Target Journal: Petroleum Science">
-  <title>Target Journal: Petroleum Science</title>
-  <rect width="107" height="22" rx="3" fill="#2c303a"/>
-  <rect x="104" width="128" height="22" rx="3" fill="#1d4ed8"/>
-  <rect x="104" width="3" height="22" fill="#1d4ed8"/>
-  <g fill="#ffffff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600">
-    <text x="53.5" y="14.8">Target Journal</text>
-    <text x="169.5" y="14.8">Petroleum Science</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="211" height="24" viewBox="0 0 211 24" role="img" aria-label="Journal: Petroleum Science">
+  <title>Journal: Petroleum Science</title>
+  <defs>
+    <clipPath id="r"><rect width="211" height="24" rx="5"/></clipPath>
+    <linearGradient id="g" x2="0" y2="100%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="78" height="24" fill="#1F242D"/>
+    <rect x="78" width="133" height="24" fill="#1D4ED8"/>
+    <rect width="211" height="24" fill="url(#g)"/>
+  </g>
+  <g transform="translate(8, 5)"><path d="M2.5 1h6.5l3 3v9H2.5z" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 1v3h3M4.8 7h4.8M4.8 10h4.8" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></g>
+  <g fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700">
+    <text x="51.0" y="16" text-anchor="middle">Journal</text>
+    <text x="144.5" y="16" text-anchor="middle">Petroleum Science</text>
   </g>
 </svg>

@@ -1,0 +1,97 @@
+{
+  "project": {
+    "name": "GeoPCE",
+    "title": "A physics-coupled neural operator agent for autonomous lifecycle geothermal resource development",
+    "journal": "Petroleum Science",
+    "year": 2026
+  },
+  "blind_115": {
+    "n_blind": 115,
+    "n_val": 123,
+    "n_train": 962,
+    "n_total": 1200,
+    "years": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "base_t_mre_pct": [0.2765, 0.3793, 0.4964, 0.6190, 0.7427, 0.8845, 1.0326, 1.1903, 1.3295, 1.4757, 1.6227, 1.7700, 1.9159, 2.0730, 2.2273, 2.3821, 2.5240, 2.6631, 2.7906, 2.9452],
+    "geopce_t_mre_pct": [0.2711, 0.3715, 0.4796, 0.5946, 0.7108, 0.8446, 0.9865, 1.1365, 1.2722, 1.4119, 1.5510, 1.6920, 1.8329, 1.9816, 2.1279, 2.2765, 2.4138, 2.5570, 2.6875, 2.8478],
+    "base_p_mre_pct": [0.4177, 0.3587, 0.4046, 0.3789, 0.3475, 0.3990, 0.4523, 0.4361, 0.3961, 0.4072, 0.4353, 0.4152, 0.3878, 0.3918, 0.3986, 0.4114, 0.4056, 0.4183, 0.4154, 0.4928],
+    "geopce_p_mre_pct": [0.4072, 0.3480, 0.3969, 0.3721, 0.3401, 0.3919, 0.4451, 0.4286, 0.3907, 0.4003, 0.4284, 0.4102, 0.3824, 0.3852, 0.3929, 0.4045, 0.3999, 0.4126, 0.4072, 0.4859],
+    "summary": {
+      "t_mre_base": 1.567,
+      "t_mre_geopce": 1.502,
+      "t_mre_cone_base": 3.25,
+      "t_mre_cone_geopce": 3.08,
+      "t_mre_late_base": 2.59,
+      "t_mre_late_geopce": 2.49,
+      "p_mre_base": 0.409,
+      "p_mre_geopce": 0.402,
+      "p_mre_unet_val": 1.06,
+      "near_well_p_rmse_base": 0.150,
+      "near_well_p_rmse_geopce": 0.137,
+      "mass_pde_base": 0.001430,
+      "mass_pde_geopce": 0.001145,
+      "mass_pde_bidir": 0.002004,
+      "mass_pde_delta_pct": -19.9,
+      "energy_pde_base": 1.125e-5,
+      "energy_pde_geopce": 9.431e-6,
+      "energy_pde_delta_pct": -16.1,
+      "params_base_m": 42.77,
+      "params_geopce_m": 42.86,
+      "latency_geopce_s": 0.18,
+      "latency_darts_median_s": 206.0,
+      "speedup_min": 1100
+    }
+  },
+  "case_0675": {
+    "case_id": "0675",
+    "pattern": "4+1",
+    "depth_m": 2247,
+    "thickness_m": 211,
+    "perm_range_md": "51.3-230",
+    "perm_mean_md": 121.85,
+    "redline_c": 10.0,
+    "safety_buffer_c": 5.73,
+    "calibrated_ceiling_c": 4.27,
+    "redline_bhp_mpa": 35.0,
+    "safety_buffer_mpa": 0.77,
+    "active_well_years": 76,
+    "total_well_years": 80,
+    "static_drawdown_c": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0543, 0.2963, 0.6551, 1.1380, 1.7424, 2.4570, 3.2659],
+    "agent_drawdown_c": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4400, 0.6948, 1.0419, 1.4838, 2.0178, 2.6357],
+    "unbuffered_ref_c": [0.0, 0.0, 0.02, 0.08, 0.21, 0.45, 0.84, 1.38, 2.12, 3.06, 4.18, 5.42, 6.74, 8.05, 9.18, 10.08, 10.55, 10.82, 10.95, 11.0],
+    "agent_inj_multipliers": [
+      [1.057, 1.220, 1.203, 1.207],
+      [1.063, 1.218, 1.201, 1.205],
+      [1.063, 1.218, 1.201, 1.205],
+      [1.078, 1.211, 1.198, 1.200],
+      [1.098, 1.203, 1.193, 1.194],
+      [1.120, 1.193, 1.188, 1.186],
+      [1.291, 1.262, 1.279, 1.271],
+      [1.291, 1.262, 1.279, 1.271],
+      [1.291, 1.262, 1.279, 1.271],
+      [1.291, 1.262, 1.279, 1.271],
+      [1.291, 1.262, 1.279, 1.271],
+      [1.291, 1.262, 1.279, 1.271],
+      [1.291, 1.262, 1.279, 1.271],
+      [1.291, 1.262, 1.279, 1.271],
+      [1.100, 1.117, 1.111, 1.109],
+      [1.111, 1.118, 1.105, 1.105],
+      [1.111, 1.118, 1.105, 1.105],
+      [1.111, 1.118, 1.105, 1.105],
+      [1.111, 1.118, 1.105, 1.105],
+      [1.111, 1.118, 1.105, 1.105]
+    ]
+  },
+  "taxonomy": {
+    "patterns": [
+      {"id": "1+1", "name": "1+1 Doublet", "inj": 1, "prod": 1, "total": 300, "fit": 228, "val": 38, "blind": 34, "role": "Direct dipole cold-front transport"},
+      {"id": "1+4", "name": "1+4 Five-Well", "inj": 1, "prod": 4, "total": 300, "fit": 246, "val": 22, "blind": 32, "role": "Central-injector radial sweep"},
+      {"id": "2+2", "name": "2+2 Staggered", "inj": 2, "prod": 2, "total": 300, "fit": 244, "val": 30, "blind": 26, "role": "Incl. Case 0062 tight-rock buffer"},
+      {"id": "4+1", "name": "4+1 Five-Spot", "inj": 4, "prod": 1, "total": 300, "fit": 244, "val": 33, "blind": 23, "role": "Incl. Case 0675 streak channeling"}
+    ],
+    "profiles": {
+      "constant": 600,
+      "dynamic": 360,
+      "three_stage": 240
+    }
+  }
+}
