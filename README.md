@@ -4,6 +4,7 @@
 >
 > **用不到 0.2 秒算清地下二十年水热变化，像“智能自动驾驶”一样按井况动态调水，零越界守住工程安全底线。**
 
+[![Author Homepage](https://img.shields.io/badge/Author%20Homepage-yonganzhang.github.io-1D1D1F?style=flat-square&logo=homepage&logoColor=white)](https://yonganzhang.github.io/)
 [![Status](https://img.shields.io/badge/Status-Submitted%20to%20Applied%20Energy-0284c7?style=flat-square)](#citation)
 [![Speedup](https://img.shields.io/badge/Speedup-%3E1%2C100%C3%97%20vs%20open--DARTS-0d9488?style=flat-square)](#)
 [![Safety](https://img.shields.io/badge/Full--Physics%20Safety-30%2F30%20Zero%20Violations-16a34a?style=flat-square)](#)
