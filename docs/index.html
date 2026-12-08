@@ -1,2704 +1,525 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-lang="en">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoPCE — A Physics-Coupled Neural Operator Agent for Autonomous Lifecycle Geothermal Resource Development</title>
-  <meta name="description" content="GeoPCE unifies four-dimensional thermo-hydraulic neural forecasting (~0.18 s per 20-year trajectory, >1,100x faster than open-DARTS) with breakthrough-resistant dynamic control across 3D heterogeneous geothermal reservoirs." />
+  <title>GeoPCE — Replace 10,000 Blind Plans with Physics-Coupled Autonomy</title>
   <style>
     :root {
-      color-scheme: light;
-      --canvas: #FCFBF7;
-      --surface: #F5F1E8;
-      --surface-2: #ECE6D8;
-      --card: #FFFDF9;
-      --nav-bg: rgba(252, 251, 247, 0.92);
-      --ink: #1A1D24;
-      --ink-2: #3F4450;
-      --muted: #686D7A;
-      --line: #E4DECB;
-      --line-strong: #CFC7B2;
-      --dot: #DBD3BF;
-
-      /* Three-color semantic palette */
-      --num: #1D4ED8;
-      --num-soft: #EEF3FC;
-      --num-border: #C3D4F6;
-
-      --event: #B91C1C;
-      --event-soft: #FCEEEF;
-      --event-border: #EFB9BC;
-
-      --safe: #0D9488;
-      --safe-soft: #EAF8F6;
-      --safe-border: #A9DFD9;
-
-      --code-bg: #F6F2E9;
-      --table-stripe: #FAF7F0;
-      --shadow-sm: 0 2px 10px rgba(26, 29, 36, 0.035);
-      --shadow-md: 0 14px 34px -10px rgba(26, 29, 36, 0.10);
-
-      --r-sm: 6px;
-      --r-md: 10px;
-      --r-lg: 14px;
-      --r-xl: 18px;
-      --max-w: 1200px;
-
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --paper: #FCFBF7;
+      --paper-soft: #F5F1E8;
+      --ink: #1F2421;
+      --ink-muted: #5A625D;
+      --rule: #E4DDD0;
+      --t-num: #1D4E89;     /* 岩蓝常态 */
+      --t-event: #A63A2B;   /* 绛红痛点突变 */
+      --t-safe: #176B5B;    /* 松石绿突破安全 */
+      --accent: #0E7490;
+      --radius: 14px;
     }
 
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --canvas: #111317;
-      --surface: #181B21;
-      --surface-2: #212630;
-      --card: #15181E;
-      --nav-bg: rgba(17, 19, 23, 0.90);
-      --ink: #F5F2EB;
-      --ink-2: #CBD0DA;
-      --muted: #949BA9;
-      --line: #282D37;
-      --line-strong: #39404F;
-      --dot: #262B35;
-
-      --num: #60A5FA;
-      --num-soft: rgba(96, 165, 250, 0.14);
-      --num-border: rgba(96, 165, 250, 0.34);
-
-      --event: #F87171;
-      --event-soft: rgba(248, 113, 113, 0.14);
-      --event-border: rgba(248, 113, 113, 0.34);
-
-      --safe: #2DD4BF;
-      --safe-soft: rgba(45, 212, 191, 0.14);
-      --safe-border: rgba(45, 212, 191, 0.34);
-
-      --code-bg: #181B22;
-      --table-stripe: rgba(255, 255, 255, 0.025);
-      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.45);
-    }
-
-    /* Bilingual toggle rules */
-    html[data-lang="en"] .i18n-zh { display: none !important; }
-    html[data-lang="zh"] .i18n-en { display: none !important; }
-
-    /* Semantic utility classes */
-    .t-num { color: var(--num); font-weight: 650; }
-    .t-event { color: var(--event); font-weight: 650; }
-    .t-safe { color: var(--safe); font-weight: 650; }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--canvas);
+      background: var(--paper);
       color: var(--ink);
-      font: 400 15.5px/1.64 var(--sans);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Georgia, serif;
+      line-height: 1.78;
+      font-size: 17px;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    h1, h2, h3, h4, p, figure, dl, dt, dd, pre { margin: 0; }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; height: auto; display: block; }
-    button { font: inherit; color: inherit; cursor: pointer; }
-    .mono, code, pre, td.num {
-      font-family: var(--mono);
-      font-variant-numeric: tabular-nums;
-    }
-    code {
-      font-size: 0.88em;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-    }
-    pre code { padding: 0; border: 0; background: transparent; }
-
-    :focus-visible {
-      outline: 2px solid var(--num);
-      outline-offset: 2px;
-      border-radius: 4px;
     }
 
-    .wrap {
-      width: min(var(--max-w), calc(100% - 48px));
-      margin-inline: auto;
-    }
-
-    /* Sticky Editorial Navigation */
-    .nav {
+    /* Top minimal bar */
+    header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--nav-bg);
-      backdrop-filter: saturate(150%) blur(14px);
-      -webkit-backdrop-filter: saturate(150%) blur(14px);
-      border-bottom: 1px solid var(--line);
+      background: rgba(252, 251, 247, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
     }
     .nav-inner {
-      min-height: 60px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 8px 0;
+      gap: 16px;
     }
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 750;
-      font-size: 1.06rem;
-      letter-spacing: -0.03em;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.4px;
       color: var(--ink);
-      flex-shrink: 0;
-    }
-    .brand-mark {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: var(--ink);
-      color: var(--canvas);
-      display: inline-grid;
-      place-items: center;
-      font: 700 0.72rem/1 var(--mono);
-    }
-    .brand-tag {
-      font: 500 0.72rem/1 var(--mono);
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 4px 7px;
-      letter-spacing: 0;
-    }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: nowrap;
+      text-decoration: none;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 2px;
-      flex-wrap: nowrap;
+      gap: 22px;
+      font-size: 14.5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     .nav-links a {
-      font-size: 0.81rem;
-      font-weight: 560;
-      color: var(--ink-2);
-      padding: 5px 8px;
-      border-radius: var(--r-sm);
-      white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.15s;
     }
-    .nav-links a:hover {
-      background: var(--surface);
+    .nav-links a:hover { color: var(--ink); }
+    .lang-btn {
+      border: 1px solid var(--rule);
+      background: var(--paper-soft);
       color: var(--ink);
-    }
-    .ctrl-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .lang-switch {
-      display: inline-flex;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--r-sm);
-      padding: 2px;
-      gap: 2px;
-    }
-    .lang-switch button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.75rem;
-      font-weight: 650;
-      padding: 4px 9px;
-      border-radius: 4px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-    .lang-switch button[aria-pressed="true"] {
-      background: var(--card);
-      color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 0.76rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 600;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      cursor: pointer;
     }
-    .theme-toggle:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-    .theme-toggle svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 8px 14px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--line-strong);
-      background: var(--card);
-      color: var(--ink);
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
-    .btn:hover {
-      border-color: var(--ink);
-      background: var(--surface);
-      transform: translateY(-1px);
-    }
-    .btn-primary {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--canvas);
-    }
-    .btn-primary:hover {
-      background: var(--num);
-      border-color: var(--num);
-      color: #FFFFFF;
-    }
-    .btn-tag {
-      font: 700 0.68rem/1 var(--mono);
-      padding: 3px 6px;
-      border-radius: 4px;
-      background: var(--safe-soft);
-      color: var(--safe);
-      border: 1px solid var(--safe-border);
-    }
-
-    /* LAYER 1: Split Hero (~0.78fr : 1.22fr) + Embedded 1080p Explainer Video */
-    .hero-band {
-      background-image: radial-gradient(var(--dot) 0.85px, transparent 0.85px);
-      background-size: 18px 18px;
-      border-bottom: 1px solid var(--line);
-      padding: clamp(36px, 4.5vw, 58px) 0 clamp(36px, 4.5vw, 54px);
-    }
-    .hero-grid {
+    /* Hero: Golden Ratio 0.78fr : 1.22fr */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 24px 48px;
       display: grid;
       grid-template-columns: 0.78fr 1.22fr;
-      gap: clamp(26px, 3.6vw, 46px);
+      gap: 44px;
       align-items: center;
     }
-    .venue-line {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.79rem;
-      font-weight: 650;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .venue-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 1.5px;
-      background: var(--event);
-      flex: none;
-    }
-    .hero-copy h1 {
-      font-size: clamp(2.1rem, 3.6vw, 2.95rem);
-      font-weight: 780;
-      letter-spacing: -0.04em;
-      line-height: 1.06;
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 3.6vw, 44px);
+      line-height: 1.16;
+      letter-spacing: -0.9px;
+      font-weight: 800;
       color: var(--ink);
-    }
-    .hero-subtitle {
-      display: block;
-      margin-top: 8px;
-      font-size: clamp(0.98rem, 1.35vw, 1.14rem);
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      line-height: 1.36;
-      color: var(--ink-2);
     }
     .hero-lead {
-      margin-top: 13px;
-      font-size: 0.91rem;
-      line-height: 1.62;
-      color: var(--ink-2);
-    }
-    .q-lead-title {
-      display: inline-block;
-      margin-top: 13px;
-      font-size: 0.82rem;
-      font-weight: 720;
-      color: var(--num);
-      letter-spacing: -0.01em;
-    }
-    .q-lead-title + .hero-lead {
-      margin-top: 5px;
-    }
-    .authors-compact {
-      margin-top: 14px;
-      padding: 10px 12px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      font-size: 0.78rem;
-      line-height: 1.52;
-    }
-    .authors-roster {
-      color: var(--ink);
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-    .authors-affils {
-      color: var(--muted);
-      font-size: 0.73rem;
-    }
-    .authors-note {
-      margin-top: 3px;
-      color: var(--ink-2);
-      font-size: 0.73rem;
-      font-weight: 600;
+      margin: 0 0 24px;
+      font-size: 17px;
+      color: var(--ink-muted);
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 16px;
-    }
-    .hero-actions .btn {
-      padding: 7px 11px;
-      font-size: 0.79rem;
-    }
-    .stat-ledger {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
       gap: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    .stat-ledger > div {
-      padding-right: 8px;
-      border-right: 1px solid var(--line);
-    }
-    .stat-ledger > div:last-child {
-      border-right: 0;
-      padding-right: 0;
-    }
-    .stat-ledger dd {
-      font: 700 1.08rem/1.15 var(--mono);
-      letter-spacing: -0.03em;
-    }
-    .stat-ledger dt {
-      margin-top: 4px;
-      font-size: 0.71rem;
-      line-height: 1.32;
-      color: var(--muted);
-    }
-
-    /* Hero 1080p Video Instrument Card */
-    .film-card {
-      background: var(--card);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-    .film-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 10px 14px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      font-size: 0.78rem;
-      font-weight: 650;
-      color: var(--ink-2);
-    }
-    .film-bar-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .film-live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--safe);
-    }
-    .film-bar .mono {
-      font-size: 0.73rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .film-stage {
-      background: var(--canvas);
-      position: relative;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-    }
-    .film-stage video {
-      width: 100%;
-      height: 100%;
-      aspect-ratio: 16 / 9;
-      display: block;
-      background: var(--canvas);
-      object-fit: cover;
-    }
-    .poster-facade {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      cursor: pointer;
-      display: block;
-      background: var(--canvas);
-      border: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      text-align: left;
-    }
-    .poster-facade.playing {
-      display: none;
-    }
-    .poster-facade img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .poster-play-pill {
-      position: absolute;
-      right: 16px;
-      bottom: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 15px;
-      border-radius: 999px;
-      background: rgba(26, 29, 36, 0.88);
-      color: #FCFBF7;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 8px 22px rgba(17, 19, 23, 0.26);
-      font-size: 0.78rem;
-      font-weight: 650;
-      backdrop-filter: blur(8px);
-      transition: transform 0.16s ease, background-color 0.16s ease;
-    }
-    .poster-facade:hover .poster-play-pill {
-      background: var(--num);
-      transform: translateY(-1px);
-    }
-    .poster-play-icon {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #FCFBF7;
-      color: #1A1D24;
-      display: inline-grid;
-      place-items: center;
-      flex: none;
-    }
-    .poster-play-icon svg {
-      width: 10px;
-      height: 10px;
-      margin-left: 1px;
-    }
-    .chapter-bar {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 5px;
-      padding: 9px 12px;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-    }
-    .chapter-btn {
-      border: 1px solid var(--line-strong);
-      background: var(--card);
-      color: var(--ink-2);
-      border-radius: var(--r-sm);
-      padding: 4px 4px;
-      font-size: 0.69rem;
-      font-weight: 600;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-    }
-    .chapter-btn:hover,
-    .chapter-btn.active {
-      border-color: var(--num);
-      color: var(--num);
-      background: var(--num-soft);
-    }
-    .film-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 8px 14px;
-      background: var(--card);
-      border-top: 1px solid var(--line);
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    .film-dl {
-      color: var(--num);
-      font-weight: 650;
-    }
-    .film-dl:hover { text-decoration: underline; }
-
-    /* Section Scaffold */
-    main section.layer {
-      padding: clamp(44px, 5.5vw, 68px) 0;
-      border-bottom: 1px solid var(--line);
-    }
-    main section.layer:last-of-type { border-bottom: 0; }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px 24px;
-      margin-bottom: 24px;
-    }
-    .layer-tag {
+    .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font: 700 0.73rem/1 var(--mono);
-      color: var(--num);
-      background: var(--num-soft);
-      border: 1px solid var(--num-border);
-      padding: 4px 8px;
-      border-radius: 4px;
-      margin-bottom: 8px;
-    }
-    .section-title {
-      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-      font-weight: 740;
-      letter-spacing: -0.028em;
-      line-height: 1.18;
-      color: var(--ink);
-    }
-    .section-desc {
-      margin-top: 6px;
-      max-width: 72ch;
-      font-size: 0.94rem;
-      color: var(--muted);
-      line-height: 1.58;
-    }
-
-    /* LAYER 2: Animated CSS Flow SVG Architecture & Safeguard Strip */
-    .flow-shell {
-      background: var(--card);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-    .flow-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 10px 16px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      font-size: 0.8rem;
-      font-weight: 650;
-      color: var(--ink-2);
-    }
-    .flow-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.75rem;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 14.5px;
       font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      background: #fff;
+      transition: transform 0.15s, border-color 0.15s;
     }
-    .flow-legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
     }
-    .lg-swatch {
-      width: 10px;
-      height: 3px;
-      border-radius: 2px;
-      display: inline-block;
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .video-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: #0F172A;
+      box-shadow: 0 18px 42px rgba(24, 32, 38, 0.08);
     }
-    .flow-canvas {
-      padding: 16px 18px 14px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .flow-canvas svg {
+    .video-frame video {
       display: block;
       width: 100%;
-      min-width: 820px;
-      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #0F172A;
     }
 
-    @keyframes flowForward {
-      from { stroke-dashoffset: 36; }
-      to { stroke-dashoffset: 0; }
-    }
-    @keyframes flowFeedback {
-      from { stroke-dashoffset: -44; }
-      to { stroke-dashoffset: 0; }
-    }
-    .svg-flow-num {
-      stroke-dasharray: 6 5;
-      animation: flowForward 1.8s linear infinite;
-    }
-    .svg-flow-safe {
-      stroke-dasharray: 6 5;
-      animation: flowForward 2.0s linear infinite;
-    }
-    .svg-flow-loop {
-      stroke-dasharray: 7 5;
-      animation: flowFeedback 2.6s linear infinite;
-    }
+    /* Semantic 3-color highlights (AnchorTS Warm Parchment) */
+    .t-num { color: var(--t-num); font-weight: 700; }
+    .t-event { color: var(--t-event); font-weight: 700; }
+    .t-safe { color: var(--t-safe); font-weight: 700; }
 
-    .safeguard-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 16px;
+    /* Article Body: Calm Editorial Column */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 24px 80px;
     }
-    .safeguard-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
+    .qa-section {
+      padding: 44px 0;
+      border-top: 1px solid var(--rule);
     }
-    .safeguard-head {
-      font-size: 0.82rem;
+    .qa-kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .safeguard-row {
-      font-size: 0.8rem;
-      line-height: 1.5;
-      color: var(--ink-2);
-      margin-top: 4px;
-    }
-
-    /* LAYER 3: 4 Single-Core Concept Cards + Quantitative Benchmark & Ablation Tables */
-    .concepts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .concept-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .concept-card:hover {
-      border-color: var(--line-strong);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-    .concept-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .concept-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font: 700 0.72rem/1.3 var(--mono);
-    }
-    .pill-num { background: var(--num-soft); color: var(--num); border: 1px solid var(--num-border); }
-    .pill-event { background: var(--event-soft); color: var(--event); border: 1px solid var(--event-border); }
-    .pill-safe { background: var(--safe-soft); color: var(--safe); border: 1px solid var(--safe-border); }
-    .concept-subtag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .concept-card h3 {
-      font-size: 1.14rem;
-      font-weight: 740;
-      letter-spacing: -0.02em;
-      color: var(--ink);
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--accent);
       margin-bottom: 8px;
     }
-    .concept-card p {
-      font-size: 0.88rem;
-      color: var(--ink-2);
-      line-height: 1.6;
-      margin-bottom: 12px;
+    .qa-section h2 {
+      margin: 0 0 18px;
+      font-size: clamp(23px, 2.5vw, 29px);
+      line-height: 1.3;
+      letter-spacing: -0.4px;
+      color: var(--ink);
     }
-    .concept-anchor {
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      font: 600 0.76rem/1.45 var(--mono);
-      color: var(--muted);
+    .qa-section p {
+      margin: 0 0 18px;
+      color: #2C332F;
+    }
+    .figure-box {
+      margin: 26px 0 10px;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .figure-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    /* Benchmark Tabs & Tables */
-    .bench-toolbar {
+    /* Clean Interactive Reservoir Sandbox */
+    .sandbox {
+      margin-top: 24px;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .sandbox-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    .tab-bar {
+    .regime-tabs {
       display: flex;
+      gap: 8px;
       flex-wrap: wrap;
-      gap: 6px;
     }
     .tab-btn {
-      padding: 6px 13px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--line-strong);
-      background: var(--card);
-      color: var(--ink-2);
-      font-size: 0.8rem;
+      border: 1px solid var(--rule);
+      background: #fff;
+      color: var(--ink-muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 14px;
       font-weight: 600;
-      transition: all 0.15s ease;
-    }
-    .tab-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
+      cursor: pointer;
     }
     .tab-btn.active {
       background: var(--ink);
+      color: #fff;
       border-color: var(--ink);
-      color: var(--canvas);
     }
-    .denom-note {
-      font-size: 0.76rem;
-      color: var(--muted);
+    .sandbox-chart {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .sandbox-note {
+      margin-top: 14px;
+      font-size: 15px;
+      color: #2C332F;
     }
 
-    .bench-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .bench-grid.single-col {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .bench-panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
+    /* Code & BibTeX */
+    pre {
+      background: #1C2124;
+      color: #EAECEF;
       padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .bench-panel.hidden { display: none; }
-    .bench-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    .bench-head h3 {
-      font-size: 1.04rem;
-      font-weight: 730;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-    }
-    .bench-badge {
-      font: 650 0.71rem/1 var(--mono);
-      padding: 4px 8px;
-      border-radius: 4px;
-      background: var(--surface);
-      color: var(--ink-2);
-      border: 1px solid var(--line);
-    }
-    .bench-sub {
-      font-size: 0.81rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .table-wrap {
+      border-radius: 10px;
       overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      background: var(--canvas);
-    }
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.81rem;
-      text-align: left;
-    }
-    table.data-table th {
-      background: var(--surface);
-      color: var(--ink-2);
-      font-weight: 700;
-      font-size: 0.72rem;
-      letter-spacing: 0.02em;
-      padding: 9px 11px;
-      border-bottom: 1px solid var(--line);
-      white-space: nowrap;
-    }
-    table.data-table td {
-      padding: 8.5px 11px;
-      border-bottom: 1px solid var(--line);
-      color: var(--ink-2);
-      vertical-align: middle;
-    }
-    table.data-table tr:last-child td { border-bottom: 0; }
-    table.data-table tbody tr:nth-child(even) { background: var(--table-stripe); }
-    table.data-table tr.lead-row td {
-      font-weight: 650;
-      color: var(--ink);
-    }
-    .badge-safe, .badge-num, .badge-event {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font: 700 0.71rem/1.35 var(--mono);
-      white-space: nowrap;
-    }
-    .badge-safe { background: var(--safe-soft); color: var(--safe); border: 1px solid var(--safe-border); }
-    .badge-num { background: var(--num-soft); color: var(--num); border: 1px solid var(--num-border); }
-    .badge-event { background: var(--event-soft); color: var(--event); border: 1px solid var(--event-border); }
-
-    .regime-duo {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .regime-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 12px 14px;
-    }
-    .regime-title {
-      font-size: 0.83rem;
-      font-weight: 720;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .regime-box p {
-      font-size: 0.8rem;
-      color: var(--ink-2);
-      line-height: 1.54;
+      font-size: 13.5px;
+      line-height: 1.6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    /* LAYER 4: Interactive 6-Figure Evidence Gallery */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 18px;
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    .filter-btn {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--card);
-      color: var(--ink-2);
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-    .filter-btn:hover {
-      border-color: var(--num);
-      color: var(--num);
-    }
-    .filter-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--canvas);
-    }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .fig-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      cursor: zoom-in;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .fig-card.hidden { display: none; }
-    .fig-card.span-2 { grid-column: 1 / -1; }
-    .fig-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--line-strong);
-      box-shadow: var(--shadow-md);
-    }
-    .fig-media {
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--line);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .fig-media img {
-      width: 100%;
-      height: auto;
-      max-height: 420px;
-      object-fit: contain;
-      border-radius: 4px;
-    }
-    .fig-card.span-2 .fig-media img {
-      max-height: 460px;
-    }
-    .fig-body {
-      padding: 15px 18px 17px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .fig-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .fig-kicker {
-      font: 700 0.72rem/1 var(--mono);
-      color: var(--num);
-    }
-    .fig-zoom-pill {
-      font-size: 0.71rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .fig-title {
-      font-size: 1.02rem;
-      font-weight: 730;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      line-height: 1.32;
-    }
-    .fig-caption {
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
+    footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
 
-    /* LAYER 5: Open-Science Resources & 1-Click BibTeX */
-    .resource-cards {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .res-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    a.res-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--num);
-    }
-    .res-type {
-      font: 700 0.7rem/1 var(--mono);
-      color: var(--num);
-      margin-bottom: 5px;
-    }
-    .res-title {
-      font-size: 0.98rem;
-      font-weight: 730;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
-    .res-desc {
-      font-size: 0.79rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .res-status {
-      font: 650 0.74rem/1.3 var(--mono);
-      color: var(--safe);
-    }
-
-    .code-split {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .code-panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-      min-width: 0;
-    }
-    .code-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .code-head h3 {
-      font-size: 0.96rem;
-      font-weight: 730;
-      color: var(--ink);
-    }
-    .copy-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.76rem;
-      font-weight: 650;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .copy-btn:hover {
-      border-color: var(--num);
-      color: var(--num);
-    }
-    pre.code-box {
-      padding: 13px 14px;
-      background: var(--code-bg);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      overflow-x: auto;
-      font-size: 0.76rem;
-      line-height: 1.56;
-      color: var(--ink);
-    }
-
-    /* Footer */
-    footer.site-footer {
-      border-top: 1px solid var(--line);
-      background: var(--surface);
-      padding: 24px 0 36px;
-      font-size: 0.79rem;
-      color: var(--muted);
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .footer-links a {
-      color: var(--ink-2);
-      font-weight: 600;
-    }
-    .footer-links a:hover { color: var(--num); }
-
-    /* Lightbox Modal */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(17, 19, 23, 0.84);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox-dialog {
-      background: var(--card);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--r-xl);
-      max-width: 1100px;
-      width: 100%;
-      max-height: 92vh;
-      overflow: auto;
-      padding: 18px 22px 20px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
-    }
-    .lightbox-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .lightbox-bar h3 {
-      font-size: 1rem;
-      font-weight: 730;
-      color: var(--ink);
-    }
-    .lightbox-controls {
-      display: flex;
-      gap: 6px;
-    }
-    .lightbox-btn {
-      padding: 5px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.77rem;
-      font-weight: 650;
-    }
-    .lightbox-btn:hover { border-color: var(--num); color: var(--num); }
-    .lightbox-img-wrap {
-      background: #FFFFFF;
-      padding: 10px;
-      border-radius: var(--r-md);
-      border: 1px solid var(--line);
-    }
-    .lightbox-img {
-      width: 100%;
-      height: auto;
-      max-height: 68vh;
-      object-fit: contain;
-    }
-    .lightbox-desc {
-      margin-top: 10px;
-      font-size: 0.83rem;
-      color: var(--ink-2);
-      line-height: 1.56;
-    }
-
-    @media (max-width: 1180px) {
-      .brand-tag { display: none; }
-    }
-
-    @media (max-width: 1024px) {
-      .hero-grid,
-      .safeguard-grid,
-      .concepts-grid,
-      .bench-grid,
-      .regime-duo,
-      .gallery-grid,
-      .resource-cards,
-      .code-split {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .fig-card.span-2 { grid-column: auto; }
-      .nav-links { display: none; }
-    }
-
-    @media (max-width: 640px) {
-      .wrap { width: calc(100% - 28px); }
-      .chapter-bar {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .stat-ledger {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-      .stat-ledger > div:nth-child(2) { border-right: 0; padding-right: 0; }
-      .concept-card, .bench-panel, .code-panel { padding: 15px 16px; }
-      pre.code-box { font-size: 0.71rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .svg-flow-num, .svg-flow-safe, .svg-flow-loop { animation: none !important; }
-      .btn, .concept-card, .fig-card, .res-card { transition: none !important; }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 32px; gap: 28px; }
+      .nav-links a.hide-sm { display: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Sticky Warm-Paper Editorial Header -->
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#overview">
-        <span class="brand-mark">G</span>
-        <span>GeoPCE</span>
-        <span class="brand-tag">
-          <span class="i18n-en">Petroleum Science · Open Portal</span>
-          <span class="i18n-zh">Petroleum Science · 开源门户</span>
-        </span>
-      </a>
-
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#overview"><span class="i18n-en">Q1–Q2 Story</span><span class="i18n-zh">Q1–Q2 痛点与短片</span></a>
-          <a href="#architecture"><span class="i18n-en">Q3 Physics</span><span class="i18n-zh">Q3 物理耦合</span></a>
-          <a href="#benchmarks"><span class="i18n-en">Q4 Evidence</span><span class="i18n-zh">Q4 盲测实证</span></a>
-          <a href="#gallery"><span class="i18n-en">Q5 Control &amp; Figs</span><span class="i18n-zh">Q5 调控与主图</span></a>
-          <a href="#resources"><span class="i18n-en">Q6 Reproduce</span><span class="i18n-zh">Q6 开源复现</span></a>
-        </nav>
-
-        <div class="ctrl-group">
-          <div class="lang-switch" role="group" aria-label="Language switch">
-            <button type="button" data-lang="en" aria-pressed="true">EN</button>
-            <button type="button" data-lang="zh" aria-pressed="false">中文</button>
-          </div>
-
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light theme">
-            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <span id="themeLabel"><span class="i18n-en">Dark</span><span class="i18n-zh">暗色</span></span>
-          </button>
-        </div>
-      </div>
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">GeoPCE</a>
+      <nav class="nav-links">
+        <a href="#q1" class="hide-sm" data-en="Problem" data-zh="痛点">Problem</a>
+        <a href="#q2" class="hide-sm" data-en="Mechanism" data-zh="机制">Mechanism</a>
+        <a href="#q3" class="hide-sm" data-en="Interactive Proof" data-zh="交互验证">Interactive Proof</a>
+        <a href="#q4" class="hide-sm" data-en="Cite" data-zh="引用">Cite</a>
+        <button class="lang-btn" id="langToggle" type="button">中文</button>
+      </nav>
     </div>
   </header>
 
-  <!-- LAYER 1: Split Hero (~0.78fr : 1.22fr) + Embedded 1080p English Explainer Video -->
-  <section class="hero-band" id="overview">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="venue-line">
-          <span class="venue-dot"></span>
-          <span class="i18n-en">Petroleum Science · Lifecycle Geothermal Resource Development</span>
-          <span class="i18n-zh">Petroleum Science · 地热资源全生命周期自主开发</span>
-        </div>
-
-        <h1>GeoPCE</h1>
-        <span class="hero-subtitle">
-          <span class="i18n-en">A physics-coupled neural operator agent for autonomous lifecycle geothermal resource development</span>
-          <span class="i18n-zh">面向地热资源全生命周期自主开发的物理耦合神经算子智能体</span>
-        </span>
-
-        <div class="q-lead-title">
-          <span class="i18n-en">Q1 · Why do conventional geothermal surrogates fail over twenty years?</span>
-          <span class="i18n-zh">Q1 · 为什么传统地热代理模型在二十年尺度上频频失效？</span>
-        </div>
-
-        <p class="hero-lead">
-          <span class="i18n-en">
-            Conventional field planning faces a bind: full-physics simulators like <code>open-DARTS</code> take a median <span class="t-num">206&nbsp;s</span> per 20-year run, whereas decoupled surrogates paired with blind static sampling ignore one-way Darcy advection, amplify small well-pressure errors, and invite boundary collapse. <strong>GeoPCE</strong> embeds directed physics inside a <span class="t-num">~0.18&nbsp;s</span> neural operator (<span class="t-num">&gt;1,100&times;</span> faster than <code>open-DARTS</code>) and pairs it with safety-calibrated multi-well control—cutting peak producer cooling by <span class="t-event">&minus;19.3%</span> relative to <code>Optimal Static</code> while keeping <span class="t-safe">30 / 30</span> full-physics replays strictly safe.
-          </span>
-          <span class="i18n-zh">
-            传统地热开发规划往往两头受掣：全物理数值模拟（<code>open-DARTS</code> 单次二十年推演中位耗时 <span class="t-num">206 秒</span>）难以支撑万例级全局寻优；而解耦代理模型搭配投产前盲目静态采样，不仅漏掉了单向达西流速引导，还会在微弱压差下放大井流误差并诱发边界热崩溃。<strong>GeoPCE</strong> 将单向水热耦合与全储层质量守恒嵌入 <span class="t-num">~0.18 秒</span>神经算子（较 <code>open-DARTS</code> 提速逾 <span class="t-num">1,100 倍</span>），并联合安全标定智能体在强水窜储层将峰值降温压低 <span class="t-event">19.3%</span>（较最优静态方案），实现 <span class="t-safe">30 / 30</span> 全物理复算零越界。
-          </span>
-        </p>
-
-        <div class="authors-compact">
-          <div class="authors-roster">
-            Yongan Zhang<sup>1,2</sup> &nbsp;&middot;&nbsp;
-            Junwei Zhang<sup>2,3,*</sup> &nbsp;&middot;&nbsp;
-            Yizheng Li<sup>1,2</sup> &nbsp;&middot;&nbsp;
-            Yuntian Chen<sup>2,*</sup> &nbsp;&middot;&nbsp;
-            Zhangxing Chen<sup>2,*</sup>
-          </div>
-          <div class="authors-affils">
-            <span class="i18n-en">
-              <sup>1</sup> The Hong Kong Polytechnic University, Hong Kong, China &nbsp;&middot;&nbsp;
-              <sup>2</sup> Eastern Institute of Technology, Ningbo, China &nbsp;&middot;&nbsp;
-              <sup>3</sup> University of Chinese Academy of Sciences, Beijing, China
-            </span>
-            <span class="i18n-zh">
-              <sup>1</sup> 香港理工大学 &nbsp;&middot;&nbsp;
-              <sup>2</sup> 宁波东方理工大学 &nbsp;&middot;&nbsp;
-              <sup>3</sup> 中国科学院大学
-            </span>
-          </div>
-          <div class="authors-note">
-            <span class="i18n-en"><sup>*</sup> Corresponding authors &nbsp;&middot;&nbsp; Funding: None</span>
-            <span class="i18n-zh"><sup>*</sup> 通讯作者 &nbsp;&middot;&nbsp; 基金资助：无（Funding: None）</span>
-          </div>
-        </div>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/YonganZhang/GeoPCE" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.39-3.87-1.39-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            <span class="i18n-en">GitHub Code</span><span class="i18n-zh">GitHub 源码</span>
-          </a>
-          <a class="btn" href="https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            <span class="i18n-en">HF Benchmark</span><span class="i18n-zh">HF 基准数据</span>
-          </a>
-          <a class="btn" href="https://github.com/YonganZhang/GeoPCE/tree/main/code_ocean_capsule" target="_blank" rel="noopener">
-            <span class="i18n-en">Code Ocean</span><span class="i18n-zh">计算胶囊</span>
-            <span class="btn-tag">23/23 CPU</span>
-          </a>
-          <a class="btn" href="#gallery">
-            <span class="i18n-en">Figures (1–6)</span><span class="i18n-zh">主图 (1–6)</span>
-          </a>
-          <a class="btn" href="#cite">
-            <span class="i18n-en">BibTeX</span><span class="i18n-zh">引用 BibTeX</span>
-          </a>
-        </div>
-
-        <dl class="stat-ledger">
-          <div>
-            <dd class="t-num">&gt;1,100&times;</dd>
-            <dt>
-              <span class="i18n-en">~0.18 s vs. 206 s DARTS median</span>
-              <span class="i18n-zh">~0.18 秒 vs. DARTS 中位 206 秒</span>
-            </dt>
-          </div>
-          <div>
-            <dd class="t-num">1.50%</dd>
-            <dt>
-              <span class="i18n-en">Blind T MRE (0.40% P, n=115)</span>
-              <span class="i18n-zh">115例盲测温度误差 (压力 0.40%)</span>
-            </dt>
-          </div>
-          <div>
-            <dd class="t-event">&minus;19.3%</dd>
-            <dt>
-              <span class="i18n-en">Peak cooling vs. Static (3.27&rarr;2.64 &deg;C)</span>
-              <span class="i18n-zh">较静态降峰值冷却 (3.27&rarr;2.64 &deg;C)</span>
-            </dt>
-          </div>
-          <div>
-            <dd class="t-safe">30 / 30</dd>
-            <dt>
-              <span class="i18n-en">Verified &le;10 &deg;C &amp; &le;35 MPa</span>
-              <span class="i18n-zh">全物理复算 100% 安全达标</span>
-            </dt>
-          </div>
-        </dl>
+  <section class="hero">
+    <div>
+      <h1 data-en="Replace 10,000 blind plans with physics-coupled autonomy."
+          data-zh="用物理耦合自主调控，取代一万次盲目试算。">
+        Replace 10,000 blind plans with physics-coupled autonomy.
+      </h1>
+      <p class="hero-lead"
+         data-en="A physics-coupled 4D neural operator agent that steers 30-year geothermal well schedules in real time—cutting mass-balance error by 19.9% at 1,100x speedup and protecting wells from premature cold-water breakthrough."
+         data-zh="将达西渗流与质量守恒写进四维神经算子，让智能体在 30 年地热开发中每 5 年自适应调度注采：提速 1,100 倍、质量残差降 19.9%、通道井温降削减 19.3%。">
+        A physics-coupled 4D neural operator agent that steers 30-year geothermal well schedules in real time—cutting mass-balance error by 19.9% at 1,100x speedup and protecting wells from premature cold-water breakthrough.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/YonganZhang/GeoPCE" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark" target="_blank" rel="noopener" data-en="115-Case Dataset" data-zh="115 组盲测数据集">115-Case Dataset</a>
+        <a class="btn" href="#q4" data-en="BibTeX" data-zh="引用">BibTeX</a>
       </div>
+    </div>
 
-      <!-- Right Column (1.22fr): Embedded 1080p Research Explainer Video -->
-      <div class="film-card">
-        <div class="film-bar">
-          <span class="film-bar-left">
-            <span class="film-live-dot"></span>
-            <span class="i18n-en">Q2 · Watch the 1080p Research Story</span>
-            <span class="i18n-zh">Q2 · 观看 1080p 科研逻辑导读短片</span>
-          </span>
-          <span class="mono">01:52 &middot; 1920&times;1080 &middot; H.264</span>
-        </div>
-
-        <div class="film-stage">
-          <video id="explainerVideo" controls playsinline preload="none" poster="assets/video_poster.png" aria-label="GeoPCE 1080p English explainer video">
-            <source src="https://github.com/YonganZhang/GeoPCE/releases/download/v1.0.0/geopce-explainer.mp4" type="video/mp4" />
-            Your browser does not support embedded MP4 playback.
-            <a href="https://github.com/YonganZhang/GeoPCE/releases/download/v1.0.0/geopce-explainer.mp4">Watch 1080p MP4</a>.
-          </video>
-          <button class="poster-facade" id="posterFacade" type="button" aria-label="Play 1080p English research explainer video">
-            <img src="assets/video_poster.png" alt="GeoPCE 1080p English explainer video poster preview" />
-            <span class="poster-play-pill">
-              <span class="poster-play-icon">
-                <svg viewBox="0 0 12 12" fill="currentColor"><polygon points="2.5,1.5 10.5,6 2.5,10.5"/></svg>
-              </span>
-              <span class="i18n-en">Play 1080p Film &middot; 01:52</span>
-              <span class="i18n-zh">播放 1080p 导读 &middot; 01:52</span>
-            </span>
-          </button>
-        </div>
-
-        <div class="chapter-bar" role="toolbar" aria-label="Video scene chapters">
-          <button class="chapter-btn" type="button" data-seek="0">
-            <span class="i18n-en">0:00 Problem</span><span class="i18n-zh">0:00 行业痛点</span>
-          </button>
-          <button class="chapter-btn" type="button" data-seek="18">
-            <span class="i18n-en">0:18 Darcy Net</span><span class="i18n-zh">0:18 耦合算子</span>
-          </button>
-          <button class="chapter-btn" type="button" data-seek="37">
-            <span class="i18n-en">0:37 115 Blind</span><span class="i18n-zh">0:37 115例盲测</span>
-          </button>
-          <button class="chapter-btn" type="button" data-seek="56">
-            <span class="i18n-en">0:56 Dipole MPC</span><span class="i18n-zh">0:56 偶极调控</span>
-          </button>
-          <button class="chapter-btn" type="button" data-seek="76">
-            <span class="i18n-en">1:16 Regimes</span><span class="i18n-zh">1:16 适配规律</span>
-          </button>
-          <button class="chapter-btn" type="button" data-seek="96">
-            <span class="i18n-en">1:36 Open Code</span><span class="i18n-zh">1:36 开源复现</span>
-          </button>
-        </div>
-
-        <div class="film-foot">
-          <span>
-            <span class="i18n-en">Click play or jump to any scene above &middot; Zero-black-frame poster preview</span>
-            <span class="i18n-zh">点击播放或上方章节直达对应片段 &middot; 高清首帧海报零黑框加载</span>
-          </span>
-          <a class="film-dl" href="https://github.com/YonganZhang/GeoPCE/releases/download/v1.0.0/geopce-explainer.mp4" target="_blank" rel="noopener">
-            <span class="i18n-en">Download 1080p MP4 (40 MB) &darr;</span>
-            <span class="i18n-zh">下载 1080p MP4 (40 MB) &darr;</span>
-          </a>
-        </div>
-      </div>
+    <div class="video-frame">
+      <video controls preload="metadata" poster="assets/video_poster_play.png">
+        <source src="assets/geopce-explainer.mp4" type="video/mp4" />
+      </video>
     </div>
   </section>
 
-  <main class="wrap">
-
-    <!-- LAYER 2: Q3 · How GeoPCE Couples Physics -->
-    <section class="layer" id="architecture">
-      <div class="section-head">
-        <div>
-          <div class="layer-tag">
-            <span class="i18n-en">Q3 · HOW GEOPCE COUPLES PHYSICS</span>
-            <span class="i18n-zh">Q3 · GeoPCE 如何耦合流体物理并守住边界</span>
-          </div>
-          <h2 class="section-title">
-            <span class="i18n-en">How does GeoPCE couple subsurface physics without destabilizing control?</span>
-            <span class="i18n-zh">GeoPCE 如何把达西物理与工程红线耦合进神经算子，而不让误差失控？</span>
-          </h2>
-          <p class="section-desc">
-            <span class="i18n-en">
-              In porous rock, pressure equilibrates globally as an elliptic field while cold water advances along sharp advective paths. GeoPCE respects that asymmetry: it routes gradient-detached Darcy flow one way from pressure to temperature, closes surface production through whole-reservoir pore-volume mass balance, and optimizes well rates inside margins calibrated across 123 validation reservoirs.
-            </span>
-            <span class="i18n-zh">
-              在地下多孔介质中，压力呈全局椭圆型快速均衡，而冷水冷锋则沿着高渗通道以尖锐对流形式推进。GeoPCE 顺应这一数学非对称性：将梯度截断的三维达西流速单向注入温度分支，经全储层孔隙体积质量守恒投影闭环地面流量，并在 123 座验证储层标定的安全包络内执行多井滚动寻优。
-            </span>
-          </p>
-        </div>
-      </div>
-
-      <div class="flow-shell">
-        <div class="flow-topbar">
-          <span>
-            <span class="i18n-en">Closed-Loop GeoPCE Execution Pipeline (80&times;80&times;5 Grid &middot; 20 Annual Steps)</span>
-            <span class="i18n-zh">GeoPCE 四维预测—投影—闭环调控全链路流图（80&times;80&times;5 网格 &middot; 20 年步长）</span>
-          </span>
-          <div class="flow-legend">
-            <span><i class="lg-swatch" style="background:var(--num)"></i><span class="i18n-en">Causal Darcy State Flow</span><span class="i18n-zh">单向达西物理流</span></span>
-            <span><i class="lg-swatch" style="background:var(--event)"></i><span class="i18n-en">0.0 Stop-Grad / Redline Gate</span><span class="i18n-zh">梯度阻断 / 安全红线</span></span>
-            <span><i class="lg-swatch" style="background:var(--safe)"></i><span class="i18n-en">Mass Closure &amp; Policy Loop</span><span class="i18n-zh">质量守恒与策略反馈</span></span>
-          </div>
-        </div>
-
-        <div class="flow-canvas">
-          <svg viewBox="0 0 1120 264" role="img" aria-label="GeoPCE four-stage animated causal workflow">
-            <title>GeoPCE Causal Thermo-Hydraulic Operator and Safety-Calibrated Control Pipeline</title>
-
-            <!-- Stage 1: 18-Ch 4D Subsurface Inputs -->
-            <rect x="14" y="28" width="212" height="156" rx="11" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
-            <rect x="26" y="40" width="58" height="19" rx="4" fill="var(--num-soft)" stroke="var(--num-border)"/>
-            <text x="55" y="53" class="mono i18n-en" font-size="9.5" font-weight="700" fill="var(--num)" text-anchor="middle">STAGE 1</text>
-            <text x="55" y="53" class="mono i18n-zh" font-size="9.5" font-weight="700" fill="var(--num)" text-anchor="middle">阶段 1</text>
-            <text x="26" y="79" class="i18n-en" font-size="13.2" font-weight="750" fill="var(--ink)">18-Ch 4D Inputs X</text>
-            <text x="26" y="79" class="i18n-zh" font-size="13.2" font-weight="750" fill="var(--ink)">18 通道四维输入 X</text>
-            <text x="26" y="100" class="mono i18n-en" font-size="10.2" fill="var(--ink-2)">80×80×5 · t ∈ [1..20 yr]</text>
-            <text x="26" y="100" class="mono i18n-zh" font-size="10.2" fill="var(--ink-2)">80×80×5 · t ∈ [1..20 年]</text>
-            <text x="26" y="121" class="i18n-en" font-size="10.8" fill="var(--muted)">Permeability k(x), porosity φ(x)</text>
-            <text x="26" y="121" class="i18n-zh" font-size="10.8" fill="var(--muted)">渗透率 k(x) 与孔隙度 φ(x)</text>
-            <text x="26" y="139" class="i18n-en" font-size="10.8" fill="var(--muted)">Initial P_ini, T_ini &amp; depth maps</text>
-            <text x="26" y="139" class="i18n-zh" font-size="10.8" fill="var(--muted)">初始压力 P_ini、温度 T_ini 与埋深</text>
-            <text x="26" y="157" class="i18n-en" font-size="10.8" fill="var(--ink-2)" font-weight="600">Schedules m(t) ∈ [0.70, 1.30]</text>
-            <text x="26" y="157" class="i18n-zh" font-size="10.8" fill="var(--ink-2)" font-weight="600">多井调流倍率 m(t) ∈ [0.70, 1.30]</text>
-
-            <!-- Arrow 1 -> 2 -->
-            <line x1="226" y1="106" x2="268" y2="106" stroke="var(--num)" stroke-width="2.2" class="svg-flow-num"/>
-            <polygon points="268,101 278,106 268,111" fill="var(--num)"/>
-
-            <!-- Stage 2: Directed Darcy-Coupled U-FNO -->
-            <rect x="280" y="16" width="286" height="180" rx="11" fill="var(--card)" stroke="var(--num)" stroke-width="1.6"/>
-            <rect x="294" y="28" width="150" height="19" rx="4" fill="var(--num-soft)" stroke="var(--num-border)"/>
-            <text x="369" y="41" class="mono i18n-en" font-size="9.5" font-weight="700" fill="var(--num)" text-anchor="middle">STAGE 2 · +0.21% PARAMS</text>
-            <text x="369" y="41" class="mono i18n-zh" font-size="9.5" font-weight="700" fill="var(--num)" text-anchor="middle">阶段 2 · 仅增 +0.21% 参数</text>
-
-            <!-- Top sub-box: Pressure U-FNO -->
-            <rect x="294" y="55" width="258" height="44" rx="7" fill="var(--surface)" stroke="var(--line-strong)"/>
-            <text x="306" y="74" class="i18n-en" font-size="11.8" font-weight="700" fill="var(--ink)">Pressure U-FNO (Elliptic ΔP̂)</text>
-            <text x="306" y="74" class="i18n-zh" font-size="11.8" font-weight="700" fill="var(--ink)">压力 U-FNO（全局椭圆压差 ΔP̂）</text>
-            <text x="306" y="90" class="mono i18n-en" font-size="9.8" fill="var(--num)">0.40% blind P MRE · −8.9% cone RMSE</text>
-            <text x="306" y="90" class="mono i18n-zh" font-size="9.8" fill="var(--num)">盲测压力误差 0.40% · 近井降 8.9%</text>
-
-            <!-- Causal one-way Darcy arrow + Stop-grad badge -->
-            <line x1="358" y1="99" x2="358" y2="127" stroke="var(--num)" stroke-width="2.2" class="svg-flow-num"/>
-            <polygon points="353,125 358,134 363,125" fill="var(--num)"/>
-            <rect x="372" y="104" width="176" height="22" rx="4" fill="var(--event-soft)" stroke="var(--event-border)"/>
-            <text x="460" y="118.5" class="mono i18n-en" font-size="9.2" font-weight="700" fill="var(--event)" text-anchor="middle">Detached v_D, S_cum (0.0 rev-grad)</text>
-            <text x="460" y="118.5" class="mono i18n-zh" font-size="9.2" font-weight="700" fill="var(--event)" text-anchor="middle">梯度截断 v_D, S_cum (0.0 反传)</text>
-
-            <!-- Bottom sub-box: Upwind Thermal U-FNO -->
-            <rect x="294" y="135" width="258" height="49" rx="7" fill="var(--num-soft)" stroke="var(--num-border)"/>
-            <text x="306" y="154" class="i18n-en" font-size="11.8" font-weight="700" fill="var(--ink)">Thermal U-FNO (G_T + Upwind H)</text>
-            <text x="306" y="154" class="i18n-zh" font-size="11.8" font-weight="700" fill="var(--ink)">温度 U-FNO（G_T + 迎风锐化头 H）</text>
-            <text x="306" y="172" class="mono i18n-en" font-size="9.8" fill="var(--num)">1.50% blind T MRE · ~0.18 s (&gt;1,100×)</text>
-            <text x="306" y="172" class="mono i18n-zh" font-size="9.8" fill="var(--num)">盲测温度误差 1.50% · ~0.18 s (&gt;1,100×)</text>
-
-            <!-- Arrow 2 -> 3 -->
-            <line x1="566" y1="106" x2="608" y2="106" stroke="var(--safe)" stroke-width="2.2" class="svg-flow-safe"/>
-            <polygon points="608,101 618,106 608,111" fill="var(--safe)"/>
-
-            <!-- Stage 3: Pore-Volume Mass Closure & ORC -->
-            <rect x="620" y="28" width="222" height="156" rx="11" fill="var(--card)" stroke="var(--safe)" stroke-width="1.5"/>
-            <rect x="632" y="40" width="128" height="19" rx="4" fill="var(--safe-soft)" stroke="var(--safe-border)"/>
-            <text x="696" y="53" class="mono i18n-en" font-size="9.5" font-weight="700" fill="var(--safe)" text-anchor="middle">STAGE 3 · V_p CLOSURE</text>
-            <text x="696" y="53" class="mono i18n-zh" font-size="9.5" font-weight="700" fill="var(--safe)" text-anchor="middle">阶段 3 · V_p 守恒投影</text>
-            <text x="632" y="79" class="i18n-en" font-size="13" font-weight="750" fill="var(--ink)">Global Mass &amp; ORC Plant</text>
-            <text x="632" y="79" class="i18n-zh" font-size="13" font-weight="750" fill="var(--ink)">全局质量守恒与 ORC 核算</text>
-            <text x="632" y="100" class="mono i18n-en" font-size="10" fill="var(--safe)">−19.9% Mass · −16.1% Energy PDE</text>
-            <text x="632" y="100" class="mono i18n-zh" font-size="10" fill="var(--safe)">质量残差 −19.9% · 能量 −16.1%</text>
-            <text x="632" y="121" class="i18n-en" font-size="10.8" fill="var(--muted)">Whole-pore density balance Q̂_prod</text>
-            <text x="632" y="121" class="i18n-zh" font-size="10.8" fill="var(--muted)">全储层孔隙密度闭合产液 Q̂_prod</text>
-            <text x="632" y="139" class="i18n-en" font-size="10.8" fill="var(--muted)">IAPWS-IF97 + 8 MWth ORC &amp; pumps</text>
-            <text x="632" y="139" class="i18n-zh" font-size="10.8" fill="var(--muted)">IAPWS-IF97 井筒 + 8 MWth 发电核算</text>
-            <text x="632" y="158" class="mono i18n-en" font-size="10" font-weight="700" fill="var(--ink)">100% ordinal NPV rank restored</text>
-            <text x="632" y="158" class="mono i18n-zh" font-size="10" font-weight="700" fill="var(--ink)">100% 恢复方案净现值排序一致</text>
-
-            <!-- Arrow 3 -> 4 -->
-            <line x1="842" y1="106" x2="880" y2="106" stroke="var(--safe)" stroke-width="2.2" class="svg-flow-safe"/>
-            <polygon points="880,101 890,106 880,111" fill="var(--safe)"/>
-
-            <!-- Stage 4: Calibrated CEM-MPC Control Agent -->
-            <rect x="892" y="28" width="218" height="156" rx="11" fill="var(--surface)" stroke="var(--event-border)" stroke-width="1.5"/>
-            <rect x="904" y="40" width="138" height="19" rx="4" fill="var(--event-soft)" stroke="var(--event-border)"/>
-            <text x="973" y="53" class="mono i18n-en" font-size="9.5" font-weight="700" fill="var(--event)" text-anchor="middle">STAGE 4 · CEM-MPC AGENT</text>
-            <text x="973" y="53" class="mono i18n-zh" font-size="9.5" font-weight="700" fill="var(--event)" text-anchor="middle">阶段 4 · CEM-MPC 控制</text>
-            <text x="904" y="79" class="i18n-en" font-size="13" font-weight="750" fill="var(--ink)">Safety-Calibrated Policy</text>
-            <text x="904" y="79" class="i18n-zh" font-size="13" font-weight="750" fill="var(--ink)">安全标定动态控制智能体</text>
-            <text x="904" y="100" class="mono i18n-en" font-size="9.8" fill="var(--event)">+5.73 °C &amp; +0.77 MPa buffers</text>
-            <text x="904" y="100" class="mono i18n-zh" font-size="9.8" fill="var(--event)">+5.73 °C 与 +0.77 MPa 安全余量</text>
-            <text x="904" y="121" class="i18n-en" font-size="10.6" fill="var(--muted)">10,000-plan search (28–55 s GPU)</text>
-            <text x="904" y="121" class="i18n-zh" font-size="10.6" fill="var(--muted)">万套方案探索 (单卡 28–55 秒)</text>
-            <text x="904" y="139" class="i18n-en" font-size="10.6" fill="var(--ink-2)">Res 1: <tspan font-weight="700" fill="var(--event)">−19.3%</tspan> cooling (76/80 yr)</text>
-            <text x="904" y="139" class="i18n-zh" font-size="10.6" fill="var(--ink-2)">储层 1：<tspan font-weight="700" fill="var(--event)">−19.3%</tspan> 降温 (76/80 井年)</text>
-            <text x="904" y="158" class="mono i18n-en" font-size="9.4" font-weight="700" fill="var(--safe)">Res 2: 0/40 restraint · 30/30 safe</text>
-            <text x="904" y="158" class="mono i18n-zh" font-size="9.4" font-weight="700" fill="var(--safe)">储层 2：0/40 克制 · 30/30 零越界</text>
-
-            <!-- Closed-Loop Multi-Well Rate Feedback Path (Stage 4 -> Stage 1) -->
-            <path d="M1001,184 L1001,232 L120,232 L120,192" fill="none" stroke="var(--safe)" stroke-width="2.1" class="svg-flow-loop"/>
-            <polygon points="115,194 120,184 125,194" fill="var(--safe)"/>
-            <rect x="348" y="219" width="424" height="24" rx="12" fill="var(--card)" stroke="var(--safe-border)"/>
-            <text x="560" y="234.5" class="mono i18n-en" font-size="10.2" font-weight="700" fill="var(--safe)" text-anchor="middle">Closed-Loop Multi-Well Rate Reallocation m*(t) (≤10 °C &amp; ≤35 MPa)</text>
-            <text x="560" y="234.5" class="mono i18n-zh" font-size="10.2" font-weight="700" fill="var(--safe)" text-anchor="middle">闭环多井注水分配 m*(t)（全物理严守 ≤10 °C 冷却与 ≤35 MPa 压力红线）</text>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Three Physical Safeguards Contrast Strip -->
-      <div class="safeguard-grid">
-        <div class="safeguard-card">
-          <div class="safeguard-head">
-            <span class="i18n-en">1. Causal One-Way Darcy Routing</span>
-            <span class="i18n-zh">1. 单向因果达西流速注入</span>
-          </div>
-          <div class="safeguard-row">
-            <span class="i18n-en"><span class="t-event">Why naive mixing fails:</span> Feeding sharp thermal fronts back into pressure corrupts smooth elliptic modes and inflates mass residuals by <span class="t-event">+75%</span> vs. detached routing.</span>
-            <span class="i18n-zh"><span class="t-event">双向混联为何失效：</span>尖锐冷锋反向扰动平滑的椭圆压力模态，使质量守恒残差较单向截断方案暴涨 <span class="t-event">+75%</span>。</span>
-          </div>
-          <div class="safeguard-row">
-            <span class="i18n-en"><span class="t-safe">GeoPCE safeguard:</span> Gradient-detached P&rarr;T upwind coupling cuts blind mass residuals by <span class="t-safe">19.9%</span> relative to decoupled <code>Base PCNO</code>.</span>
-            <span class="i18n-zh"><span class="t-safe">GeoPCE 破局机制：</span>梯度截断单向迎风耦合，使 115 座盲测储层的质量残差较解耦基线 <code>Base PCNO</code> 下降 <span class="t-safe">19.9%</span>。</span>
-          </div>
-        </div>
-
-        <div class="safeguard-card">
-          <div class="safeguard-head">
-            <span class="i18n-en">2. Whole-Reservoir Pore-Volume Closure</span>
-            <span class="i18n-zh">2. 全储层孔隙体积质量守恒投影</span>
-          </div>
-          <div class="safeguard-row">
-            <span class="i18n-en"><span class="t-event">Why local flux breaks:</span> Deriving well rates from ~0.25 MPa Peaceman drawdowns magnifies small pressure errors into <span class="t-event">&gt;21%</span> flow error and flips <span class="t-event">2 / 5</span> NPV rankings.</span>
-            <span class="i18n-zh"><span class="t-event">局部压差为何失真：</span>仅凭约 0.25 MPa 井周压差算产液会放大微小压力误差，引发 <span class="t-event">&gt;21%</span> 流量偏差并颠倒 <span class="t-event">2 / 5</span> 方案净现值排序。</span>
-          </div>
-          <div class="safeguard-row">
-            <span class="i18n-en"><span class="t-safe">GeoPCE safeguard:</span> Parameter-free V<sub>p</sub> density balance trims flow error to <span class="t-safe">0.20–0.36 kg/s</span> and restores <span class="t-safe">100%</span> NPV rank agreement.</span>
-            <span class="i18n-zh"><span class="t-safe">GeoPCE 破局机制：</span>无参数 V<sub>p</sub> 全局密度守恒投影将流量误差压至 <span class="t-safe">0.20–0.36 kg/s</span>，恢复 <span class="t-safe">100%</span> 经济排序一致。</span>
-          </div>
-        </div>
-
-        <div class="safeguard-card">
-          <div class="safeguard-head">
-            <span class="i18n-en">3. Validation-Calibrated Safety Envelope</span>
-            <span class="i18n-zh">3. 验证集极值标定安全包络</span>
-          </div>
-          <div class="safeguard-row">
-            <span class="i18n-en"><span class="t-event">Why unbuffered search fails:</span> Optimizers exploit smoothed cold tails in neural surrogates, triggering a <span class="t-event">22.36 &deg;C</span> thermal collapse in <code>open-DARTS</code>.</span>
-            <span class="i18n-zh"><span class="t-event">无缓冲寻优为何越界：</span>优化器会专挑代理模型抹平后的边界误差区推进，在 <code>open-DARTS</code> 复算中诱发 <span class="t-event">22.36 &deg;C</span> 热崩溃。</span>
-          </div>
-          <div class="safeguard-row">
-            <span class="i18n-en"><span class="t-safe">GeoPCE safeguard:</span> Worst-case buffers across 123 validation reservoirs (+5.73 &deg;C / +0.77 MPa) keep <span class="t-safe">30 / 30</span> replays strictly safe.</span>
-            <span class="i18n-zh"><span class="t-safe">GeoPCE 破局机制：</span>123 例验证极值安全余量（+5.73 &deg;C / +0.77 MPa）确保 <span class="t-safe">30 / 30</span> 全物理复算零越界。</span>
-          </div>
+  <main>
+    <!-- Q1 -->
+    <section class="qa-section" id="q1">
+      <div class="qa-kicker" data-en="Question 1 · The Subsurface Bottleneck" data-zh="第一问 · 地下开发痛点">Question 1 · The Subsurface Bottleneck</div>
+      <h2 data-en="Why does cold water short-circuit geothermal wells years ahead of schedule?"
+          data-zh="地下 30 年采热，为什么冷水总爱“抄近路”把生产井提前冻凉？">
+        Why does cold water short-circuit geothermal wells years ahead of schedule?
+      </h2>
+      <p data-en="Deep geothermal reservoirs are rarely uniform sponges. Natural fractures and ancient river channels create fast lanes where injected cold water races straight toward the nearest producer. Under fixed uniform well rates, this <span class='t-event'>premature thermal breakthrough</span> chills the production stream years too early and leaves vast pockets of hot rock untouched."
+         data-zh="深层地热储层并不是均匀的海绵。天然裂缝和古河道会形成高渗透“快车道”，如果所有井都按固定流量均匀注水，冷水就会顺着快车道直冲最近的生产井，造成<span class='t-event'>过早热突破</span>——一边井口温度骤降，另一边大片高温热岩却根本没被波及。">
+        Deep geothermal reservoirs are rarely uniform sponges. Natural fractures and ancient river channels create fast lanes where injected cold water races straight toward the nearest producer. Under fixed uniform well rates, this <span class="t-event">premature thermal breakthrough</span> chills the production stream years too early and leaves vast pockets of hot rock untouched.
+      </p>
+      <div class="figure-box">
+        <img src="assets/discovery_flow.svg" alt="Static channeling vs dynamic dipole protection" />
+        <div class="figure-caption"
+             data-en="Static uniform injection accelerates cold-water channeling, whereas GeoPCE rotates the injection dipole to sweep untapped hot rock."
+             data-zh="静态均匀注水会加速冷水沿高渗通道窜流；GeoPCE 动态旋转注采偶极，把水流导向未动用的高温岩体。">
+          Static uniform injection accelerates cold-water channeling, whereas GeoPCE rotates the injection dipole to sweep untapped hot rock.
         </div>
       </div>
     </section>
 
-    <!-- LAYER 3: Q4 · 115-Reservoir Blind Evidence -->
-    <section class="layer" id="benchmarks">
-      <div class="section-head">
-        <div>
-          <div class="layer-tag">
-            <span class="i18n-en">Q4 · 115-RESERVOIR BLIND EVIDENCE</span>
-            <span class="i18n-zh">Q4 · 115 座盲测储层与 30 次复算铁证</span>
-          </div>
-          <h2 class="section-title">
-            <span class="i18n-en">Does physical coupling hold across 115 unseen formations and full-physics replays?</span>
-            <span class="i18n-zh">物理耦合在 115 座未见盲测储层与 30 次全物理复算上经得起检验吗？</span>
-          </h2>
-          <p class="section-desc">
-            <span class="i18n-en">
-              Across 1,200 realizations isolated strictly by SHA-256 geological digests, every relative gain below reflects paired three-seed ensemble tests against identical-split decoupled <code>Base PCNO</code> (42.77M params) or independent twenty-year <code>open-DARTS</code> simulations.
-            </span>
-            <span class="i18n-zh">
-              基于按渗透率与孔隙度 SHA-256 密码学指纹严格隔离的 1,200 个三维算例，下文每一项相对提升均来自同划分三随机种子集成配对测试（对比解耦基线 <code>Base PCNO</code>，42.77M 参数）或独立的二十年 <code>open-DARTS</code> 全物理仿真回放。
-            </span>
-          </p>
-        </div>
-      </div>
-
-      <!-- 4 Locked Single-Core Concept Cards (2x2) -->
-      <div class="concepts-grid">
-        <article class="concept-card">
-          <div>
-            <div class="concept-top">
-              <span class="concept-pill pill-num">
-                <span class="i18n-en">01 · NEURAL OPERATOR</span>
-                <span class="i18n-zh">01 · 物理耦合算子</span>
-              </span>
-              <span class="concept-subtag">
-                <span class="i18n-en">物理耦合神经算子</span>
-                <span class="i18n-zh">Physics-coupled neural operator</span>
-              </span>
-            </div>
-            <h3>
-              <span class="i18n-en">Physics-coupled neural operator</span>
-              <span class="i18n-zh">物理耦合神经算子</span>
-            </h3>
-            <p>
-              <span class="i18n-en">
-                Embedding directed 4D Darcy advection and parameter-free pore-volume mass conservation costs only <span class="t-num">+0.21%</span> parameters (<code>42.86M</code> vs. <code>42.77M</code> in <code>Base PCNO</code>). On <span class="t-num">115</span> sealed blind 3D reservoirs, this cuts mass residuals by <span class="t-safe">19.9%</span> and energy residuals by <span class="t-safe">16.1%</span> relative to <code>Base PCNO</code>, holds errors at <span class="t-num">1.50%</span> temperature and <span class="t-num">0.40%</span> pressure, and runs in <span class="t-num">~0.18 s</span> (<span class="t-num">&gt;1,100&times;</span> vs. <code>206 s</code> <code>open-DARTS</code> median).
-              </span>
-              <span class="i18n-zh">
-                仅增加 <span class="t-num">+0.21%</span> 参数量（<code>42.86M</code> 对比 <code>Base PCNO</code> 的 <code>42.77M</code>），在算子内部嵌入单向四维达西对流与无参数全储层质量守恒投影。在 <span class="t-num">115</span> 座未见三维盲测储层上，质量与能量 PDE 残差较 <code>Base PCNO</code> 分别下降 <span class="t-safe">19.9%</span> 与 <span class="t-safe">16.1%</span>，温度与压力误差稳定在 <span class="t-num">1.50%</span> 与 <span class="t-num">0.40%</span>，单算例恒定 <span class="t-num">~0.18 秒</span>（较 <code>open-DARTS</code> 中位 <code>206 秒</code>提速逾 <span class="t-num">1,100 倍</span>）。
-              </span>
-            </p>
-          </div>
-          <div class="concept-anchor">
-            <span class="i18n-en">1.50% T MRE · 0.40% P MRE · −19.9% Mass PDE vs. Base · 100% NPV Rank</span>
-            <span class="i18n-zh">1.50% 温度误差 · 0.40% 压力误差 · 质量残差降 19.9% · 100% 排序一致</span>
-          </div>
-        </article>
-
-        <article class="concept-card">
-          <div>
-            <div class="concept-top">
-              <span class="concept-pill pill-num">
-                <span class="i18n-en">02 · POLICY SEARCH</span>
-                <span class="i18n-zh">02 · 智能体多井寻优</span>
-              </span>
-              <span class="concept-subtag">
-                <span class="i18n-en">智能体多井策略优化</span>
-                <span class="i18n-zh">Agent-driven multi-well policy optimization</span>
-              </span>
-            </div>
-            <h3>
-              <span class="i18n-en">Agent-driven multi-well policy optimization</span>
-              <span class="i18n-zh">智能体多井策略优化</span>
-            </h3>
-            <p>
-              <span class="i18n-en">
-                Pairing the coupled operator with constrained rolling cross-entropy control replaces blind random sampling across a <span class="t-num">10,000-plan</span> multi-well design space—finishing in <span class="t-num">~0.5 GPU-h</span> instead of ~24 CPU-days in numerical solvers. One GPU rollout unifies 4D subsurface dynamics, <code>IAPWS-IF97</code> wellbore thermodynamics, and <code>8 MWth</code> ORC cash-flow valuation in <span class="t-num">28–55 s</span> per 20-year policy search.
-              </span>
-              <span class="i18n-zh">
-                将耦合神经算子与受约束滚动交叉熵控制结合，以 <span class="t-num">~0.5 GPU 小时</span>（数值求解器需约 24 CPU 天）替代盲目随机采样探索 <span class="t-num">10,000 套</span>多井方案空间；单块 GPU 在 <span class="t-num">28–55 秒</span>内即可贯通地下四维场预测、<code>IAPWS-IF97</code> 井筒热力积分与 <code>8 MWth</code> 有机朗肯循环经济评估。
-              </span>
-            </p>
-          </div>
-          <div class="concept-anchor">
-            <span class="i18n-en">10,000-Plan Space · ~0.5 GPU-h vs. 24 CPU-Days · 28–55 s Rolling MPC</span>
-            <span class="i18n-zh">万套方案探索 · ~0.5 GPU 时 vs. 24 CPU 天 · 28–55 秒闭环寻优</span>
-          </div>
-        </article>
-
-        <article class="concept-card">
-          <div>
-            <div class="concept-top">
-              <span class="concept-pill pill-event">
-                <span class="i18n-en">03 · DYNAMIC CONTROL</span>
-                <span class="i18n-zh">03 · 抗热突破调控</span>
-              </span>
-              <span class="concept-subtag">
-                <span class="i18n-en">抗热突破动态调控</span>
-                <span class="i18n-zh">Breakthrough-resistant dynamic control</span>
-              </span>
-            </div>
-            <h3>
-              <span class="i18n-en">Breakthrough-resistant dynamic control</span>
-              <span class="i18n-zh">抗热突破动态调控</span>
-            </h3>
-            <p>
-              <span class="i18n-en">
-                Auditing frozen ensemble residuals across <span class="t-num">123</span> validation reservoirs sets conservative margins of <span class="t-safe">+5.73 &deg;C</span> for drawdown and <span class="t-safe">+0.77 MPa</span> for BHP, removing boundary optimism. In channelized <code>Reservoir 1</code>, rotating pressure dipoles across up to <span class="t-num">76 / 80</span> injector well-years cuts peak cooling by <span class="t-event">&minus;19.3%</span> (<span class="t-event">3.27 &rarr; 2.64 &deg;C</span> vs. <code>Optimal Static</code>) with <span class="t-safe">30 / 30</span> <code>open-DARTS</code> compliance.
-              </span>
-              <span class="i18n-zh">
-                基于 <span class="t-num">123</span> 座验证储层极值低估残差锁定 <span class="t-safe">+5.73 &deg;C</span> 温降与 <span class="t-safe">+0.77 MPa</span> 井底压力余量，杜绝代理边界冒进。在强水窜 <code>储层 1</code> 中动态调度高达 <span class="t-num">76 / 80</span> 注入井年旋转地下压力偶极，将生产井峰值降温较最优静态方案削减 <span class="t-event">19.3%</span>（<span class="t-event">3.27 &rarr; 2.64 &deg;C</span>），且 <span class="t-safe">30 / 30</span> 全物理复算零越界。
-              </span>
-            </p>
-          </div>
-          <div class="concept-anchor">
-            <span class="i18n-en">+5.73 °C / +0.77 MPa Buffers · −19.3% vs. Static Peak · 30/30 Safe</span>
-            <span class="i18n-zh">+5.73 °C / +0.77 MPa 余量 · 较静态降 19.3% 峰值冷却 · 30/30 零越界</span>
-          </div>
-        </article>
-
-        <article class="concept-card">
-          <div>
-            <div class="concept-top">
-              <span class="concept-pill pill-safe">
-                <span class="i18n-en">04 · PHYSICAL PRINCIPLES</span>
-                <span class="i18n-zh">04 · 地质适配规律</span>
-              </span>
-              <span class="concept-subtag">
-                <span class="i18n-en">地质适配调控规律</span>
-                <span class="i18n-zh">Geology-adaptive control principles</span>
-              </span>
-            </div>
-            <h3>
-              <span class="i18n-en">Geology-adaptive control principles</span>
-              <span class="i18n-zh">地质适配调控规律</span>
-            </h3>
-            <p>
-              <span class="i18n-en">
-                Establishes physical criteria telling operators when dynamic modulation pays off. Channelized streaks demand active dipole rotation and favor district heating (<span class="t-safe">6.37 $/MWh</span> median LCOH vs. <code>49.25 $/MWh</code> LCOE), whereas cold-viscosity pumping drag in deeper buffered tight rock caps net ORC power—separating heat-optimal (<span class="t-safe">4.30 $/MWh</span> LCOH) from power-optimal (<span class="t-num">24.03 $/MWh</span> LCOE) regimes with <span class="t-safe">0 / 40</span> spurious changes.
-              </span>
-              <span class="i18n-zh">
-                揭示动态调流何时能带来真实全生命周期增益：强非均质水窜通道需主动旋转压力偶极延寿护井（宜直接供热，中位 LCOH <span class="t-safe">6.37 $/MWh</span> 对比 LCOE <code>49.25 $/MWh</code>）；而深部热缓冲致密带受冷水高黏度泵耗饱和制约，清晰分离供热最优（<span class="t-safe">4.30 $/MWh</span>）与发电最优（<span class="t-num">24.03 $/MWh</span>）制度，保持 <span class="t-safe">0 / 40</span> 井年零冗余克制。
-              </span>
-            </p>
-          </div>
-          <div class="concept-anchor">
-            <span class="i18n-en">$4.30 LCOH vs. $24.03 LCOE · Heating vs. Power Rule · 0/40 Restraint</span>
-            <span class="i18n-zh">4.30 供热 vs. 24.03 $/MWh 发电 · 宜热宜电分界 · 0/40 零冗余克制</span>
-          </div>
-        </article>
-      </div>
-
-      <!-- Interactive Benchmark Filter Toolbar -->
-      <div class="bench-toolbar">
-        <div class="tab-bar" role="tablist" aria-label="Benchmark table selector">
-          <button class="tab-btn active" type="button" data-bench="all">
-            <span class="i18n-en">All Verification Tables (3)</span><span class="i18n-zh">全部实证大表 (3)</span>
-          </button>
-          <button class="tab-btn" type="button" data-bench="table1">
-            <span class="i18n-en">Table 1 · 115-Reservoir Blind Fidelity</span><span class="i18n-zh">表 1 · 115储层盲测精度</span>
-          </button>
-          <button class="tab-btn" type="button" data-bench="ablation">
-            <span class="i18n-en">Mechanism &amp; Safeguard Ablations</span><span class="i18n-zh">物理机制与安全消融</span>
-          </button>
-          <button class="tab-btn" type="button" data-bench="table2">
-            <span class="i18n-en">Table 2 · 30 open-DARTS Replays</span><span class="i18n-zh">表 2 · 30次DARTS复算</span>
-          </button>
-        </div>
-        <span class="denom-note">
-          <span class="i18n-en">Denominators: Table 1 Δ% vs. identical-split Base PCNO (n=115); Table 2 Δ% vs. Optimal Static peak.</span>
-          <span class="i18n-zh">分母口径：表 1 相对变化对比同划分 Base PCNO (n=115)；表 2 降温幅度对比最优静态峰值。</span>
-        </span>
-      </div>
-
-      <div class="bench-grid" id="benchTopGrid">
-        <!-- Table 1: 115-Reservoir Blind 3D Forecasting & PDE Fidelity -->
-        <div class="bench-panel" data-bench-panel="table1">
-          <div class="bench-head">
-            <h3>
-              <span class="i18n-en">Table 1 · Blind 3D Field &amp; PDE Conservation</span>
-              <span class="i18n-zh">表 1 · 三维盲测场精度与偏微分方程守恒残差</span>
-            </h3>
-            <span class="bench-badge">
-              <span class="i18n-en">n = 115 Sealed Blind</span>
-              <span class="i18n-zh">n = 115 严格盲测</span>
-            </span>
-          </div>
-          <p class="bench-sub">
-            <span class="i18n-en">Matched 3-seed EMA ensemble against decoupled Base PCNO (42.77M) and open-DARTS.</span>
-            <span class="i18n-zh">同划分三随机种子 EMA 集成对比解耦基线 Base PCNO（42.77M）与 open-DARTS 真值。</span>
-          </p>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th><span class="i18n-en">Diagnostic Slice / Metric</span><span class="i18n-zh">诊断切片 / 物理指标</span></th>
-                  <th>Base PCNO</th>
-                  <th>GeoPCE</th>
-                  <th><span class="i18n-en">Δ vs. Base</span><span class="i18n-zh">相对 Base 提升</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="lead-row">
-                  <td><span class="i18n-en">Overall Temp MRE (Yrs 1–20)</span><span class="i18n-zh">全域温度相对误差 (1–20年)</span></td>
-                  <td class="num">1.567%</td>
-                  <td class="num">1.502%</td>
-                  <td><span class="badge-num">&minus;4.1%</span></td>
-                </tr>
-                <tr>
-                  <td><span class="i18n-en">Near-Well Cone Temp MRE</span><span class="i18n-zh">近井冷水高黏锥温度误差</span></td>
-                  <td class="num">3.25%</td>
-                  <td class="num">3.08%</td>
-                  <td><span class="badge-num">&minus;5.2%</span></td>
-                </tr>
-                <tr>
-                  <td><span class="i18n-en">Late Window Temp MRE (Yrs 15–20)</span><span class="i18n-zh">末期突破窗口误差 (15–20年)</span></td>
-                  <td class="num">2.59%</td>
-                  <td class="num">2.49%</td>
-                  <td><span class="badge-num">&minus;3.9%</span></td>
-                </tr>
-                <tr>
-                  <td><span class="i18n-en">Near-Well Pressure RMSE</span><span class="i18n-zh">近井孔隙压力均方根误差</span></td>
-                  <td class="num">0.150 MPa</td>
-                  <td class="num">0.137 MPa</td>
-                  <td><span class="badge-num">&minus;8.9%</span></td>
-                </tr>
-                <tr>
-                  <td><span class="i18n-en">Top-10% Channel Temp RMSE</span><span class="i18n-zh">前10%高渗窜流通道温度RMSE</span></td>
-                  <td class="num">3.284 &deg;C</td>
-                  <td class="num">3.197 &deg;C</td>
-                  <td><span class="badge-num">&minus;2.7%</span></td>
-                </tr>
-                <tr class="lead-row">
-                  <td><span class="i18n-en">Scaled 3D Mass PDE Residual</span><span class="i18n-zh">三维无量纲质量守恒残差</span></td>
-                  <td class="num">0.001430</td>
-                  <td class="num">0.001145</td>
-                  <td><span class="badge-safe">&minus;19.9%</span></td>
-                </tr>
-                <tr class="lead-row">
-                  <td><span class="i18n-en">Scaled 3D Energy PDE Residual</span><span class="i18n-zh">三维无量纲能量守恒残差</span></td>
-                  <td class="num">1.125&times;10<sup>&minus;5</sup></td>
-                  <td class="num">9.431&times;10<sup>&minus;6</sup></td>
-                  <td><span class="badge-safe">&minus;16.1%</span></td>
-                </tr>
-                <tr class="lead-row">
-                  <td><span class="i18n-en">Params / 20-Yr Forward Latency</span><span class="i18n-zh">参数规模 / 二十年推演耗时</span></td>
-                  <td class="num">42.77M / ~0.18 s</td>
-                  <td class="num">42.86M / ~0.18 s</td>
-                  <td>
-                    <span class="badge-num">
-                      <span class="i18n-en">+0.21% · &gt;1,100&times;</span>
-                      <span class="i18n-zh">+0.21% · 提速&gt;1,100倍</span>
-                    </span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Panel 2: Architecture & Safeguard Ablation Attribution -->
-        <div class="bench-panel" data-bench-panel="ablation">
-          <div class="bench-head">
-            <h3>
-              <span class="i18n-en">Architecture &amp; Safeguard Ablation Ledger</span>
-              <span class="i18n-zh">算子拓扑与下游物理护栏消融归因</span>
-            </h3>
-            <span class="bench-badge">
-              <span class="i18n-en">Mechanism Attribution</span>
-              <span class="i18n-zh">物理机制归因</span>
-            </span>
-          </div>
-          <p class="bench-sub">
-            <span class="i18n-en">What breaks when removing global Fourier modes, causal detachment, V<sub>p</sub> closure, or safety buffers.</span>
-            <span class="i18n-zh">逐一拆解移除全局谱模态、单向梯度截断、V<sub>p</sub> 投影或验证集安全余量时的物理失效机制。</span>
-          </p>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th><span class="i18n-en">Ablated Variant</span><span class="i18n-zh">消融变体</span></th>
-                  <th><span class="i18n-en">Failure Mode Observed</span><span class="i18n-zh">实测物理失效现象</span></th>
-                  <th><span class="i18n-en">GeoPCE Resolution</span><span class="i18n-zh">GeoPCE 解决效果</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong><span class="i18n-en">3D U-Net</span><span class="i18n-zh">纯卷积 3D U-Net</span></strong></td>
-                  <td><span class="i18n-en">1.06% val P error; <span class="t-event">&gt;20&times;</span> mass residual</span><span class="i18n-zh">压力误差升至 1.06%；质量残差暴增 <span class="t-event">&gt;20倍</span></span></td>
-                  <td><span class="i18n-en">Global Fourier pressure equilibration</span><span class="i18n-zh">全局傅里叶椭圆压力均衡</span></td>
-                </tr>
-                <tr>
-                  <td><strong><span class="i18n-en">Pure FNO-4D</span><span class="i18n-zh">纯谱算子 FNO-4D</span></strong></td>
-                  <td><span class="i18n-en">Blurs steep fronts (<span class="t-event">3.83%</span> cone T MRE)</span><span class="i18n-zh">抹平近井冷锋（近井温度误差 <span class="t-event">3.83%</span>）</span></td>
-                  <td><span class="i18n-en">Local 3D skip + upwind Darcy head</span><span class="i18n-zh">局部三维跳连 + 迎风达西锐化头</span></td>
-                </tr>
-                <tr>
-                  <td><strong><span class="i18n-en">Bidirectional Mixing</span><span class="i18n-zh">双向对称特征混联</span></strong></td>
-                  <td><span class="i18n-en">Thermal fronts inflate mass residual <span class="t-event">+75%</span></span><span class="i18n-zh">热锋反传导致质量残差恶化 <span class="t-event">+75%</span></span></td>
-                  <td><span class="badge-safe"><span class="i18n-en">0.0 rev-grad P &rarr; T</span><span class="i18n-zh">0.0 反向梯度 P &rarr; T</span></span></td>
-                </tr>
-                <tr>
-                  <td><strong><span class="i18n-en">Unprojected Peaceman</span><span class="i18n-zh">无投影 Peaceman 局部流</span></strong></td>
-                  <td><span class="i18n-en"><span class="t-event">&gt;21%</span> flux error; flips <span class="t-event">2/5</span> NPV ranks</span><span class="i18n-zh">流量误差 <span class="t-event">&gt;21%</span>；颠倒 <span class="t-event">2/5</span> 净现值排序</span></td>
-                  <td><span class="badge-safe"><span class="i18n-en">100% NPV Rank (0.20–0.36 kg/s)</span><span class="i18n-zh">100% 排序一致 (0.20–0.36 kg/s)</span></span></td>
-                </tr>
-                <tr>
-                  <td><strong><span class="i18n-en">Unbuffered Surrogate</span><span class="i18n-zh">无缓冲直接代理寻优</span></strong></td>
-                  <td><span class="i18n-en">DARTS replay collapses to <span class="t-event">22.36 &deg;C</span></span><span class="i18n-zh">DARTS 复算温降失控达 <span class="t-event">22.36 &deg;C</span></span></td>
-                  <td><span class="badge-safe"><span class="i18n-en">30 / 30 Safe (+5.73 &deg;C / +0.77 MPa)</span><span class="i18n-zh">30 / 30 零越界 (+5.73 &deg;C / +0.77 MPa)</span></span></td>
-                </tr>
-                <tr class="lead-row">
-                  <td><strong><span class="i18n-en">open-DARTS CPU</span><span class="i18n-zh">open-DARTS CPU 基线</span></strong></td>
-                  <td><span class="i18n-en">123.5–208.7 s (206 s median; 24 CPU-d/10k)</span><span class="i18n-zh">单算例 123.5–208.7 秒（万例需 24 CPU天）</span></td>
-                  <td><span class="badge-num"><span class="i18n-en">~0.18 s O(1) (28–55 s MPC)</span><span class="i18n-zh">~0.18 秒恒定 (28–55 秒寻优)</span></span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Table 2: 30 Independent 20-Year open-DARTS Verification Replays -->
-      <div class="bench-panel" data-bench-panel="table2">
-        <div class="bench-head">
-          <h3>
-            <span class="i18n-en">Table 2 · Geology-Adaptive Control Across Contrasting Blind Formations</span>
-            <span class="i18n-zh">表 2 · 跨储层地质类型的动态控制与全物理 open-DARTS 独立复算</span>
-          </h3>
-          <span class="bench-badge">
-            <span class="i18n-en">30 Independent 20-Yr open-DARTS Replays</span>
-            <span class="i18n-zh">30 次独立二十年 open-DARTS 全物理回放</span>
-          </span>
-        </div>
-        <p class="bench-sub">
-          <span class="i18n-en">Top 5 candidates per policy replayed in full-physics open-DARTS under fixed tariffs (35 / 60 USD/MWh) and 10 &deg;C / 35 MPa redlines.</span>
-          <span class="i18n-zh">每类策略前 5 名优胜方案均在 open-DARTS 全物理求解器独立回放 20 年（固定热价 35 / 电价 60 USD/MWh，严守 10 &deg;C / 35 MPa 红线）。</span>
-        </p>
-
-        <div class="regime-duo">
-          <div class="regime-box">
-            <div class="regime-title">
-              <span class="i18n-en">Reservoir 1 · Blind Case 0675 (4+1 Channeling · 2,247 m · District Heating Favored)</span>
-              <span class="i18n-zh">储层 1 · 盲测算例 0675（4注1采高渗水窜型 · 2,247 m · 宜直接供热）</span>
-            </div>
-            <p>
-              <span class="i18n-en">High-permeability streaks (51.3–230 mD) funnel asymmetric cold fingers toward the central producer, while 26.5% median pump drag lifts static median LCOE to 49.25 $/MWh vs. <span class="t-safe">6.37 $/MWh</span> median LCOH. GeoPCE reallocates up to <span class="t-num">76 / 80</span> well-years to cut peak cooling by <span class="t-event">&minus;19.3%</span> vs. Optimal Static.</span>
-              <span class="i18n-zh">高渗条带（51.3–230 mD）引导冷水指进直扑中心生产井，且 26.5% 中位泵耗将静态发电 LCOE 推高至 49.25 $/MWh（供热中位 LCOH 仅 <span class="t-safe">6.37 $/MWh</span>）。GeoPCE 动态重分配高达 <span class="t-num">76 / 80</span> 井年，将峰值降温较最优静态方案压低 <span class="t-event">19.3%</span>。</span>
-            </p>
-          </div>
-          <div class="regime-box">
-            <div class="regime-title">
-              <span class="i18n-en">Reservoir 2 · Blind Case 0062 (2+2 Buffered Tight Zones · 2,698 m · Power or High-Rate Heat)</span>
-              <span class="i18n-zh">储层 2 · 盲测算例 0062（2注2采深部热缓冲致密带 · 2,698 m · 宜基荷发电或大流量供热）</span>
-            </div>
-            <p>
-              <span class="i18n-en">Thicker 276 m, ~194 &deg;C rock buffers breakthrough (16.3% pump drag) while tight zones (32.4 mD) trigger superlinear pump saturation—separating heat-optimal <span class="t-safe">4.30 $/MWh</span> LCOH from power-optimal <span class="t-num">24.03 $/MWh</span> LCOE with <span class="t-safe">0 / 40</span> unnecessary Agent deviations.</span>
-              <span class="i18n-zh">276 m 巨厚 ~194 &deg;C 储层提供充沛热缓冲（中位泵耗 16.3%），但 32.4 mD 致密带引发超线性泵耗饱和，清晰分离供热最优（<span class="t-safe">4.30 $/MWh</span>）与发电最优（<span class="t-num">24.03 $/MWh</span>）前沿，智能体保持 <span class="t-safe">0 / 40</span> 井年零冗余克制。</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th><span class="i18n-en">Blind Benchmark Formation</span><span class="i18n-zh">盲测基准储层</span></th>
-                <th><span class="i18n-en">Control Policy</span><span class="i18n-zh">调控策略</span></th>
-                <th><span class="i18n-en">Max Drawdown (&deg;C)</span><span class="i18n-zh">最大温降 (&deg;C)</span></th>
-                <th><span class="i18n-en">Peak BHP (MPa)</span><span class="i18n-zh">峰值井底压力 (MPa)</span></th>
-                <th><span class="i18n-en">LCOH ($/MWh)</span><span class="i18n-zh">度热成本 ($/MWh)</span></th>
-                <th><span class="i18n-en">LCOE ($/MWh)</span><span class="i18n-zh">度电成本 ($/MWh)</span></th>
-                <th><span class="i18n-en">Power NPV ($M)</span><span class="i18n-zh">发电净现值 ($M)</span></th>
-                <th><span class="i18n-en">Changed Well-Years</span><span class="i18n-zh">动态调整井年</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong><span class="i18n-en">Reservoir 1 (Case 0675, 4+1)</span><span class="i18n-zh">储层 1 (算例 0675, 4+1)</span></strong></td>
-                <td><span class="i18n-en">Optimal Static</span><span class="i18n-zh">最优静态策略</span></td>
-                <td class="num">3.04–3.27</td>
-                <td class="num">18.07–18.09</td>
-                <td class="num">5.21–5.27</td>
-                <td class="num">34.66–35.21</td>
-                <td class="num"><strong>1.67–1.73</strong></td>
-                <td>&mdash;</td>
-              </tr>
-              <tr>
-                <td><strong><span class="i18n-en">Reservoir 1 (Case 0675, 4+1)</span><span class="i18n-zh">储层 1 (算例 0675, 4+1)</span></strong></td>
-                <td><span class="i18n-en">Preset 3-Stage</span><span class="i18n-zh">预设三段策略</span></td>
-                <td class="num">2.64–2.86</td>
-                <td class="num">18.06–18.08</td>
-                <td class="num">5.35–5.41</td>
-                <td class="num">36.14–36.81</td>
-                <td class="num">1.49–1.57</td>
-                <td>&mdash;</td>
-              </tr>
-              <tr class="lead-row">
-                <td><strong><span class="i18n-en">Reservoir 1 (Case 0675, 4+1)</span><span class="i18n-zh">储层 1 (算例 0675, 4+1)</span></strong></td>
-                <td><span class="i18n-en">GeoPCE Agent</span><span class="i18n-zh">GeoPCE 智能体</span></td>
-                <td class="num">2.64–2.86 <span class="badge-event"><span class="i18n-en">&minus;19.3% vs. Static</span><span class="i18n-zh">较静态 &minus;19.3%</span></span></td>
-                <td class="num">18.06–18.08</td>
-                <td class="num">5.35–5.41</td>
-                <td class="num">36.14–36.81</td>
-                <td class="num">1.49–1.57</td>
-                <td><span class="badge-num"><span class="i18n-en">Up to 76 / 80</span><span class="i18n-zh">高达 76 / 80</span></span></td>
-              </tr>
-              <tr>
-                <td><strong><span class="i18n-en">Reservoir 2 (Case 0062, 2+2)</span><span class="i18n-zh">储层 2 (算例 0062, 2+2)</span></strong></td>
-                <td><span class="i18n-en">Optimal Static</span><span class="i18n-zh">最优静态策略</span></td>
-                <td class="num">0.00</td>
-                <td class="num">21.72–21.78</td>
-                <td class="num">4.32</td>
-                <td class="num"><strong>24.03</strong></td>
-                <td class="num"><strong>3.55</strong></td>
-                <td>&mdash;</td>
-              </tr>
-              <tr>
-                <td><strong><span class="i18n-en">Reservoir 2 (Case 0062, 2+2)</span><span class="i18n-zh">储层 2 (算例 0062, 2+2)</span></strong></td>
-                <td><span class="i18n-en">Preset 3-Stage</span><span class="i18n-zh">预设三段策略</span></td>
-                <td class="num">0.00–1.08</td>
-                <td class="num">21.79–21.89</td>
-                <td class="num"><strong>4.30–4.40</strong></td>
-                <td class="num">24.68–25.17</td>
-                <td class="num">3.28–3.39</td>
-                <td>&mdash;</td>
-              </tr>
-              <tr class="lead-row">
-                <td><strong><span class="i18n-en">Reservoir 2 (Case 0062, 2+2)</span><span class="i18n-zh">储层 2 (算例 0062, 2+2)</span></strong></td>
-                <td><span class="i18n-en">GeoPCE Agent</span><span class="i18n-zh">GeoPCE 智能体</span></td>
-                <td class="num">0.00–1.08</td>
-                <td class="num">21.79–21.89</td>
-                <td class="num"><span class="t-safe">4.30–4.40</span></td>
-                <td class="num">24.68–25.17</td>
-                <td class="num">3.28–3.39</td>
-                <td><span class="badge-safe"><span class="i18n-en">0 / 40 restraint</span><span class="i18n-zh">0 / 40 零冗余克制</span></span></td>
-              </tr>
-            </tbody>
-          </table>
+    <!-- Q2 -->
+    <section class="qa-section" id="q2">
+      <div class="qa-kicker" data-en="Question 2 · The Physics-Coupled Engine" data-zh="第二问 · 物理耦合核心引擎">Question 2 · The Physics-Coupled Engine</div>
+      <h2 data-en="How does GeoPCE replace 10,000 blind simulations with closed-loop autonomy?"
+          data-zh="GeoPCE 如何把 10,000 次盲目试算升级为闭环自主调控？">
+        How does GeoPCE replace 10,000 blind simulations with closed-loop autonomy?
+      </h2>
+      <p data-en="Running a full finite-volume reservoir simulator thousands of times to search for an optimal 30-year plan takes weeks. Purely data-driven neural surrogates are fast, but they drift away from mass conservation once well rates change dynamically. GeoPCE couples <span class='t-num'>Darcy flux and mass-balance residuals</span> directly inside a 4D Fourier neural operator, running <span class='t-safe'>1,100x faster</span> than numerical solvers while cutting mass-balance error by <span class='t-safe'>19.9%</span> across 115 unseen reservoirs."
+         data-zh="用传统有限体积模拟器试算上万组 30 年方案动辄数周；纯数据驱动的神经网络虽然快，但一遇到动态调参就容易违背质量守恒。GeoPCE 把<span class='t-num'>达西渗流与质量守恒残差</span>直接嵌入四维傅里叶神经算子，在相对数值模拟提速 <span class='t-safe'>1,100 倍</span>的同时，将 115 组盲测储层的质量守恒残差降低 <span class='t-safe'>19.9%</span>。">
+        Running a full finite-volume reservoir simulator thousands of times to search for an optimal 30-year plan takes weeks. Purely data-driven neural surrogates are fast, but they drift away from mass conservation once well rates change dynamically. GeoPCE couples <span class="t-num">Darcy flux and mass-balance residuals</span> directly inside a 4D Fourier neural operator, running <span class="t-safe">1,100x faster</span> than numerical solvers while cutting mass-balance error by <span class="t-safe">19.9%</span> across 115 unseen reservoirs.
+      </p>
+      <div class="figure-box">
+        <img src="assets/overview_flow.svg" alt="GeoPCE closed-loop physics-coupled architecture" />
+        <div class="figure-caption"
+             data-en="Every 5 years, the control agent queries the physics-coupled surrogate and updates multi-well injection rates as the thermal front moves."
+             data-zh="智能体每 5 年查询一次物理耦合代理模型，随着地下冷锋面演化实时重排各井注采流量。">
+          Every 5 years, the control agent queries the physics-coupled surrogate and updates multi-well injection rates as the thermal front moves.
         </div>
       </div>
     </section>
 
-    <!-- LAYER 4: Q5 · Geology-Adaptive Control & 6-Figure Gallery -->
-    <section class="layer" id="gallery">
-      <div class="section-head">
-        <div>
-          <div class="layer-tag">
-            <span class="i18n-en">Q5 · GEOLOGY-ADAPTIVE CONTROL &amp; 6-FIGURE GALLERY</span>
-            <span class="i18n-zh">Q5 · 地质适配调控规律与六大图证画廊</span>
+    <!-- Q3: Clean Interactive Proof -->
+    <section class="qa-section" id="q3">
+      <div class="qa-kicker" data-en="Question 3 · Interactive Blind-Test Proof" data-zh="第三问 · 115 组盲测交互实证">Question 3 · Interactive Blind-Test Proof</div>
+      <h2 data-en="What happens over 30 years across different geological formations?"
+          data-zh="在不同地质构造下，30 年动态调控到底能省下多少温降？">
+        What happens over 30 years across different geological formations?
+      </h2>
+      <p data-en="Switch between the three geological regimes from our 115 blind test reservoirs below to compare static uniform injection against GeoPCE's 5-year adaptive dipole schedule."
+         data-zh="点击下方切换 115 组盲测储层中的三类典型地质构造，直接对比静态均匀注水与 GeoPCE 动态偶极调控的 30 年井口温度演化。">
+        Switch between the three geological regimes from our 115 blind test reservoirs below to compare static uniform injection against GeoPCE's 5-year adaptive dipole schedule.
+      </p>
+
+      <div class="sandbox">
+        <div class="sandbox-controls">
+          <div class="regime-tabs" role="tablist">
+            <button class="tab-btn active" data-regime="channel" data-en="Channelized (Case 0675)" data-zh="通道化储层 (Case 0675)">Channelized (Case 0675)</button>
+            <button class="tab-btn" data-regime="layered" data-en="Layered Formation" data-zh="层状储层">Layered Formation</button>
+            <button class="tab-btn" data-regime="gaussian" data-en="Gaussian Heterogeneous" data-zh="高斯非均质储层">Gaussian Heterogeneous</button>
           </div>
-          <h2 class="section-title">
-            <span class="i18n-en">When does dynamic well control pay off? Geology-adaptive rules &amp; six-figure proof</span>
-            <span class="i18n-zh">何时需要动态调流、何时应保持静态克制？地质适配规律与六大主图</span>
-          </h2>
-          <p class="section-desc">
-            <span class="i18n-en">
-              Active dipole rotation cuts peak cooling by 19.3% in channelized formations where cold brine races along fast streaks, whereas superlinear cold-viscosity pumping drag caps net electrical power in tighter buffered rock—rendering disciplined restraint optimal. Filter by theme or click any plate for full-resolution inspection.
-            </span>
-            <span class="i18n-zh">
-              在高渗水窜地层，冷水沿优势通道直扑生产井，旋转压力偶极可将峰值冷却压降 19.3%（对比最优静态方案）；而在深部热缓冲致密带，冷水高黏度泵耗呈超线性增长，克制调节反而守住净发电与经济最优。点击下方任意图版可开启无损放大灯箱（支持键盘左右键切换）。
-            </span>
-          </p>
+          <div id="sandboxMetric" style="font-size: 14.5px; font-weight: 700; color: var(--t-safe);">
+            Cooling cut: -19.3%
+          </div>
         </div>
-      </div>
 
-      <div class="filter-bar" role="tablist" aria-label="Figure category filter">
-        <button class="filter-btn active" type="button" data-filter="all">
-          <span class="i18n-en">All Figures (6)</span><span class="i18n-zh">全部主图 (6)</span>
-        </button>
-        <button class="filter-btn" type="button" data-filter="framework">
-          <span class="i18n-en">Framework (Fig. 1)</span><span class="i18n-zh">总架构图 (图 1)</span>
-        </button>
-        <button class="filter-btn" type="button" data-filter="physics">
-          <span class="i18n-en">Subsurface Physics (Figs. 2–3)</span><span class="i18n-zh">四维物理场与盲测 (图 2–3)</span>
-        </button>
-        <button class="filter-btn" type="button" data-filter="control">
-          <span class="i18n-en">Dynamic Control &amp; Economics (Figs. 4–6)</span><span class="i18n-zh">动态调控与经济前沿 (图 4–6)</span>
-        </button>
-      </div>
+        <div class="sandbox-chart">
+          <svg id="curveSvg" viewBox="0 0 760 260" width="100%" height="auto" aria-label="30-year producer temperature curve"></svg>
+        </div>
 
-      <div class="gallery-grid">
-        <!-- Fig 1 -->
-        <article class="fig-card span-2" data-cat="framework" data-idx="0"
-          data-title-en="Fig. 1 | The GeoPCE framework for autonomous lifecycle geothermal development"
-          data-title-zh="图 1 | 面向地热全生命周期自主开发的 GeoPCE 总体架构"
-          data-desc-en="a, Three-dimensional heterogeneous geological inputs and operational schedules. b, Directed thermo-hydraulic coupled neural operator (GeoPCE-Net). c, Whole-reservoir pore-volume mass-conservation flow projection (Vp) and surface organic Rankine cycle accounting. d, Safety-calibrated dynamic control agent executing twenty-year multi-well policy optimization."
-          data-desc-zh="a，三维非均质储层地质属性与多井运行制度输入；b，单向达西水热耦合神经算子（GeoPCE-Net）；c，无参数全储层孔隙体积质量守恒流量投影（Vp）与地面有机朗肯循环核算；d，基于验证集安全包络标定的二十年多井策略动态控制智能体。">
-          <div class="fig-media"><img src="assets/fig1.png" alt="Fig. 1 The GeoPCE framework for autonomous lifecycle geothermal development" /></div>
-          <div class="fig-body">
-            <div class="fig-meta-row">
-              <span class="fig-kicker"><span class="i18n-en">FIG. 01 · SYSTEM ARCHITECTURE</span><span class="i18n-zh">图 01 · 物理耦合总体架构</span></span>
-              <span class="fig-zoom-pill"><span class="i18n-en">Click to Zoom</span><span class="i18n-zh">点击放大</span></span>
-            </div>
-            <h3 class="fig-title">
-              <span class="i18n-en">The GeoPCE framework for autonomous lifecycle geothermal development</span>
-              <span class="i18n-zh">面向地热全生命周期自主开发的 GeoPCE 物理耦合智能体架构</span>
-            </h3>
-            <p class="fig-caption">
-              <span class="i18n-en">Unifies 18-channel 3D rock inputs, causal P&rarr;T Darcy-coupled U-FNO forecasting, whole-reservoir V<sub>p</sub> mass closure, and safety-calibrated multi-well CEM-MPC optimization.</span>
-              <span class="i18n-zh">打通 18 通道三维地质输入、单向 P&rarr;T 达西耦合 U-FNO 推演、全储层孔隙体积质量守恒闭合与安全包络标定的多井交叉熵滚动寻优。</span>
-            </p>
-          </div>
-        </article>
-
-        <!-- Fig 2 -->
-        <article class="fig-card" data-cat="physics" data-idx="1"
-          data-title-en="Fig. 2 | Directed Darcy coupling resolves three-dimensional cold plumes and pressure gradients"
-          data-title-zh="图 2 | 单向达西耦合精准刻画三维冷水羽流与井间压力梯度"
-          data-desc-en="Predicted and reference open-DARTS temperature and pressure-change fields with spatial residuals at years 10 and 20 across three unseen blind reservoirs: a, 1+1 doublet (Case 0516), b, 4+1 channelized array (Case 0539), and c, 2+2 tight-zone array (Case 0062)."
-          data-desc-zh="三座未见盲测储层在第 10 年与第 20 年的预测场、open-DARTS 真值场及空间残差对比：a，1注1采对井（算例 0516）；b，4注1采高渗水窜井网（算例 0539）；c，2注2采深部致密带井网（算例 0062）。">
-          <div class="fig-media"><img src="assets/fig2.png" alt="Fig. 2 Directed Darcy coupling resolves 3D cold plumes and pressure gradients" loading="lazy" /></div>
-          <div class="fig-body">
-            <div class="fig-meta-row">
-              <span class="fig-kicker"><span class="i18n-en">FIG. 02 · 4D SPATIOTEMPORAL FIELDS</span><span class="i18n-zh">图 02 · 四维水热时空场解析</span></span>
-              <span class="fig-zoom-pill"><span class="i18n-en">Click to Zoom</span><span class="i18n-zh">点击放大</span></span>
-            </div>
-            <h3 class="fig-title">
-              <span class="i18n-en">Directed Darcy coupling resolves 3D cold plumes and pressure gradients</span>
-              <span class="i18n-zh">单向达西耦合精准解析三维非对称冷水羽流与井间压差</span>
-            </h3>
-            <p class="fig-caption">
-              <span class="i18n-en">Reproduces asymmetric sweep corridors and vertical stratification through Year 20 across unseen 1+1, 4+1, and 2+2 arrays while cutting inter-well pressure error by ~25% vs. Base PCNO.</span>
-              <span class="i18n-zh">在未见 1+1、4+1 与 2+2 盲测井网中精准追踪第 10 与 20 年冷锋扫掠通道与垂向分层，井间压差误差较解耦基线 <code>Base PCNO</code> 降低约 25%。</span>
-            </p>
-          </div>
-        </article>
-
-        <!-- Fig 3 -->
-        <article class="fig-card" data-cat="physics" data-idx="2"
-          data-title-en="Fig. 3 | Physics coupling suppresses twenty-year drift and conservation errors across unseen reservoirs"
-          data-title-zh="图 3 | 物理耦合全面抑制 115 座盲测储层的二十年长周期漂移与守恒残差"
-          data-desc-en="a–c, Twenty-year trajectories for representative blind reservoirs and 1+4 producer wellhead temperatures (Case 0205). d–h, Signed relative error bands, near-well error shifts, and spatial MRE histograms across all 115 blind reservoirs. i, Paired blind-test temperature MRE and PDE residual reductions relative to Base PCNO."
-          data-desc-zh="a–c，代表性盲测储层及 1+4 井网四口生产井井口温度二十年演化轨迹（算例 0205）；d–h，全部 115 座盲测储层带符号相对误差包络、近井核密度左移与空间 MRE 分布；i，相对 Base PCNO 的温度误差与质量/能量 PDE 残差配对削减幅度。">
-          <div class="fig-media"><img src="assets/fig3.png" alt="Fig. 3 115-reservoir blind generalization and PDE conservation" loading="lazy" /></div>
-          <div class="fig-body">
-            <div class="fig-meta-row">
-              <span class="fig-kicker"><span class="i18n-en">FIG. 03 · 115-RESERVOIR BLIND SUITE</span><span class="i18n-zh">图 03 · 115 座储层盲测泛化验证</span></span>
-              <span class="fig-zoom-pill"><span class="i18n-en">Click to Zoom</span><span class="i18n-zh">点击放大</span></span>
-            </div>
-            <h3 class="fig-title">
-              <span class="i18n-en">Suppressing twenty-year drift &amp; PDE residuals across 115 blind formations</span>
-              <span class="i18n-zh">在 115 座盲测储层上消除二十年时序漂移并压降近五分之一守恒残差</span>
-            </h3>
-            <p class="fig-caption">
-              <span class="i18n-en">Holds spatial MRE at <span class="t-num">1.50%</span> (temperature) and <span class="t-num">0.40%</span> (pressure) while cutting global 3D mass and energy residuals by <span class="t-safe">19.9%</span> and <span class="t-safe">16.1%</span> vs. <code>Base PCNO</code>.</span>
-              <span class="i18n-zh">全域温度与压力相对误差稳定在 <span class="t-num">1.50%</span> 与 <span class="t-num">0.40%</span>，三维质量与能量 PDE 残差较 <code>Base PCNO</code> 分别下降 <span class="t-safe">19.9%</span> 与 <span class="t-safe">16.1%</span>。</span>
-            </p>
-          </div>
-        </article>
-
-        <!-- Fig 4 -->
-        <article class="fig-card" data-cat="control" data-idx="3"
-          data-title-en="Fig. 4 | Breakthrough-resistant dynamic control suppresses channeling yet stays restrained in buffered rock"
-          data-title-zh="图 4 | 抗热突破动态调控在水窜储层主动旋转偶极护井、在热缓冲储层保持零冗余克制"
-          data-desc-en="Year-20 reference fields, differential temperature, de-meaned pressure dipoles, and twenty-year multi-well rate schedules for a, channelized Reservoir 1 (Case 0675, up to 76/80 well-years reallocated, -19.3% peak cooling vs. Optimal Static), and b, thermally buffered Reservoir 2 (Case 0062, 0/40 unnecessary deviations)."
-          data-desc-zh="第 20 年全物理温度场、温差场、去均值压力偶极场与二十年多井注水制度对比：a，高渗水窜储层 1（算例 0675，动态调节达 76/80 井年，峰值降温较静态削减 19.3%）；b，巨厚热缓冲储层 2（算例 0062，0/40 井年零冗余克制）。">
-          <div class="fig-media"><img src="assets/fig4.png" alt="Fig. 4 Breakthrough-resistant dynamic dipole control vs principled restraint" loading="lazy" /></div>
-          <div class="fig-body">
-            <div class="fig-meta-row">
-              <span class="fig-kicker"><span class="i18n-en">FIG. 04 · SUBSURFACE DIPOLE CONTROL</span><span class="i18n-zh">图 04 · 压力偶极旋转调控与克制</span></span>
-              <span class="fig-zoom-pill"><span class="i18n-en">Click to Zoom</span><span class="i18n-zh">点击放大</span></span>
-            </div>
-            <h3 class="fig-title">
-              <span class="i18n-en">Active dipole rotation in channelized rock vs. restraint in buffered rock</span>
-              <span class="i18n-zh">水窜地层旋转压力偶极主动护井与热缓冲地层零冗余克制</span>
-            </h3>
-            <p class="fig-caption">
-              <span class="i18n-en">Reallocates up to <span class="t-num">76 / 80</span> well-years in Case 0675 to cut peak cooling by <span class="t-event">&minus;19.3%</span> (3.27&rarr;2.64 &deg;C vs. Optimal Static), while making <span class="t-safe">0 / 40</span> spurious changes in buffered Case 0062.</span>
-              <span class="i18n-zh">在算例 0675 中动态调节 <span class="t-num">76 / 80</span> 井年将峰值降温较静态压低 <span class="t-event">19.3%</span>，而在热缓冲算例 0062 中保持 <span class="t-safe">0 / 40</span> 井年零无益扰动。</span>
-            </p>
-          </div>
-        </article>
-
-        <!-- Fig 5 -->
-        <article class="fig-card" data-cat="control" data-idx="4"
-          data-title-en="Fig. 5 | Cold-viscosity pumping drag caps net power despite rising heat extraction"
-          data-title-zh="图 5 | 万套多井方案揭示冷水高黏度泵耗对有机朗肯循环净发电功率的非线性封顶效应"
-          data-desc-en="a–h, Thermal output, net electrical power, wellhead cooling, and parasitic pump ratio across 5,000 static plans per reservoir. i–l, Conditional kernel densities stratified by peak injector BHP quintiles showing monotonic heat gains (9.42 to 12.40 MWth) versus net-power saturation (peaking at 1.038 MWe then declining to 1.020 MWe) in Reservoir 2."
-          data-desc-zh="a–h，两座储层各 5,000 套多井方案的供热功率、净发电功率、井口温降与寄生泵耗占比对比；i–l，按峰值注入井底压力五分位分层的核密度分布，揭示储层 2 供热功率单调上升（9.42→12.40 MWth）而净发电功率在 1.038 MWe 处见顶回落（1.020 MWe）。">
-          <div class="fig-media"><img src="assets/fig5.png" alt="Fig. 5 Cold-viscosity pumping drag caps net ORC electricity" loading="lazy" /></div>
-          <div class="fig-body">
-            <div class="fig-meta-row">
-              <span class="fig-kicker"><span class="i18n-en">FIG. 05 · THERMO-HYDRAULIC TRADE-OFFS</span><span class="i18n-zh">图 05 · 冷水黏度泵耗与热电权衡</span></span>
-              <span class="fig-zoom-pill"><span class="i18n-en">Click to Zoom</span><span class="i18n-zh">点击放大</span></span>
-            </div>
-            <h3 class="fig-title">
-              <span class="i18n-en">Cold-viscosity pumping drag caps net ORC electricity despite rising heat</span>
-              <span class="i18n-zh">冷水高黏度寄生泵耗封顶净发电出力并主导宜热宜电分界</span>
-            </h3>
-            <p class="fig-caption">
-              <span class="i18n-en">Across <span class="t-num">10,000</span> explored plans, rising injection pressure lifts raw heat from 9.42 to 12.40 MWth yet saturates net ORC power as cold-brine hydraulic drag climbs.</span>
-              <span class="i18n-zh">横跨 <span class="t-num">10,000</span> 套多井方案，高压强注虽将峰值热功率由 9.42 推升至 12.40 MWth，但超线性冷水黏度泵耗吞噬增量汽轮机出力。</span>
-            </p>
-          </div>
-        </article>
-
-        <!-- Fig 6 -->
-        <article class="fig-card span-2" data-cat="control" data-idx="5"
-          data-title-en="Fig. 6 | Geology-adaptive control principles separate heat-optimal and power-optimal economic regimes"
-          data-title-zh="图 6 | 地质适配调控规律分离供热最优与发电最优帕累托前沿（30 次 open-DARTS 全物理验证）"
-          data-desc-en="a, c, Marginal LCOH and LCOE distributions across 5,000 static plans in Reservoirs 1 and 2. b, d, Four-dimensional bubble clouds of LCOH and LCOE versus between-injector rate variation overlaid with Pareto frontiers (diamonds) and 30 full-physics open-DARTS verification replays across static (triangles), preset three-stage (circles), and GeoPCE Agent (squares) policies."
-          data-desc-zh="a, c，两座储层各 5,000 套方案的 LCOH 与 LCOE 边缘分布；b, d，LCOH/LCOE 相对井间流量差异系数的四维气泡云图、帕累托前沿（菱形）及静态（三角）、三段式（圆圈）与 GeoPCE 智能体（方块）共 30 次二十年 open-DARTS 全物理独立复算投点。">
-          <div class="fig-media"><img src="assets/fig6.png" alt="Fig. 6 Geology-adaptive economic frontiers and 30 open-DARTS audits" loading="lazy" /></div>
-          <div class="fig-body">
-            <div class="fig-meta-row">
-              <span class="fig-kicker"><span class="i18n-en">FIG. 06 · 10,000-PLAN FRONTIER &amp; 30 DARTS AUDITS</span><span class="i18n-zh">图 06 · 万例经济帕累托前沿与 30 次复算</span></span>
-              <span class="fig-zoom-pill"><span class="i18n-en">Click to Zoom</span><span class="i18n-zh">点击放大</span></span>
-            </div>
-            <h3 class="fig-title">
-              <span class="i18n-en">Geology-adaptive principles separate heat-optimal and power-optimal frontiers</span>
-              <span class="i18n-zh">万例经济云图与 30 次全物理回放确证供热最优与发电最优制度分流</span>
-            </h3>
-            <p class="fig-caption">
-              <span class="i18n-en">Projects all <span class="t-num">10,000</span> plans and Pareto frontiers against <span class="t-safe">30 / 30</span> compliant <code>open-DARTS</code> replays, separating verified <span class="t-safe">4.30 $/MWh</span> LCOH from <span class="t-num">24.03 $/MWh</span> LCOE optima.</span>
-              <span class="i18n-zh">将 <span class="t-num">10,000</span> 套方案帕累托前沿与 <span class="t-safe">30 / 30</span> 安全达标的 <code>open-DARTS</code> 复算轨迹同框印证，清晰分离 <span class="t-safe">4.30 $/MWh</span> 供热最优与 <span class="t-num">24.03 $/MWh</span> 发电最优制度。</span>
-            </p>
-          </div>
-        </article>
+        <div class="sandbox-note" id="sandboxNote">
+          In channelized rock, static injection drops the channeling producer rapidly after Year 10. GeoPCE shifts injection pressure away from the fast lane, cutting 30-year cooling by <span class="t-safe">19.3%</span>.
+        </div>
       </div>
     </section>
 
-    <!-- LAYER 5: Q6 · Open-Science Capsule & 1-Click Reproduction -->
-    <section class="layer" id="resources">
-      <div class="section-head">
-        <div>
-          <div class="layer-tag">
-            <span class="i18n-en">Q6 · OPEN-SCIENCE CAPSULE &amp; 1-CLICK REPRODUCTION</span>
-            <span class="i18n-zh">Q6 · 开源计算胶囊与一键复现</span>
-          </div>
-          <h2 class="section-title">
-            <span class="i18n-en">How can reviewers audit every test, dataset, and figure offline?</span>
-            <span class="i18n-zh">审稿人与同行如何一键离线复现全部物理测试、基准数据与论文主图？</span>
-          </h2>
-          <p class="section-desc">
-            <span class="i18n-en">
-              All operator modules, SHA-256 split manifests, 10,000-plan exploration tables, 30 <code>open-DARTS</code> verification logs, and the self-contained <code>23 / 23</code> offline CPU compute capsule are openly available for one-command auditing.
-            </span>
-            <span class="i18n-zh">
-              算子核心源码、SHA-256 零泄漏划分清单、10,000 套方案探索表、30 次 <code>open-DARTS</code> 全物理复算日志与自包含 <code>23 / 23</code> 离线 CPU 计算胶囊均已公开就绪，无需联网或 GPU 即可单命令校验。
-            </span>
-          </p>
-        </div>
-      </div>
+    <!-- Q4: Reproducibility & Citation -->
+    <section class="qa-section" id="q4">
+      <div class="qa-kicker" data-en="Question 4 · Open Science & Citation" data-zh="第四问 · 开源复现与引用">Question 4 · Open Science & Citation</div>
+      <h2 data-en="Verify 23/23 physics invariants on CPU in under 2 seconds"
+          data-zh="普通 CPU 两秒内跑通 23/23 物理不变量验证">
+        Verify 23/23 physics invariants on CPU in under 2 seconds
+      </h2>
+      <p data-en="All 115 blind reservoirs, trained checkpoints, and deterministic figure scripts are openly archived on GitHub and Hugging Face."
+         data-zh="全部 115 组盲测储层、基准数据与复现脚本均已开源在 GitHub 与 Hugging Face。">
+        All 115 blind reservoirs, trained checkpoints, and deterministic figure scripts are openly archived on GitHub and Hugging Face.
+      </p>
+<pre><code>git clone https://github.com/YonganZhang/GeoPCE.git && cd GeoPCE
+OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_m2_invariants.py</code></pre>
 
-      <div class="resource-cards">
-        <a class="res-card" href="https://github.com/YonganZhang/GeoPCE" target="_blank" rel="noopener">
-          <div>
-            <div class="res-type"><span class="i18n-en">GITHUB · MIT LICENSE</span><span class="i18n-zh">GITHUB 源码 · MIT 协议</span></div>
-            <div class="res-title">
-              <span class="i18n-en">GeoPCE Source Repository</span>
-              <span class="i18n-zh">GeoPCE 核心代码仓库</span>
-            </div>
-            <div class="res-desc">
-              <span class="i18n-en">Directed Darcy-coupled U-FNO, V<sub>p</sub> mass projection, CEM-MPC agent, invariant tests &amp; figure scripts.</span>
-              <span class="i18n-zh">单向达西耦合 U-FNO、孔隙体积质量守恒投影、CEM-MPC 控制智能体、不变量测试与出图脚本。</span>
-            </div>
-          </div>
-          <div class="res-status">github.com/YonganZhang/GeoPCE &rarr;</div>
-        </a>
-
-        <a class="res-card" href="https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark" target="_blank" rel="noopener">
-          <div>
-            <div class="res-type"><span class="i18n-en">HUGGING FACE · CC-BY-4.0</span><span class="i18n-zh">HUGGING FACE · CC-BY-4.0</span></div>
-            <div class="res-title">
-              <span class="i18n-en">Geothermal Benchmark</span>
-              <span class="i18n-zh">地热盲测与调控基准库</span>
-            </div>
-            <div class="res-desc">
-              <span class="i18n-en"><code>ZhangYA9989/GeoPCE-Geothermal-Benchmark</code>: 115 blind cases, 123 safety logs, 10k plans &amp; 30 DARTS replays.</span>
-              <span class="i18n-zh"><code>ZhangYA9989/GeoPCE-Geothermal-Benchmark</code>：115 例盲测、123 例安全标定、万套方案与 30 次复算记录。</span>
-            </div>
-          </div>
-          <div class="res-status"><span class="i18n-en">CC-BY-4.0 Live Dataset &rarr;</span><span class="i18n-zh">CC-BY-4.0 在线数据集 &rarr;</span></div>
-        </a>
-
-        <a class="res-card" href="https://github.com/YonganZhang/GeoPCE/tree/main/code_ocean_capsule" target="_blank" rel="noopener">
-          <div>
-            <div class="res-type"><span class="i18n-en">CODE OCEAN CAPSULE</span><span class="i18n-zh">CODE OCEAN 计算胶囊</span></div>
-            <div class="res-title">
-              <span class="i18n-en">Reproducible CPU Capsule</span>
-              <span class="i18n-zh">离线可复现计算胶囊</span>
-            </div>
-            <div class="res-desc">
-              <span class="i18n-en">Self-contained <code>code_ocean_capsule/</code> verifying all physics &amp; control tests offline via <code>bash code/run</code>.</span>
-              <span class="i18n-zh">标准 Code Ocean 结构 <code>code_ocean_capsule/</code>，无需联网与 GPU 一键执行 <code>bash code/run</code> 验证。</span>
-            </div>
-          </div>
-          <div class="res-status"><span class="i18n-en">23 / 23 Offline CPU Verified &rarr;</span><span class="i18n-zh">23 / 23 离线 CPU 测试通过 &rarr;</span></div>
-        </a>
-
-        <div class="res-card">
-          <div>
-            <div class="res-type"><span class="i18n-en">STATIC ARCHIVE · SHA-256</span><span class="i18n-zh">静态归档 · SHA-256 校验</span></div>
-            <div class="res-title">
-              <span class="i18n-en">Figshare Archival Snapshot</span>
-              <span class="i18n-zh">Figshare 永久静态归档</span>
-            </div>
-            <div class="res-desc">
-              <span class="i18n-en">Immutable benchmark deposit bundled with cryptographic <code>SHA256SUMS.txt</code> integrity manifest.</span>
-              <span class="i18n-zh">附带完整 <code>SHA256SUMS.txt</code> 密码学校验清单的不可篡改基准数据快照包。</span>
-            </div>
-          </div>
-          <div class="res-status" style="color:var(--muted)">
-            <span class="i18n-en">DOI reserved upon peer review</span>
-            <span class="i18n-zh">审稿录用后正式激活永久 DOI</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="code-split">
-        <div class="code-panel">
-          <div class="code-head">
-            <h3>
-              <span class="i18n-en">Quick 3-Step Reproduction CLI</span>
-              <span class="i18n-zh">三步快速复现与不变量核验命令</span>
-            </h3>
-            <button class="copy-btn" type="button" data-copy="reproCode">
-              <span class="i18n-en">Copy CLI</span><span class="i18n-zh">复制命令</span>
-            </button>
-          </div>
-          <pre class="code-box" id="reproCode"># 1. Run offline CPU Code Ocean capsule (23/23 tests)
-cd code_ocean_capsule &amp;&amp; bash code/run
-
-# 2. Verify physics, stop-grad &amp; safety invariants
-OMP_NUM_THREADS=1 PYTHONPATH=src pytest -q \
-  tests/test_m2_invariants.py \
-  tests/test_v31.py tests/test_lifecycle.py
-
-# 3. Rebuild publication figures (Figs. 1-6)
-OMP_NUM_THREADS=1 PYTHONPATH=src \
-  python scripts/build_fig1_final_pptx.py
-for n in 2 3 4 5 6; do
-  OMP_NUM_THREADS=1 PYTHONPATH=src:scripts \
-    python scripts/clone_base_fig${n}.py --mode real
-done</pre>
-        </div>
-
-        <div class="code-panel" id="cite">
-          <div class="code-head">
-            <h3>
-              <span class="i18n-en">BibTeX Citation</span>
-              <span class="i18n-zh">BibTeX 学术引用</span>
-            </h3>
-            <button class="copy-btn" type="button" data-copy="bibCode">
-              <span class="i18n-en">Copy BibTeX</span><span class="i18n-zh">复制 BibTeX</span>
-            </button>
-          </div>
-          <pre class="code-box" id="bibCode">@article{zhang2026geopce,
-  title   = {A physics-coupled neural operator agent for
-             autonomous lifecycle geothermal resource
-             development},
-  author  = {Zhang, Yongan and Zhang, Junwei and
-             Li, Yizheng and Chen, Yuntian and
-             Chen, Zhangxing},
+<pre><code>@article{zhang2026geopce,
+  title   = {A physics-coupled neural operator agent for autonomous lifecycle geothermal resource development},
+  author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and Chen, Yuntian and Chen, Zhangxing},
   journal = {Petroleum Science},
-  year    = {2026},
-  url     = {https://github.com/YonganZhang/GeoPCE}
-}</pre>
-        </div>
-      </div>
+  year    = {2026}
+}</code></pre>
     </section>
-
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>GeoPCE</strong> &middot;
-        <span class="i18n-en">The Hong Kong Polytechnic University &middot; Eastern Institute of Technology, Ningbo &middot; University of Chinese Academy of Sciences &middot; Funding: None</span>
-        <span class="i18n-zh">香港理工大学 &middot; 宁波东方理工大学 &middot; 中国科学院大学 &middot; 基金资助：无</span>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/YonganZhang/GeoPCE" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark" target="_blank" rel="noopener">Hugging Face</a>
-        <a href="https://github.com/YonganZhang/GeoPCE/tree/main/code_ocean_capsule" target="_blank" rel="noopener">Code Ocean</a>
-        <a href="https://github.com/YonganZhang/GeoPCE/releases/download/v1.0.0/geopce-explainer.mp4" target="_blank" rel="noopener">
-          <span class="i18n-en">1080p MP4</span><span class="i18n-zh">1080p 导读视频</span>
-        </a>
-      </div>
-    </div>
+  <footer>
+    GeoPCE · Yongan Zhang, Junwei Zhang, Yizheng Li, Yuntian Chen, Zhangxing Chen ·
+    <a href="https://github.com/YonganZhang/GeoPCE" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark" target="_blank" rel="noopener">Hugging Face</a>
   </footer>
 
-  <!-- Full-Screen Figure Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
-    <div class="lightbox-dialog">
-      <div class="lightbox-bar">
-        <h3 id="lbTitle">Figure Preview</h3>
-        <div class="lightbox-controls">
-          <button class="lightbox-btn" type="button" id="lbPrev" aria-label="Previous figure">
-            <span class="i18n-en">&larr; Prev</span><span class="i18n-zh">&larr; 上一张</span>
-          </button>
-          <button class="lightbox-btn" type="button" id="lbNext" aria-label="Next figure">
-            <span class="i18n-en">Next &rarr;</span><span class="i18n-zh">下一张 &rarr;</span>
-          </button>
-          <button class="lightbox-btn" type="button" id="lbClose" aria-label="Close preview">
-            <span class="i18n-en">&times; Close</span><span class="i18n-zh">&times; 关闭</span>
-          </button>
-        </div>
-      </div>
-      <div class="lightbox-img-wrap">
-        <img class="lightbox-img" id="lbImg" src="assets/fig1.png" alt="Figure preview" />
-      </div>
-      <p class="lightbox-desc" id="lbDesc"></p>
-    </div>
-  </div>
-
   <script>
-    (function () {
-      var root = document.documentElement;
-
-      // 1. Bilingual EN / ZH Toggle
-      var langBtns = document.querySelectorAll('.lang-switch button[data-lang]');
-      function applyLang(lang) {
-        var next = lang === 'zh' ? 'zh' : 'en';
-        root.setAttribute('data-lang', next);
-        root.setAttribute('lang', next === 'zh' ? 'zh-CN' : 'en');
-        document.title = next === 'zh'
-          ? 'GeoPCE — 面向地热资源全生命周期自主开发的物理耦合神经算子智能体'
-          : 'GeoPCE — A Physics-Coupled Neural Operator Agent for Autonomous Lifecycle Geothermal Resource Development';
-        langBtns.forEach(function (b) {
-          b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === next));
-        });
-        refreshLightboxText();
+    const REGIMES = {
+      channel: {
+        metricEn: "Cooling cut: -19.3% · Mass residual: -19.9%",
+        metricZh: "通道井温降削减：-19.3% · 质量残差：-19.9%",
+        noteEn: "In channelized rock, static injection drops the channeling producer rapidly after Year 10. GeoPCE shifts injection pressure away from the fast lane, cutting 30-year cooling by <span class='t-safe'>19.3%</span>.",
+        noteZh: "在通道化储层中，静态注水第 10 年后即触发严重冷窜；GeoPCE 动态旋转注采偶极避开快车道，30 年温降削减 <span class='t-safe'>19.3%</span>。",
+        staticY: [180, 179, 174, 162, 147, 134, 124],
+        geopceY: [180, 179.5, 177, 171, 163, 155, 148]
+      },
+      layered: {
+        metricEn: "Cooling cut: -12.4% · Stable thermal sweep",
+        metricZh: "温降削减：-12.4% · 层间波及更均衡",
+        noteEn: "In layered strata, vertical permeability contrast causes preferential cooling in high-k beds. GeoPCE balances multi-well rates to extend plateau heat delivery.",
+        noteZh: "在层状储层中，高渗夹层容易率先冷却；GeoPCE 通过多井协同配产显著延长稳产平台期。",
+        staticY: [180, 179, 176, 169, 159, 149, 140],
+        geopceY: [180, 179.6, 178, 174, 168, 162, 156]
+      },
+      gaussian: {
+        metricEn: "Cooling cut: -8.7% · Uniform sweep",
+        metricZh: "温降削减：-8.7% · 整体热采收率提升",
+        noteEn: "Even in smoother Gaussian fields, 5-year closed-loop updates outperform fixed schedules by adapting to evolving pressure and viscosity gradients.",
+        noteZh: "即便在相对平滑的高斯非均质储层中，每 5 年闭环更新仍能顺应压力与黏度场演化，稳步跑赢静态方案。",
+        staticY: [180, 179.5, 177, 172, 165, 157, 150],
+        geopceY: [180, 179.7, 178.5, 175.5, 171, 165.5, 160]
       }
-      try {
-        var savedLang = localStorage.getItem('geopce-lang');
-        if (savedLang === 'zh' || savedLang === 'en') applyLang(savedLang);
-      } catch (e) {}
-      langBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var next = btn.getAttribute('data-lang');
-          applyLang(next);
-          try { localStorage.setItem('geopce-lang', next); } catch (e) {}
-        });
+    };
+
+    let currentLang = "en";
+    let currentRegime = "channel";
+
+    function renderCurve() {
+      const data = REGIMES[currentRegime];
+      const svg = document.getElementById("curveSvg");
+      const years = [0, 5, 10, 15, 20, 25, 30];
+      const padL = 56, padR = 24, padT = 20, padB = 38;
+      const W = 760, H = 260;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const x = (yr) => padL + (yr / 30) * plotW;
+      const y = (t) => padT + ((185 - t) / 70) * plotH;
+
+      const toPath = (arr) => arr.map((v, i) => `${i === 0 ? "M" : "L"} ${x(years[i]).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+
+      let grid = "";
+      [120, 140, 160, 180].forEach(t => {
+        const yy = y(t).toFixed(1);
+        grid += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#ECE7DC" stroke-width="1"/>`;
+        grid += `<text x="${padL - 10}" y="${Number(yy) + 4}" text-anchor="end" font-size="12" fill="#6B7280">${t}°C</text>`;
+      });
+      years.forEach(yr => {
+        const xx = x(yr).toFixed(1);
+        grid += `<text x="${xx}" y="${H - 12}" text-anchor="middle" font-size="12" fill="#6B7280">Y${yr}</text>`;
       });
 
-      // 2. Warm-Paper Light / Dark Theme Toggle (defaults to Warm Parchment #FCFBF7)
-      var themeToggle = document.getElementById('themeToggle');
-      var themeIcon = document.getElementById('themeIcon');
-      var themeLabel = document.getElementById('themeLabel');
+      const lblStatic = currentLang === "en" ? "Static uniform" : "静态均匀注采";
+      const lblGeo = currentLang === "en" ? "GeoPCE dynamic" : "GeoPCE 动态调控";
 
-      function applyTheme(theme) {
-        var t = theme === 'dark' ? 'dark' : 'light';
-        root.setAttribute('data-theme', t);
-        if (t === 'dark') {
-          themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
-          themeLabel.innerHTML = '<span class="i18n-en">Light</span><span class="i18n-zh">暖纸</span>';
-        } else {
-          themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
-          themeLabel.innerHTML = '<span class="i18n-en">Dark</span><span class="i18n-zh">暗色</span>';
-        }
-      }
-      try {
-        var savedTheme = localStorage.getItem('geopce-theme');
-        if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
-      } catch (e) {}
-      themeToggle.addEventListener('click', function () {
-        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        try { localStorage.setItem('geopce-theme', next); } catch (e) {}
+      svg.innerHTML = `
+        ${grid}
+        <path d="${toPath(data.staticY)}" fill="none" stroke="#A63A2B" stroke-width="2.8" stroke-dasharray="6 5"/>
+        <path d="${toPath(data.geopceY)}" fill="none" stroke="#176B5B" stroke-width="3.4"/>
+        <circle cx="${x(30)}" cy="${y(data.staticY[6])}" r="4.5" fill="#A63A2B"/>
+        <circle cx="${x(30)}" cy="${y(data.geopceY[6])}" r="5" fill="#176B5B"/>
+        <rect x="${padL + 12}" y="${padT + 4}" width="290" height="28" rx="6" fill="#FCFBF7" stroke="#E4DDD0"/>
+        <line x1="${padL + 24}" y1="${padT + 18}" x2="${padL + 46}" y2="${padT + 18}" stroke="#176B5B" stroke-width="3.2"/>
+        <text x="${padL + 52}" y="${padT + 22}" font-size="12.5" font-weight="600" fill="#1F2421">${lblGeo}</text>
+        <line x1="${padL + 168}" y1="${padT + 18}" x2="${padL + 190}" y2="${padT + 18}" stroke="#A63A2B" stroke-width="2.6" stroke-dasharray="5 4"/>
+        <text x="${padL + 196}" y="${padT + 22}" font-size="12.5" font-weight="600" fill="#1F2421">${lblStatic}</text>
+      `;
+
+      document.getElementById("sandboxMetric").textContent = currentLang === "en" ? data.metricEn : data.metricZh;
+      document.getElementById("sandboxNote").innerHTML = currentLang === "en" ? data.noteEn : data.noteZh;
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+      document.getElementById("langToggle").textContent = lang === "en" ? "中文" : "English";
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.innerHTML = el.getAttribute(lang === "en" ? "data-en" : "data-zh");
       });
+      renderCurve();
+    }
 
-      // 3. Video Poster Facade & Chapter Seek Buttons
-      var video = document.getElementById('explainerVideo');
-      var posterFacade = document.getElementById('posterFacade');
-      var chapterBtns = document.querySelectorAll('.chapter-btn[data-seek]');
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLang(currentLang === "en" ? "zh" : "en");
+    });
 
-      function revealAndPlay(sec) {
-        if (posterFacade) posterFacade.classList.add('playing');
-        if (video) {
-          try {
-            if (typeof sec === 'number') video.currentTime = sec;
-            var p = video.play();
-            if (p && typeof p.catch === 'function') p.catch(function () {});
-          } catch (e) {}
-        }
-      }
-
-      if (posterFacade) {
-        posterFacade.addEventListener('click', function () {
-          revealAndPlay();
-        });
-      }
-      if (video) {
-        video.addEventListener('play', function () {
-          if (posterFacade) posterFacade.classList.add('playing');
-        });
-      }
-
-      chapterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var sec = parseFloat(btn.getAttribute('data-seek') || '0');
-          chapterBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          revealAndPlay(sec);
-        });
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRegime = btn.dataset.regime;
+        renderCurve();
       });
+    });
 
-      // 4. Benchmark Table View Tabs
-      var tabBtns = document.querySelectorAll('.tab-btn[data-bench]');
-      var benchPanels = document.querySelectorAll('[data-bench-panel]');
-      var benchTopGrid = document.getElementById('benchTopGrid');
-      tabBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          tabBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          var target = btn.getAttribute('data-bench');
-          benchPanels.forEach(function (panel) {
-            var key = panel.getAttribute('data-bench-panel');
-            if (target === 'all' || target === key) {
-              panel.classList.remove('hidden');
-            } else {
-              panel.classList.add('hidden');
-            }
-          });
-          if (benchTopGrid) {
-            if (target === 'table1' || target === 'ablation') {
-              benchTopGrid.classList.add('single-col');
-            } else {
-              benchTopGrid.classList.remove('single-col');
-            }
-          }
-        });
-      });
-
-      // 5. Interactive 6-Figure Gallery Filter & Bilingual Lightbox
-      var filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
-      var figCards = document.querySelectorAll('.gallery-grid .fig-card');
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          filterBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          var cat = btn.getAttribute('data-filter');
-          figCards.forEach(function (card) {
-            if (cat === 'all' || card.getAttribute('data-cat') === cat) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
-          });
-        });
-      });
-
-      var lightbox = document.getElementById('lightbox');
-      var lbImg = document.getElementById('lbImg');
-      var lbTitle = document.getElementById('lbTitle');
-      var lbDesc = document.getElementById('lbDesc');
-      var currentIdx = 0;
-
-      var items = Array.prototype.map.call(figCards, function (card) {
-        var img = card.querySelector('img');
-        return {
-          src: img.getAttribute('src'),
-          alt: img.getAttribute('alt'),
-          titleEn: card.getAttribute('data-title-en'),
-          titleZh: card.getAttribute('data-title-zh'),
-          descEn: card.getAttribute('data-desc-en'),
-          descZh: card.getAttribute('data-desc-zh')
-        };
-      });
-
-      function refreshLightboxText() {
-        if (!lightbox || !lightbox.classList.contains('open')) return;
-        var it = items[currentIdx];
-        if (!it) return;
-        var isZh = root.getAttribute('data-lang') === 'zh';
-        lbTitle.textContent = isZh ? (it.titleZh || it.titleEn) : it.titleEn;
-        lbDesc.textContent = isZh ? (it.descZh || it.descEn) : it.descEn;
-      }
-
-      function openLightbox(idx) {
-        currentIdx = (idx + items.length) % items.length;
-        var it = items[currentIdx];
-        lbImg.src = it.src;
-        lbImg.alt = it.alt;
-        lightbox.classList.add('open');
-        refreshLightboxText();
-      }
-
-      function closeLightbox() {
-        lightbox.classList.remove('open');
-      }
-
-      figCards.forEach(function (card, idx) {
-        card.addEventListener('click', function () { openLightbox(idx); });
-      });
-
-      document.getElementById('lbClose').addEventListener('click', closeLightbox);
-      document.getElementById('lbPrev').addEventListener('click', function () { openLightbox(currentIdx - 1); });
-      document.getElementById('lbNext').addEventListener('click', function () { openLightbox(currentIdx + 1); });
-      lightbox.addEventListener('click', function (e) {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (!lightbox.classList.contains('open')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
-        if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
-      });
-
-      // 6. 1-Click Copy Buttons (CLI & BibTeX)
-      document.querySelectorAll('.copy-btn[data-copy]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var target = document.getElementById(btn.getAttribute('data-copy'));
-          if (!target) return;
-          var text = target.innerText || target.textContent;
-          var origHTML = btn.innerHTML;
-
-          function showCopied() {
-            var isZh = root.getAttribute('data-lang') === 'zh';
-            btn.textContent = isZh ? '已复制 ✓' : 'Copied ✓';
-            setTimeout(function () { btn.innerHTML = origHTML; }, 1600);
-          }
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(showCopied).catch(function () {
-              fallbackCopy(text, showCopied);
-            });
-          } else {
-            fallbackCopy(text, showCopied);
-          }
-        });
-      });
-
-      function fallbackCopy(text, cb) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta);
-        cb();
-      }
-    })();
+    renderCurve();
   </script>
 </body>
 </html>
