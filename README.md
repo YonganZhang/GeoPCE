@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner_hero.svg" width="100%" alt="GeoPCE: Replace 10,000 blind plans with physics-coupled autonomy.">
+  <img src="assets/banner_hero.svg" width="100%" alt="GeoPCE: An autonomous physics agent that masters 30-year reservoirs.">
 </p>
 
 <p align="center">

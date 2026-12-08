@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner_hero.svg" width="100%" alt="GeoPCE：用物理耦合自主调控取代一万次盲目试算">
+  <img src="assets/banner_hero.svg" width="100%" alt="GeoPCE：掌控三十年深地储层的自主物理智能体">
 </p>
 
 <p align="center">
