@@ -1,0 +1,257 @@
+{
+  "prospective28_pct0": {
+    "winners": 26,
+    "online_verified_winners": 0,
+    "posthoc_safe_winners": 26,
+    "admitted_unsafe_plans": [
+      {
+        "case": 839,
+        "candidate": 76,
+        "obsD": 11.16925048828125,
+        "obsP": 22.442759048744087,
+        "position": 3
+      },
+      {
+        "case": 1143,
+        "candidate": 75,
+        "obsD": 11.272445678710938,
+        "obsP": 26.863248518035256,
+        "position": 48
+      },
+      {
+        "case": 1143,
+        "candidate": 76,
+        "obsD": 12.623428344726562,
+        "obsP": 26.98694965288985,
+        "position": 52
+      }
+    ],
+    "negative_NPV_winners_count": 8,
+    "negative_NPV_winners_sum_USD": -7206391.03,
+    "unqueried_winners": [
+      {
+        "case": 198,
+        "candidate": 27,
+        "position": 2,
+        "NPV": 1212539.461947579
+      },
+      {
+        "case": 219,
+        "candidate": 23,
+        "position": 1,
+        "NPV": 1112801.4956895271
+      },
+      {
+        "case": 231,
+        "candidate": 76,
+        "position": 1,
+        "NPV": -1682166.03516484
+      },
+      {
+        "case": 267,
+        "candidate": 50,
+        "position": 1,
+        "NPV": 941945.2389248442
+      },
+      {
+        "case": 454,
+        "candidate": 76,
+        "position": 1,
+        "NPV": 504176.7136462024
+      },
+      {
+        "case": 490,
+        "candidate": 76,
+        "position": 1,
+        "NPV": -680236.8461815428
+      },
+      {
+        "case": 527,
+        "candidate": 76,
+        "position": 1,
+        "NPV": -1068745.959818542
+      },
+      {
+        "case": 555,
+        "candidate": 76,
+        "position": 1,
+        "NPV": -786063.7742854811
+      },
+      {
+        "case": 603,
+        "candidate": 19,
+        "position": 1,
+        "NPV": 1048572.168794746
+      },
+      {
+        "case": 647,
+        "candidate": 14,
+        "position": 1,
+        "NPV": 1076782.7964012355
+      },
+      {
+        "case": 671,
+        "candidate": 50,
+        "position": 1,
+        "NPV": 986500.8346146578
+      },
+      {
+        "case": 731,
+        "candidate": 76,
+        "position": 1,
+        "NPV": 219489.4530883329
+      },
+      {
+        "case": 751,
+        "candidate": 76,
+        "position": 1,
+        "NPV": -757303.0597405394
+      },
+      {
+        "case": 787,
+        "candidate": 75,
+        "position": 1,
+        "NPV": 1031442.2565987166
+      },
+      {
+        "case": 839,
+        "candidate": 48,
+        "position": 1,
+        "NPV": 941285.1547916144
+      },
+      {
+        "case": 843,
+        "candidate": 76,
+        "position": 1,
+        "NPV": -1251663.9673796631
+      },
+      {
+        "case": 859,
+        "candidate": 76,
+        "position": 1,
+        "NPV": 1179453.1674692198
+      },
+      {
+        "case": 906,
+        "candidate": 73,
+        "position": 1,
+        "NPV": 1432875.7173209349
+      },
+      {
+        "case": 950,
+        "candidate": 76,
+        "position": 2,
+        "NPV": 533498.1012832774
+      },
+      {
+        "case": 1015,
+        "candidate": 76,
+        "position": 1,
+        "NPV": -700962.9720839667
+      },
+      {
+        "case": 1022,
+        "candidate": 75,
+        "position": 4,
+        "NPV": 913872.8571810228
+      },
+      {
+        "case": 1046,
+        "candidate": 18,
+        "position": 1,
+        "NPV": 1317351.7532684717
+      },
+      {
+        "case": 1086,
+        "candidate": 76,
+        "position": 1,
+        "NPV": 294129.99984761886
+      },
+      {
+        "case": 1091,
+        "candidate": 76,
+        "position": 1,
+        "NPV": -279248.419595727
+      },
+      {
+        "case": 1111,
+        "candidate": 65,
+        "position": 1,
+        "NPV": 1055024.5662994026
+      },
+      {
+        "case": 1143,
+        "candidate": 2,
+        "position": 1,
+        "NPV": 937735.4773143368
+      }
+    ]
+  },
+  "prospective28_pct5": {
+    "winners": 28,
+    "online_verified_winners": 27,
+    "posthoc_safe_winners": 28,
+    "admitted_unsafe_plans": [
+      {
+        "case": 1143,
+        "candidate": 75,
+        "obsD": 11.272445678710938,
+        "obsP": 26.863248518035256,
+        "position": 48
+      },
+      {
+        "case": 1143,
+        "candidate": 76,
+        "obsD": 12.623428344726562,
+        "obsP": 26.98694965288985,
+        "position": 52
+      }
+    ],
+    "negative_NPV_winners_count": 8,
+    "negative_NPV_winners_sum_USD": -7206391.03,
+    "unqueried_winners": [
+      {
+        "case": 1022,
+        "candidate": 75,
+        "position": 4,
+        "NPV": 913872.8571810228
+      }
+    ]
+  },
+  "prospective28_pct10": {
+    "winners": 28,
+    "online_verified_winners": 28,
+    "posthoc_safe_winners": 28,
+    "admitted_unsafe_plans": [
+      {
+        "case": 1143,
+        "candidate": 75,
+        "obsD": 11.272445678710938,
+        "obsP": 26.863248518035256,
+        "position": 48
+      },
+      {
+        "case": 1143,
+        "candidate": 76,
+        "obsD": 12.623428344726562,
+        "obsP": 26.98694965288985,
+        "position": 52
+      }
+    ],
+    "negative_NPV_winners_count": 8,
+    "negative_NPV_winners_sum_USD": -7206391.03,
+    "unqueried_winners": []
+  },
+  "orc_31case_sweep_verification": {
+    "strictly_monotonic_count": 13,
+    "reversing_count": 18,
+    "last_step_125_to_130_median_kW": -7.48,
+    "last_step_125_to_130_min_kW": -11.69,
+    "max_injection_MW_across_all_47740_years": 0.0
+  },
+  "forge_zeroshot_check": {
+    "min_pred_drawdown_C": 14.785,
+    "drawdown_MAE_C": 12.919,
+    "pressure_MAE_MPa": 3.958
+  }
+}

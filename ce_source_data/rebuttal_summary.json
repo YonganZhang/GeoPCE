@@ -1,0 +1,30 @@
+{
+  "val123_calibration": {
+    "n_val": 123,
+    "joint95_dT": 6.7303,
+    "joint95_dP": 0.369,
+    "joint95_empirical_joint_coverage": 0.9756,
+    "joint90_dT": 3.6613,
+    "joint90_dP": 0.2225,
+    "joint90_empirical_joint_coverage": 0.935
+  },
+  "storage_term_check": {
+    "n_runs": 2156,
+    "naive_q_eq_qinj_min_flow_MAE_kgs": 0.5623,
+    "naive_q_eq_qinj_annual_total_MAE_kgs": 0.56,
+    "mean_storage_deficit_kgs": 0.56,
+    "max_storage_deficit_kgs": 1.2236,
+    "geopce_projected_min_flow_MAE_kgs": 0.1263,
+    "geopce_projected_annual_total_MAE_kgs": 0.163
+  },
+  "orc_31case_reversal_census": {
+    "all31_reversing_count": 18,
+    "all31_total": 31,
+    "all31_reversing_pct": 58.1,
+    "prospective28_reversing_count": 16,
+    "prospective28_total": 28,
+    "prospective28_reversing_pct": 57.1,
+    "median_delta_net_kW_among_reversing": -47.7,
+    "max_drop_kW_among_reversing": -128.0
+  }
+}
