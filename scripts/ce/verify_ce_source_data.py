@@ -96,11 +96,37 @@ def verify_gate_and_calibration(data_dir: Path) -> None:
     leg = json.loads((data_dir / "legacy_empirical_margin_provenance.json").read_text(encoding="utf-8"))
     assert abs(leg["drawdown_c"] - 5.73036) < 1e-4 and abs(leg["injector_mpa"] - 0.76578) < 1e-4
 
-    # Deterministic per-plan replay across all 31 reservoirs × 77 plans × 3 budgets (7,161 rows)
+    # Deterministic per-plan replay across all 31 reservoirs × 77 plans × 3 budgets (7,161 rows):
+    # Independently recompute Eq. (9) safety envelope pass0, Eq. (10) priority S_j,
+    # alternating admitted/unadmitted query positions, and combined-admitted-pool winners from scratch.
     gpa = pd.read_csv(data_dir / "gate_geopce_joint95_per_plan_audit.csv")
     assert len(gpa) == 31 * 77 * 3
+    dT_m, dP_m = float(err_t[k95 - 1]), float(err_p[k95 - 1])
     mismatches = 0
     for (case, pct), grp in gpa.groupby(["case", "percent"]):
+        slackT = 10.0 - dT_m - grp["drop"].to_numpy()
+        slackP = 35.0 - dP_m - grp["peak"].to_numpy()
+        valid = (grp["min_temp"].to_numpy() >= 100.0) & (grp["min_prod"].to_numpy() >= 8.0)
+        recomp_pass0 = valid & (slackT >= 0.0) & (slackP >= 0.0)
+        assert bool((recomp_pass0 == grp["pass0"].to_numpy()).all()), f"Eq.(9) pass0 mismatch on case={case}"
+        z = np.minimum(slackT / (grp["sd_drop"].to_numpy() + 0.1), slackP / (grp["sd_peak"].to_numpy() + 0.05))
+        pct_rank = grp["value"].rank(pct=True).to_numpy()
+        recomp_pri = 1.0 / (1.0 + np.abs(z)) + 0.25 * pct_rank
+        assert float(np.max(np.abs(recomp_pri - grp["priority"].to_numpy()))) < 1e-6, f"Eq.(10) priority mismatch on case={case}"
+        # Recompute exact alternating query order (pools[0]=pass0, pools[1]=non-pass0, empty pool skipped)
+        tmp = grp.assign(_valid=valid, _pass0=recomp_pass0, _pri=recomp_pri)
+        pools = [
+            tmp[tmp["_valid"] & (tmp["_pass0"] == ok)].sort_values(["_pri", "candidate"], ascending=[False, True]).index.tolist()
+            for ok in (True, False)
+        ]
+        recomp_pos = {idx: 999 for idx in grp.index}
+        for j in range(len(grp)):
+            pool = pools[j % 2] or pools[1 - j % 2]
+            if not pool:
+                break
+            recomp_pos[pool.pop(0)] = j + 1
+        assert all(recomp_pos[idx] == int(grp.loc[idx, "position"]) for idx in grp.index), f"Query order mismatch on case={case}"
+
         admitted = (grp["queried"] & grp["safe"]) | ((~grp["queried"]) & grp["pass0"])
         assert bool((admitted == grp["admitted"]).all()), f"Admitted mismatch on case={case}, pct={pct}"
         adm_grp = grp[admitted]
