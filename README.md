@@ -1,19 +1,20 @@
 <p align="center">
-  <img src="assets/banner_hero.svg" width="100%" alt="GeoPCE: An autonomous physics agent that masters 30-year reservoirs.">
+  <img src="assets/banner_hero.svg" width="100%" alt="GeoPCE: A physics-guided agent for twenty-year geothermal power planning.">
 </p>
 
 <p align="center">
-  <a href="https://yonganzhang.github.io/GeoPCE/"><img src="https://img.shields.io/badge/Project-Website-0E7490?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Website"></a>
-  <a href="https://yonganzhang.github.io/GeoPCE/assets/geopce-explainer.mp4"><img src="https://img.shields.io/badge/1080p-Explainer_Video-A64B2A?style=for-the-badge&logo=youtube&logoColor=white" alt="Video"></a>
-  <a href="https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark"><img src="https://img.shields.io/badge/Hugging_Face-Dataset-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face"></a>
-  <a href="REPRODUCE.md"><img src="https://img.shields.io/badge/Code_Ocean-23%2F23_CPU_Pass-137333?style=for-the-badge&logo=pytest&logoColor=white" alt="Code Ocean"></a>
+  <a href="https://yonganzhang.github.io/GeoPCE/"><img src="https://img.shields.io/badge/Interactive-Project_Portal-0E7490?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Website"></a>
+  <a href="https://yonganzhang.github.io/GeoPCE/assets/geopce-explainer.mp4"><img src="https://img.shields.io/badge/1080p-Explainer_Video-A63A2B?style=for-the-badge&logo=youtube&logoColor=white" alt="Video"></a>
+  <a href="https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark"><img src="https://img.shields.io/badge/Hugging_Face-Source_Data_%26_Weights-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face"></a>
+  <a href="REPRODUCE.md"><img src="https://img.shields.io/badge/Clean_Verifier-7%2C161_Rows_Pass-176B5B?style=for-the-badge&logo=pytest&logoColor=white" alt="Source Data Verifier"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Target-Petroleum_Science-1E293B?style=flat-square" alt="Target Journal">
+  <img src="https://img.shields.io/badge/Journal-Communications_Engineering-1E293B?style=flat-square" alt="Communications Engineering">
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/PyTorch-Neural_Operator-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch">
-  <img src="https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-0E7490?style=flat-square" alt="License">
+  <img src="https://img.shields.io/badge/CoolProp-R245fa_ORC-0E7490?style=flat-square" alt="CoolProp">
+  <img src="https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-176B5B?style=flat-square" alt="License">
 </p>
 
 <p align="center">
@@ -29,9 +30,10 @@
   <a href="#-abstract">📄 Abstract</a> ·
   <a href="#-quick-overview">⚡ Overview</a> ·
   <a href="#-quick-start">🚀 Quick Start</a> ·
-  <a href="#-popular-science-qa--animated-flowcharts">🔬 Q&A Flowcharts</a> ·
+  <a href="#-popular-science-qa--animated-flowcharts">🔬 Q&amp;A Flowcharts</a> ·
   <a href="#-results--interactive-proof">📊 Results</a> ·
   <a href="#-faq--troubleshooting">❓ FAQ</a> ·
+  <a href="#-repository-structure">🗂️ Structure</a> ·
   <a href="#-citation">📚 Citation</a>
 </p>
 
@@ -43,7 +45,7 @@
 
 <p align="center">
   <a href="https://yonganzhang.github.io/GeoPCE/assets/geopce-explainer.mp4">
-    <img src="assets/video_poster_play.png" width="100%" alt="Watch GeoPCE 1080p Research Explainer">
+    <img src="assets/video_poster_play.png" width="100%" alt="Watch GeoPCE 1080p Communications Engineering Explainer">
   </a>
 </p>
 
@@ -51,19 +53,18 @@
 
 ## 📄 Abstract
 
-Long-term geothermal development faces a hard physical bottleneck: high-permeability fractures short-circuit cold injected water directly toward production wells, causing premature thermal breakthrough and collapsing 30-year heat and power output. Conventional reservoir simulators are too slow for closed-loop multi-well scheduling, while purely data-driven neural surrogates violate mass and Darcy flux conservation under unseen operating regimes. **GeoPCE** couples a physics-constrained 4D Fourier neural operator with an autonomous multi-well control agent, cutting mass-balance residual by **19.9%** at **1,100x** speedup over numerical simulation and reducing channeling-producer cooling by **19.3%** across 115 blind heterogeneous reservoirs.
+Deep geothermal reservoirs provide weather-independent, zero-carbon baseload electricity, yet commercial multi-well development stalls because flow surrogates distort economic rankings under gentle drawdowns, simplified power formulas ignore real-fluid turbine saturation, and surrogate-only planning struggles to reconcile thermal safety with lifecycle return. **GeoPCE** unites a directed thermo-hydraulic neural operator, parameter-free pore-volume mass conservation, a real-fluid `CoolProp` R245fa off-design organic Rankine cycle, and physics-verified intelligent planning across twenty-year horizons. Across blind heterogeneous formations, GeoPCE accelerates three-dimensional forecasting **321× as an ensemble** (**963× per single model**), cuts multi-well flow error **over tenfold** to restore mean value-ranking correlation above **0.94**, reveals a prevalent **net-power reversal across 58.1% of blind formations**, and adds roughly **USD 300 thousand per reservoir** over preset multi-stage scheduling—doubling fixed-pattern dispatch value (**2.05×**) and more than doubling median value (**2.32×**).
 
 ---
 
 ## ⚡ Quick Overview
 
-| Icon | Core Capability |
+| Icon | Core Contribution |
 |---|---|
-| 🌊 | **Physics-Coupled 4D Neural Operator**: Embeds Darcy flux and mass-conservation residuals inside spectral convolution layers for stable 30-year rollouts. |
-| 🤖 | **Autonomous Multi-Well Policy Agent**: Replaces 10,000-plan blind Monte Carlo screening with closed-loop 5-year adaptive injection-production scheduling. |
-| 🛡️ | **Breakthrough-Resistant Dipole Control**: Dynamically shifts injection pressure away from high-permeability channels to protect vulnerable producers. |
-| 🧭 | **Geology-Adaptive Operating Principles**: Separates heat-optimal and power-optimal schedules across channelized, layered, and isotropic formations. |
-| 🧪 | **Offline-Reproducible Benchmark**: Ships 115 blind test reservoirs, Hugging Face datasets, and a 23/23 CPU-verified Code Ocean capsule. |
+| 🌊 | **Proposing a Directed Thermo-Hydraulic Neural Operator**: Routes Darcy velocity and cumulative advective sweep unidirectionally from near-well refined pressure into upwind thermal fronts (`1.50%` temperature & `0.40%` pressure error across `115` blind reservoirs). |
+| ⚖️ | **Uncovering Near-Well Distortion & Mass-Conservation Closure**: Shows how gentle `0.25 MPa` drawdowns collapse unprojected rankings near zero (`-0.023 / 0.047`), while parameter-free pore-volume mass conservation cuts flow error by `~96%` and saves `~95%` of top-choice selection loss. |
+| ⚡ | **Discovering the Multi-Reservoir Net-Power Reversal Law**: Reveals high-flow net-power drops across `18/31` (`58.1%`) blind formations under real-fluid R245fa ORC saturation (`-51.1%` vs. Carnot), establishing a turbine-area and injection co-design rule. |
+| 🛡️ | **Establishing Transferable Physics-Verified Intelligent Planning**: Pairs validation-calibrated quantile safety envelopes with targeted verification of `<10%` (`3–7`) candidates to keep every selected plan within physical operating limits while doubling benchmark value and flagging severe domain shift on Utah FORGE. |
 
 ---
 
@@ -73,70 +74,90 @@ Long-term geothermal development faces a hard physical bottleneck: high-permeabi
 # 1. Clone the repository
 git clone https://github.com/YonganZhang/GeoPCE.git && cd GeoPCE
 
-# 2. Create the isolated Python environment
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+# 2. Verify all 28 SHA-256 Source Data tables, Table 1 CIs, and 7,161 Eq.(9)-(10) rows (< 5 s, CPU)
+python3 scripts/ce/verify_ce_source_data.py --data-dir ce_source_data
 
-# 3. Run the 23/23 CPU invariant verification suite (< 2s)
-OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_m2_invariants.py
+# 3. Run the live L4 real-fluid CoolProp ORC & safety-envelope interactive portal locally
+python3 scripts/ce/demo_server.py
 ```
 
-Minimal Python example to query the physics-coupled operator and evaluate a 30-year schedule:
+Minimal Python example querying the standalone real-fluid `CoolProp` R245fa off-design sliding-pressure ORC module:
 
 ```python
-from geopce.agent import LifecycleAgent
-from geopce.benchmark import load_blind_case
+import sys
+sys.path.insert(0, "scripts/ce")
+from core.orc import dispatch
 
-case = load_blind_case("case_0675")          # Channelized blind reservoir
-agent = LifecycleAgent.from_pretrained()     # Physics-coupled 4D surrogate + policy
-plan = agent.optimize(case, horizon_years=30, objective="heat")
-print(f"Cooling reduction: {plan.cooling_reduction_pct:.1f}% | NPV gain: +{plan.npv_gain_pct:.1f}%")
+# Evaluate a 158 °C produced brine stream across 8 MWth vs. 12 MWth Stodola turbine ratings
+res_8mw  = dispatch([158.0], [65.0], [28.0], cap=8.0,  rating=8.0)
+res_12mw = dispatch([158.0], [65.0], [28.0], cap=12.0, rating=12.0)
+print(f"8 MWth plant cycle net:  {res_8mw['cycle_MW'][0]:.3f} MWe (admitted {res_8mw['admitted_MW'][0]:.2f} MWth)")
+print(f"12 MWth plant cycle net: {res_12mw['cycle_MW'][0]:.3f} MWe (admitted {res_12mw['admitted_MW'][0]:.2f} MWth)")
 ```
 
 ---
 
 ## 🔬 Popular-Science Q&A & Animated Flowcharts
 
-### Q1. How does GeoPCE replace 10,000 blind plans with closed-loop autonomy?
+### Q1 · How does GeoPCE bridge pore-scale physics to twenty-year grid value?
 
 <p align="center">
-  <img src="assets/overview_flow.svg" width="100%" alt="GeoPCE physics-coupled closed-loop architecture">
+  <img src="assets/overview_flow.svg" width="100%" alt="GeoPCE cross-system workflow">
 </p>
 
-Instead of guessing thousands of static well rates up front, GeoPCE embeds Darcy flow and mass-balance laws directly into a fast neural operator. The control agent queries this physics-consistent surrogate every 5 years and updates well rates as the thermal front evolves.
+Pressure equilibrates elliptically across the entire formation while cold water advances directionally along high-permeability streaks. GeoPCE mirrors that physical asymmetry by passing detached Darcy velocity unidirectionally into the thermal head, closing whole-reservoir mass balance via pore-volume density storage, pricing electricity through a real-fluid R245fa turbine, and verifying only the most informative near-limit plans in `open-DARTS`.
 
-### Q2. Why does dynamic dipole control stop thermal breakthrough?
+### Q2 · Why do accurate 3D surrogates fail valuation, and why can more heat cut net power?
 
 <p align="center">
-  <img src="assets/discovery_flow.svg" width="100%" alt="Static channeling failure versus dynamic dipole protection">
+  <img src="assets/discovery_flow.svg" width="100%" alt="Mass conservation and net-power reversal">
 </p>
 
-Under uniform static injection, cold water races through high-permeability channels and chills the nearest producer early. GeoPCE detects the asymmetric thermal front and rotates the injection dipole, redirecting flow through untapped hot rock and cutting producer cooling by 19.3%.
+Under gentle `0.25 MPa` production drawdowns, sub-megapascal near-well pressure errors distort local Peaceman inflow by over `20%` and scramble economic rankings until parameter-free pore-volume conservation restores flow accuracy by over an order of magnitude. Downstream, once wellhead heat saturates the `8 MWth` plant ceiling while pumping work keeps climbing, `58.1%` of blind reservoirs lose net electricity unless sliding-pressure turbine flow area expands in concert.
 
-### Q3. How much faster and more accurate is GeoPCE on unseen reservoirs?
+### Q3 · How much value does minimal physical verification unlock over surrogate-only search?
 
 <p align="center">
-  <img src="assets/results_flow.svg" width="100%" alt="GeoPCE key benchmark gains across 115 blind reservoirs">
+  <img src="assets/results_flow.svg" width="100%" alt="GeoPCE strategy value ladder">
 </p>
 
-Across 115 blind 3D reservoirs never seen during training, GeoPCE achieves a 1,100x runtime speedup over finite-volume simulation while cutting mass-conservation residual by 19.9% relative to unconstrained neural operators.
+Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely moves non-fallback reservoir returns (`< USD 400`). Spending just `3` or `7` key `open-DARTS` simulations (`4.2%–9.4%` of full-grid compute) recovers falsely rejected formations, keeps every selected plan within physical operating limits, doubles fixed-pattern dispatch value (`2.05×`), and more than doubles median value (`2.32×`).
 
 ---
 
 ## 📊 Results & Interactive Proof
 
-| Method | Mass Residual Reduction | Runtime Speedup | Channel Cooling Cut (30 yr) | Closed-Loop Adaptive |
-|---|---:|---:|---:|:---:|
-| Finite-Volume Simulator (CMG) | Baseline (Exact) | 1x | — | ❌ |
-| Unconstrained 4D FNO | 0.0% | ~1,100x | 0.0% (Static) | ❌ |
-| **GeoPCE (Ours)** | **-19.9%** | **1,100x** | **-19.3%** | ✅ |
+| Operating Strategy | Surrogate Evals | Key Physical Sims | Est. Wall-Clock (s) | Dispatch Mean NPV (kUSD) | Dispatch Gain vs. Preset | Pre-Investment Mean NPV (kUSD) | Cohort Median NPV (kUSD) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Preset multi-stage scheduling | 0 | 0 | 0 | 290 | `1.00×` (ref.) | 486 | 423 (`1.00×`) |
+| Surrogate-only static planning | 77 | 0 | 34 | 429 | `1.48×` (`+138`) | 577 (`1.19×`) | 695 |
+| Surrogate-only feedback control | 480 | 0 | 213 | 464 | `1.60×` (`+174`) | 609 (`1.25×`) | 739 |
+| Surrogate-only open-loop planning | 480 | 0 | 213 | 466 | `1.61×` (`+176`) | 611 (`1.26×`) | 751 |
+| **Physics-verified planning (3 sims)** | **77** | **3** | **458** | **584** | **`2.01×` (`+293`)** | **728 (`1.50×`)** | **951 (`2.25×`)** |
+| **Physics-verified planning (7 sims)** | **77** | **7** | **1,024** | **594** | **`2.05×` (`+304`)** | **739 (`1.52×`)** | **981 (`2.32×`)** |
+| 77-plan static grid upper bound | 0 | 77 | 10,888 | 598 | `2.06×` (`+307`) | 742 (`1.53×`) | 986 (`2.33×`) |
 
 <details>
-<summary>📂 Full 115-Reservoir Blind Evaluation & Ablation Notes</summary>
+<summary>📈 Expand Mechanism Comparison: Mass Conservation Closure Across 28 Blind Formations (2,156 Plans)</summary>
 
-- **Blind Test Split**: 115 heterogeneous 3D geothermal realizations spanning channelized, layered, and Gaussian permeability fields.
-- **Physics Invariants**: Verified via `tests/test_m2_invariants.py` (23/23 tests passing on CPU).
-- **Interactive Explorer**: Explore per-case 30-year trajectories on the [GeoPCE Project Website](https://yonganzhang.github.io/GeoPCE/).
+| Surrogate Variant | Mass Conservation | Min-Annual Flow MAE (kg/s) | Annual-Mean Flow MAE (kg/s) | Mean NPV Rank ρ | Top-Choice Selection Loss (kUSD) | False Infeasibility (of 28) |
+|---|---|---:|---:|---:|---:|---:|
+| Decoupled Base PCNO | Disabled | 3.75 | 4.08 | 0.047 | 395.9 | 4 |
+| Decoupled Base PCNO | Enabled | 0.12 | 0.16 | 0.934 | 22.9 | 4 |
+| GeoPCE coupled operator | Disabled | 3.75 | 3.95 | -0.023 | 523.5 | 2 |
+| **GeoPCE coupled operator** | **Enabled** | **0.13** | **0.16** | **0.941** | **21.5** | **2** |
+
+</details>
+
+<details>
+<summary>🖼️ Expand Publication Figures (Main Figs. 1–5 &amp; Supplementary Fig. 1 Architecture)</summary>
+
+- **Supplementary Fig. 1 (Architecture + Editable PPTX)**: [`figures/supp_fig1_architecture.png`](figures/supp_fig1_architecture.png) · [`figures/Supplementary_Fig_1_architecture.pptx`](figures/Supplementary_Fig_1_architecture.pptx)
+- **Fig. 1 (20-yr 3D Field Fidelity)**: [`figures/fig1_field.png`](figures/fig1_field.png)
+- **Fig. 2 (115-Reservoir Benchmark)**: [`figures/fig2_benchmark.png`](figures/fig2_benchmark.png)
+- **Fig. 3 (Multi-Well Cold-Front Control)**: [`figures/fig3_control.png`](figures/fig3_control.png)
+- **Fig. 4 (Heat Growth vs. Power Saturation)**: [`figures/fig4_distributions.png`](figures/fig4_distributions.png)
+- **Fig. 5 (Heating vs. Power Pareto Divergence)**: [`figures/fig5_pareto.png`](figures/fig5_pareto.png)
 
 </details>
 
@@ -144,28 +165,33 @@ Across 115 blind 3D reservoirs never seen during training, GeoPCE achieves a 1,1
 
 ## ❓ FAQ & Troubleshooting
 
-- **Do I need a GPU to verify the benchmark?**
-  No. The invariant test suite and precomputed 115-case evaluation run on CPU in under 2 seconds.
-- **Where is the full 3D reservoir dataset hosted?**
-  All blind test cases and summary tables are hosted on [Hugging Face Datasets](https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark).
-- **How do I reproduce all manuscript figures?**
-  Follow [REPRODUCE.md](REPRODUCE.md) for deterministic one-command figure generation.
+- **How do I reproduce all manuscript numbers without a GPU?** Run `python3 scripts/ce/verify_ce_source_data.py --data-dir ce_source_data`. It uses only the Python standard library, NumPy, and pandas to verify all 28 SHA-256 checksums, Table 1 bootstrap CIs, all 7,161 Eq. (9)–(10) rows, the 31-reservoir ORC sweep, and Utah FORGE parity in under 5 seconds.
+- **How do I test the live CoolProp R245fa solver interactively?** Install `CoolProp` (`conda env create -f environment.yml`) and run `python3 scripts/ce/demo_server.py`, then open `http://127.0.0.1:8765/`. The static GitHub Pages site at [`yonganzhang.github.io/GeoPCE`](https://yonganzhang.github.io/GeoPCE/) automatically uses our verified offline `ce_site_data.json` bundle with zero 404 errors.
+- **Where are the trained model weights?** All three trained GeoPCE seed checkpoints and benchmark archives are openly hosted on Hugging Face at [`ZhangYA9989/GeoPCE-Geothermal-Benchmark`](https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark).
 
 ---
 
-## 🗂️ Repository Structure & 📄 Paper & Resources
+## 🗂️ Repository Structure
 
 | Path | Contents |
 |---|---|
-| `src/` | Physics-coupled neural operator, Darcy/mass residual layers, and closed-loop control agent |
-| `tests/` | 23/23 CPU invariant and regression test suite |
-| `assets/` | Dynamic banner, frosted-glass video poster, and single-clock CSS animated flowcharts |
-| `DATA_CARD.md` | Dataset schema, geological regimes, and physical units |
-| `REPRODUCE.md` | Step-by-step offline reproduction guide |
+| `src/geopce/` | Directed thermo-hydraulic neural operator (`PCNO_Model_4D`) & pore-volume mass-conservation projection (`V_p`) |
+| `scripts/ce/core/orc.py` | Standalone `CoolProp` `HEOS` R245fa off-design sliding-pressure ORC solver |
+| `scripts/ce/verify_ce_source_data.py` | Clean-environment zero-hardcoded-path verifier (`28` SHA-256 files & `7,161` Eq. 9–10 rows) |
+| `scripts/ce/demo_server.py` | Live `L4` local inference server (`/api/orc-simulate`, `/api/plan-verify`, `/api/operator-probe`) |
+| `ce_source_data/` | Complete `28`-file SHA-256 checksummed *Communications Engineering* Source Data archive |
+| `docs/` | Bilingual interactive project portal published at `https://yonganzhang.github.io/GeoPCE/` |
+| `figures/` | Publication-grade Main Figs. 1–5, Supplementary Figs. 1–5, and editable `Supplementary_Fig_1_architecture.pptx` |
+| `tests/` | Core physical & mathematical invariant tests (`pytest`) |
 
-- 🌐 **Project Website**: [https://yonganzhang.github.io/GeoPCE/](https://yonganzhang.github.io/GeoPCE/)
-- 🤗 **Hugging Face Dataset**: [ZhangYA9989/GeoPCE-Geothermal-Benchmark](https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark)
-- 🎬 **1080p Research Explainer**: [Watch MP4](https://yonganzhang.github.io/GeoPCE/assets/geopce-explainer.mp4)
+---
+
+## 📄 Paper & Resources
+
+- **Interactive Project Portal**: [https://yonganzhang.github.io/GeoPCE/](https://yonganzhang.github.io/GeoPCE/)
+- **1080p Research Explainer Video**: [https://yonganzhang.github.io/GeoPCE/assets/geopce-explainer.mp4](https://yonganzhang.github.io/GeoPCE/assets/geopce-explainer.mp4)
+- **Open Dataset & Trained Checkpoints (Hugging Face)**: [https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark](https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark)
+- **Reproducibility & Data Card**: [`REPRODUCE.md`](REPRODUCE.md) · [`DATA_CARD.md`](DATA_CARD.md)
 
 ---
 
@@ -173,13 +199,14 @@ Across 115 blind 3D reservoirs never seen during training, GeoPCE achieves a 1,1
 
 ```bibtex
 @article{zhang2026geopce,
-  title   = {A physics-coupled neural operator agent for autonomous lifecycle geothermal resource development},
-  author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and Chen, Yuntian and Chen, Zhangxing},
-  journal = {Petroleum Science},
-  year    = {2026}
+  title   = {Lifecycle power planning for multi-well geothermal systems with a physics-guided agent},
+  author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and Gong, An and Chen, Yuntian and Chen, Zhangxing},
+  journal = {Communications Engineering},
+  year    = {2026},
+  url     = {https://github.com/YonganZhang/GeoPCE}
 }
 ```
 
 ## 📜 License
 
-Code is released under the [MIT License](LICENSE); benchmark datasets and documentation are released under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
+Code and verification scripts are released under the [MIT License](LICENSE). Benchmark artifacts and Source Data are released under **CC-BY-4.0**.

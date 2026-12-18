@@ -1,16 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="GeoPCE physics-coupled closed-loop architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" width="1120" height="260" role="img" aria-label="GeoPCE cross-system workflow">
   <defs>
-    
-    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M1,1.5 L8.5,5 L1,8.5 Z" style="fill: var(--teal)"/>
-    </marker>
-    <marker id="arr-mint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M1,1.5 L8.5,5 L1,8.5 Z" style="fill: var(--mint)"/>
-    </marker>
-    <marker id="arr-caramel" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M1,1.5 L8.5,5 L1,8.5 Z" style="fill: var(--caramel)"/>
-    </marker>
-
     
     <style>
       @font-face {
@@ -27,17 +16,17 @@
   }
       :root {
         --bg: #ffffff;
-        --stage: #f8fafc;
+        --stage: #fcfbf7;
         --card: #ffffff;
         --line: #d4dee7;
         --line-strong: #94a3b8;
         --text: #182026;
-        --muted: #64748b;
+        --muted: #5a625d;
         --teal: #0e7490;
         --teal-soft: #e4f4f8;
-        --caramel: #a64b2a;
+        --caramel: #a63a2b;
         --caramel-soft: #fdf0ea;
-        --mint: #137333;
+        --mint: #176b5b;
         --mint-soft: #e6f4ea;
       }
       @media (prefers-color-scheme: dark) {
@@ -48,7 +37,7 @@
           --line: #303946;
           --line-strong: #64748b;
           --text: #e6edf3;
-          --muted: #8b949e;
+          --muted: #94a3b8;
           --teal: #38bdf8;
           --teal-soft: #0c2a3a;
           --caramel: #fb923c;
@@ -59,89 +48,82 @@
       }
       text { font-family: 'GeoSans', system-ui, sans-serif; fill: var(--text); }
       .mono { font-family: 'GeoMono', monospace; }
-      .box-word { font-size: 17px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-      .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.9px; fill: var(--muted); text-transform: uppercase; }
-      .flow-line { fill: none; stroke: var(--line-strong); stroke-width: 2.2; }
-      .flow-pulse {
-        fill: none;
-        stroke: var(--teal);
-        stroke-width: 2.6;
-        stroke-dasharray: 10 14;
-        animation: dash 9s linear infinite;
-      }
-      .flow-pulse-mint {
-        fill: none;
-        stroke: var(--mint);
-        stroke-width: 2.6;
-        stroke-dasharray: 10 14;
-        animation: dash 9s linear infinite;
-      }
-      .flow-pulse-caramel {
-        fill: none;
-        stroke: var(--caramel);
-        stroke-width: 2.6;
-        stroke-dasharray: 10 14;
-        animation: dash 9s linear infinite;
-      }
-      @keyframes dash {
-        from { stroke-dashoffset: 240; }
-        to { stroke-dashoffset: 0; }
-      }
-      @keyframes pulseNode {
-        0%, 100% { stroke-opacity: 0.45; }
-        50% { stroke-opacity: 1; }
-      }
-      .core-ring { animation: pulseNode 9s linear infinite; }
+      .word { font-size: 16.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.9px; fill: var(--muted); text-transform: uppercase; }
+      .sub { font-size: 12.5px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+      .line { fill: none; stroke: var(--line-strong); stroke-width: 2.2; stroke-linecap: round; }
+      .pulse { fill: none; stroke: var(--teal); stroke-width: 3.2; stroke-dasharray: 16 144; stroke-linecap: round; animation: dashFlow 9s linear infinite; }
+      .pulse-red { fill: none; stroke: var(--caramel); stroke-width: 3.2; stroke-dasharray: 16 144; stroke-linecap: round; animation: dashFlow 9s linear infinite; }
+      .pulse-mint { fill: none; stroke: var(--mint); stroke-width: 3.2; stroke-dasharray: 16 144; stroke-linecap: round; animation: dashFlow 9s linear infinite; }
+      @keyframes dashFlow { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
+      .s1 { animation: glow1 9s linear infinite; }
+      .s2 { animation: glow2 9s linear infinite; }
+      .s3 { animation: glow3 9s linear infinite; }
+      .s4 { animation: glow4 9s linear infinite; }
+      @keyframes glow1 { 0%, 24% { stroke: var(--teal); stroke-width: 2.6; } 25%, 100% { stroke: var(--line); stroke-width: 1.6; } }
+      @keyframes glow2 { 0%, 24% { stroke: var(--line); stroke-width: 1.6; } 25%, 49% { stroke: var(--caramel); stroke-width: 2.6; } 50%, 100% { stroke: var(--line); stroke-width: 1.6; } }
+      @keyframes glow3 { 0%, 49% { stroke: var(--line); stroke-width: 1.6; } 50%, 74% { stroke: var(--caramel); stroke-width: 2.6; } 75%, 100% { stroke: var(--line); stroke-width: 1.6; } }
+      @keyframes glow4 { 0%, 74% { stroke: var(--line); stroke-width: 1.6; } 75%, 100% { stroke: var(--mint); stroke-width: 2.6; } }
       @media (prefers-reduced-motion: reduce) {
-        .flow-pulse, .flow-pulse-mint, .flow-pulse-caramel, .core-ring { animation: none; }
+        .pulse, .pulse-red, .pulse-mint, .s1, .s2, .s3, .s4 { animation: none; }
       }
     </style>
 
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--teal)"/>
+    </marker>
+    <marker id="arrMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--mint)"/>
+    </marker>
   </defs>
-  <rect x="0" y="0" width="1200" height="320" rx="16" ry="16" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.5"/>
+  <rect x="0" y="0" width="1120" height="260" rx="18" ry="18" fill="var(--stage)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="28" y="34" class="tag">GEOPCE CROSS-SYSTEM ENGINE · SINGLE-CLOCK WORKFLOW</text>
 
-  <!-- Outer Stage 1: Reservoir -->
-  <rect x="36" y="122" width="144" height="64" rx="10" ry="10" style="fill: var(--card); stroke: var(--line-strong); stroke-width: 1.8"/>
-  <text x="108" y="154" class="box-word">Reservoir</text>
+  <!-- Connectors (strictly orthogonal, zero crossing) -->
+  <path class="line" d="M164,132 L212,132"/>
+  <path class="pulse" d="M164,132 L210,132" marker-end="url(#arr)"/>
 
-  <!-- Arrow 1 -->
-  <line x1="180" y1="154" x2="236" y2="154" class="flow-pulse" marker-end="url(#arr-teal)"/>
+  <path class="line" d="M352,132 L400,132"/>
+  <path class="pulse" d="M352,132 L398,132" marker-end="url(#arr)"/>
 
-  <!-- Core Innovation Engine: Physics-Coupled Operator (expanded, 1 word per box, zero crossings) -->
-  <rect x="242" y="34" width="460" height="240" rx="14" ry="14" class="core-ring" style="fill: var(--stage); stroke: var(--teal); stroke-width: 2; stroke-dasharray: 6 4"/>
-  <text x="262" y="60" class="tag" style="fill: var(--teal)">PHYSICS-COUPLED OPERATOR</text>
+  <path class="line" d="M540,132 L588,132"/>
+  <path class="pulse-red" d="M540,132 L586,132" marker-end="url(#arr)"/>
 
-  <!-- Upper branch: Fourier -> Surrogate -->
-  <rect x="272" y="84" width="144" height="54" rx="10" ry="10" style="fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.8"/>
-  <text x="344" y="111" class="box-word" style="fill: var(--teal)">Fourier</text>
+  <path class="line" d="M728,132 L776,132"/>
+  <path class="pulse-red" d="M728,132 L774,132" marker-end="url(#arr)"/>
 
-  <!-- Lower branch: Darcy + Mass -->
-  <rect x="272" y="176" width="144" height="54" rx="10" ry="10" style="fill: var(--caramel-soft); stroke: var(--caramel); stroke-width: 1.8"/>
-  <text x="344" y="203" class="box-word" style="fill: var(--caramel)">Darcy</text>
+  <path class="line" d="M916,132 L964,132"/>
+  <path class="pulse-mint" d="M916,132 L962,132" marker-end="url(#arrMint)"/>
 
-  <!-- Orthogonal connectors inside engine (zero crossings) -->
-  <path d="M 416 111 L 472 111 L 472 154 L 516 154" class="flow-pulse" marker-end="url(#arr-teal)"/>
-  <path d="M 416 203 L 472 203 L 472 154 L 516 154" class="flow-pulse-caramel" marker-end="url(#arr-caramel)"/>
-
-  <!-- Coupled Core Node -->
-  <rect x="522" y="122" width="152" height="64" rx="10" ry="10" style="fill: var(--card); stroke: var(--teal); stroke-width: 2.2"/>
-  <text x="598" y="154" class="box-word" style="fill: var(--teal)">Surrogate</text>
-
-  <!-- Arrow 2 -->
-  <line x1="702" y1="154" x2="762" y2="154" class="flow-pulse" marker-end="url(#arr-teal)"/>
-
-  <!-- Stage 3: Agent -->
-  <rect x="768" y="122" width="152" height="64" rx="10" ry="10" style="fill: var(--teal-soft); stroke: var(--teal); stroke-width: 2"/>
-  <text x="844" y="154" class="box-word" style="fill: var(--teal)">Agent</text>
-
-  <!-- Arrow 3 -->
-  <line x1="920" y1="154" x2="984" y2="154" class="flow-pulse-mint" marker-end="url(#arr-mint)"/>
-
-  <!-- Stage 4: Schedule -->
-  <rect x="990" y="122" width="166" height="64" rx="10" ry="10" style="fill: var(--mint-soft); stroke: var(--mint); stroke-width: 2"/>
-  <text x="1073" y="154" class="box-word" style="fill: var(--mint)">Schedule</text>
-
-  <!-- Feedback loop along bottom (zero crossings) -->
-  <path d="M 1073 186 L 1073 292 L 108 292 L 108 190" class="flow-pulse-mint" marker-end="url(#arr-mint)"/>
-  <text x="590" y="284" text-anchor="middle" class="tag" style="fill: var(--mint)">CLOSED-LOOP</text>
+  <!-- 6 Single-Word Boxes -->
+  <g>
+    <rect class="s1" x="24" y="88" width="140" height="88" rx="12" ry="12" fill="var(--card)"/>
+    <text x="94" y="122" class="word">Geology</text>
+    <text x="94" y="150" class="sub mono">3D + Wells</text>
+  </g>
+  <g>
+    <rect class="s1" x="212" y="88" width="140" height="88" rx="12" ry="12" fill="var(--teal-soft)"/>
+    <text x="282" y="122" class="word">Operator</text>
+    <text x="282" y="150" class="sub mono">P → Darcy → T</text>
+  </g>
+  <g>
+    <rect class="s2" x="400" y="88" width="140" height="88" rx="12" ry="12" fill="var(--caramel-soft)"/>
+    <text x="470" y="122" class="word">Closure</text>
+    <text x="470" y="150" class="sub mono">Vp Mass Eq.5</text>
+  </g>
+  <g>
+    <rect class="s3" x="588" y="88" width="140" height="88" rx="12" ry="12" fill="var(--caramel-soft)"/>
+    <text x="658" y="122" class="word">Turbine</text>
+    <text x="658" y="150" class="sub mono">R245fa ORC</text>
+  </g>
+  <g>
+    <rect class="s4" x="776" y="88" width="140" height="88" rx="12" ry="12" fill="var(--mint-soft)"/>
+    <text x="846" y="122" class="word">Envelope</text>
+    <text x="846" y="150" class="sub mono">3–7 Key Sims</text>
+  </g>
+  <g>
+    <rect class="s4" x="964" y="88" width="132" height="88" rx="12" ry="12" fill="var(--mint-soft)"/>
+    <text x="1030" y="122" class="word">Value</text>
+    <text x="1030" y="150" class="sub mono">2.05× / 2.32×</text>
+  </g>
 </svg>

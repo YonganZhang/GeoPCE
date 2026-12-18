@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-label="GeoPCE key benchmark gains across 115 blind reservoirs">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" width="1120" height="260" role="img" aria-label="GeoPCE strategy value ladder">
   <defs>
     
     <style>
@@ -16,17 +16,17 @@
   }
       :root {
         --bg: #ffffff;
-        --stage: #f8fafc;
+        --stage: #fcfbf7;
         --card: #ffffff;
         --line: #d4dee7;
         --line-strong: #94a3b8;
         --text: #182026;
-        --muted: #64748b;
+        --muted: #5a625d;
         --teal: #0e7490;
         --teal-soft: #e4f4f8;
-        --caramel: #a64b2a;
+        --caramel: #a63a2b;
         --caramel-soft: #fdf0ea;
-        --mint: #137333;
+        --mint: #176b5b;
         --mint-soft: #e6f4ea;
       }
       @media (prefers-color-scheme: dark) {
@@ -37,7 +37,7 @@
           --line: #303946;
           --line-strong: #64748b;
           --text: #e6edf3;
-          --muted: #8b949e;
+          --muted: #94a3b8;
           --teal: #38bdf8;
           --teal-soft: #0c2a3a;
           --caramel: #fb923c;
@@ -48,62 +48,58 @@
       }
       text { font-family: 'GeoSans', system-ui, sans-serif; fill: var(--text); }
       .mono { font-family: 'GeoMono', monospace; }
-      .box-word { font-size: 17px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-      .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.9px; fill: var(--muted); text-transform: uppercase; }
-      .flow-line { fill: none; stroke: var(--line-strong); stroke-width: 2.2; }
-      .flow-pulse {
-        fill: none;
-        stroke: var(--teal);
-        stroke-width: 2.6;
-        stroke-dasharray: 10 14;
-        animation: dash 9s linear infinite;
-      }
-      .flow-pulse-mint {
-        fill: none;
-        stroke: var(--mint);
-        stroke-width: 2.6;
-        stroke-dasharray: 10 14;
-        animation: dash 9s linear infinite;
-      }
-      .flow-pulse-caramel {
-        fill: none;
-        stroke: var(--caramel);
-        stroke-width: 2.6;
-        stroke-dasharray: 10 14;
-        animation: dash 9s linear infinite;
-      }
-      @keyframes dash {
-        from { stroke-dashoffset: 240; }
-        to { stroke-dashoffset: 0; }
-      }
-      @keyframes pulseNode {
-        0%, 100% { stroke-opacity: 0.45; }
-        50% { stroke-opacity: 1; }
-      }
-      .core-ring { animation: pulseNode 9s linear infinite; }
+      .word { font-size: 16.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.9px; fill: var(--muted); text-transform: uppercase; }
+      .sub { font-size: 12.5px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+      .line { fill: none; stroke: var(--line-strong); stroke-width: 2.2; stroke-linecap: round; }
+      .pulse { fill: none; stroke: var(--teal); stroke-width: 3.2; stroke-dasharray: 16 144; stroke-linecap: round; animation: dashFlow 9s linear infinite; }
+      .pulse-red { fill: none; stroke: var(--caramel); stroke-width: 3.2; stroke-dasharray: 16 144; stroke-linecap: round; animation: dashFlow 9s linear infinite; }
+      .pulse-mint { fill: none; stroke: var(--mint); stroke-width: 3.2; stroke-dasharray: 16 144; stroke-linecap: round; animation: dashFlow 9s linear infinite; }
+      @keyframes dashFlow { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
+      .s1 { animation: glow1 9s linear infinite; }
+      .s2 { animation: glow2 9s linear infinite; }
+      .s3 { animation: glow3 9s linear infinite; }
+      .s4 { animation: glow4 9s linear infinite; }
+      @keyframes glow1 { 0%, 24% { stroke: var(--teal); stroke-width: 2.6; } 25%, 100% { stroke: var(--line); stroke-width: 1.6; } }
+      @keyframes glow2 { 0%, 24% { stroke: var(--line); stroke-width: 1.6; } 25%, 49% { stroke: var(--caramel); stroke-width: 2.6; } 50%, 100% { stroke: var(--line); stroke-width: 1.6; } }
+      @keyframes glow3 { 0%, 49% { stroke: var(--line); stroke-width: 1.6; } 50%, 74% { stroke: var(--caramel); stroke-width: 2.6; } 75%, 100% { stroke: var(--line); stroke-width: 1.6; } }
+      @keyframes glow4 { 0%, 74% { stroke: var(--line); stroke-width: 1.6; } 75%, 100% { stroke: var(--mint); stroke-width: 2.6; } }
       @media (prefers-reduced-motion: reduce) {
-        .flow-pulse, .flow-pulse-mint, .flow-pulse-caramel, .core-ring { animation: none; }
+        .pulse, .pulse-red, .pulse-mint, .s1, .s2, .s3, .s4 { animation: none; }
       }
     </style>
 
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--mint)"/>
+    </marker>
   </defs>
-  <rect x="0" y="0" width="1200" height="240" rx="16" ry="16" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.5"/>
+  <rect x="0" y="0" width="1120" height="260" rx="18" ry="18" fill="var(--stage)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="28" y="34" class="tag">BENCHMARK VALUE LADDER · 8-RESERVOIR STRATIFIED COHORT (TABLE 1)</text>
 
-  <!-- Card 1 -->
-  <rect x="36" y="34" width="356" height="172" rx="14" ry="14" style="fill: var(--stage); stroke: var(--teal); stroke-width: 1.8"/>
-  <text x="214" y="74" text-anchor="middle" class="tag" style="fill: var(--teal)">MASS RESIDUAL</text>
-  <text x="214" y="132" text-anchor="middle" style="font-size: 48px; font-weight: 800; fill: var(--teal);">-19.9%</text>
-  <text x="214" y="176" text-anchor="middle" style="font-size: 16px; font-weight: 600; fill: var(--muted);">115 Blind Reservoirs</text>
+  <path class="line" d="M236,140 L286,140"/>
+  <path class="pulse" d="M236,140 L284,140" marker-end="url(#arrR)"/>
+  <path class="line" d="M494,140 L544,140"/>
+  <path class="pulse" d="M494,140 L542,140" marker-end="url(#arrR)"/>
+  <path class="line" d="M752,140 L802,140"/>
+  <path class="pulse-mint" d="M752,140 L800,140" marker-end="url(#arrR)"/>
 
-  <!-- Card 2 -->
-  <rect x="422" y="34" width="356" height="172" rx="14" ry="14" style="fill: var(--stage); stroke: var(--mint); stroke-width: 1.8"/>
-  <text x="600" y="74" text-anchor="middle" class="tag" style="fill: var(--mint)">SURROGATE SPEEDUP</text>
-  <text x="600" y="132" text-anchor="middle" style="font-size: 48px; font-weight: 800; fill: var(--mint);">1,100x</text>
-  <text x="600" y="176" text-anchor="middle" style="font-size: 16px; font-weight: 600; fill: var(--muted);">vs. Numerical Solver</text>
+  <rect class="s1" x="28" y="88" width="208" height="104" rx="12" ry="12" fill="var(--card)"/>
+  <text x="132" y="122" class="word">Preset</text>
+  <text x="132" y="148" class="sub mono">$290k (1.00×)</text>
+  <text x="132" y="170" class="sub mono">Median $423k</text>
 
-  <!-- Card 3 -->
-  <rect x="808" y="34" width="356" height="172" rx="14" ry="14" style="fill: var(--stage); stroke: var(--caramel); stroke-width: 1.8"/>
-  <text x="986" y="74" text-anchor="middle" class="tag" style="fill: var(--caramel)">CHANNEL COOLING</text>
-  <text x="986" y="132" text-anchor="middle" style="font-size: 48px; font-weight: 800; fill: var(--caramel);">-19.3%</text>
-  <text x="986" y="176" text-anchor="middle" style="font-size: 16px; font-weight: 600; fill: var(--muted);">30-Year Breakthrough Cut</text>
+  <rect class="s2" x="286" y="88" width="208" height="104" rx="12" ry="12" fill="var(--card)"/>
+  <text x="390" y="122" class="word">Surrogate</text>
+  <text x="390" y="148" class="sub mono">$429k (1.48×)</text>
+  <text x="390" y="170" class="sub mono">77 evals · 0 sims</text>
+
+  <rect class="s3" x="544" y="88" width="208" height="104" rx="12" ry="12" fill="var(--teal-soft)"/>
+  <text x="648" y="122" class="word">Dynamic</text>
+  <text x="648" y="148" class="sub mono">$466k (1.61×)</text>
+  <text x="648" y="170" class="sub mono">480 evals · &lt;$400 shift</text>
+
+  <rect class="s4" x="802" y="88" width="290" height="104" rx="12" ry="12" fill="var(--mint-soft)"/>
+  <text x="947" y="122" class="word">GeoPCE</text>
+  <text x="947" y="148" class="sub mono">$594k (2.05×) · 7 Sims</text>
+  <text x="947" y="170" class="sub mono">Median $981k (2.32×)</text>
 </svg>

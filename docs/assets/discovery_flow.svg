@@ -1,16 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Static channeling failure versus dynamic dipole protection">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" width="1120" height="300" role="img" aria-label="Mass conservation and net-power reversal">
   <defs>
-    
-    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M1,1.5 L8.5,5 L1,8.5 Z" style="fill: var(--teal)"/>
-    </marker>
-    <marker id="arr-mint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M1,1.5 L8.5,5 L1,8.5 Z" style="fill: var(--mint)"/>
-    </marker>
-    <marker id="arr-caramel" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M1,1.5 L8.5,5 L1,8.5 Z" style="fill: var(--caramel)"/>
-    </marker>
-
     
     <style>
       @font-face {
@@ -27,17 +16,17 @@
   }
       :root {
         --bg: #ffffff;
-        --stage: #f8fafc;
+        --stage: #fcfbf7;
         --card: #ffffff;
         --line: #d4dee7;
         --line-strong: #94a3b8;
         --text: #182026;
-        --muted: #64748b;
+        --muted: #5a625d;
         --teal: #0e7490;
         --teal-soft: #e4f4f8;
-        --caramel: #a64b2a;
+        --caramel: #a63a2b;
         --caramel-soft: #fdf0ea;
-        --mint: #137333;
+        --mint: #176b5b;
         --mint-soft: #e6f4ea;
       }
       @media (prefers-color-scheme: dark) {
@@ -48,7 +37,7 @@
           --line: #303946;
           --line-strong: #64748b;
           --text: #e6edf3;
-          --muted: #8b949e;
+          --muted: #94a3b8;
           --teal: #38bdf8;
           --teal-soft: #0c2a3a;
           --caramel: #fb923c;
@@ -59,84 +48,70 @@
       }
       text { font-family: 'GeoSans', system-ui, sans-serif; fill: var(--text); }
       .mono { font-family: 'GeoMono', monospace; }
-      .box-word { font-size: 17px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-      .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.9px; fill: var(--muted); text-transform: uppercase; }
-      .flow-line { fill: none; stroke: var(--line-strong); stroke-width: 2.2; }
-      .flow-pulse {
-        fill: none;
-        stroke: var(--teal);
-        stroke-width: 2.6;
-        stroke-dasharray: 10 14;
-        animation: dash 9s linear infinite;
-      }
-      .flow-pulse-mint {
-        fill: none;
-        stroke: var(--mint);
-        stroke-width: 2.6;
-        stroke-dasharray: 10 14;
-        animation: dash 9s linear infinite;
-      }
-      .flow-pulse-caramel {
-        fill: none;
-        stroke: var(--caramel);
-        stroke-width: 2.6;
-        stroke-dasharray: 10 14;
-        animation: dash 9s linear infinite;
-      }
-      @keyframes dash {
-        from { stroke-dashoffset: 240; }
-        to { stroke-dashoffset: 0; }
-      }
-      @keyframes pulseNode {
-        0%, 100% { stroke-opacity: 0.45; }
-        50% { stroke-opacity: 1; }
-      }
-      .core-ring { animation: pulseNode 9s linear infinite; }
+      .word { font-size: 16.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.9px; fill: var(--muted); text-transform: uppercase; }
+      .sub { font-size: 12.5px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+      .line { fill: none; stroke: var(--line-strong); stroke-width: 2.2; stroke-linecap: round; }
+      .pulse { fill: none; stroke: var(--teal); stroke-width: 3.2; stroke-dasharray: 16 144; stroke-linecap: round; animation: dashFlow 9s linear infinite; }
+      .pulse-red { fill: none; stroke: var(--caramel); stroke-width: 3.2; stroke-dasharray: 16 144; stroke-linecap: round; animation: dashFlow 9s linear infinite; }
+      .pulse-mint { fill: none; stroke: var(--mint); stroke-width: 3.2; stroke-dasharray: 16 144; stroke-linecap: round; animation: dashFlow 9s linear infinite; }
+      @keyframes dashFlow { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
+      .s1 { animation: glow1 9s linear infinite; }
+      .s2 { animation: glow2 9s linear infinite; }
+      .s3 { animation: glow3 9s linear infinite; }
+      .s4 { animation: glow4 9s linear infinite; }
+      @keyframes glow1 { 0%, 24% { stroke: var(--teal); stroke-width: 2.6; } 25%, 100% { stroke: var(--line); stroke-width: 1.6; } }
+      @keyframes glow2 { 0%, 24% { stroke: var(--line); stroke-width: 1.6; } 25%, 49% { stroke: var(--caramel); stroke-width: 2.6; } 50%, 100% { stroke: var(--line); stroke-width: 1.6; } }
+      @keyframes glow3 { 0%, 49% { stroke: var(--line); stroke-width: 1.6; } 50%, 74% { stroke: var(--caramel); stroke-width: 2.6; } 75%, 100% { stroke: var(--line); stroke-width: 1.6; } }
+      @keyframes glow4 { 0%, 74% { stroke: var(--line); stroke-width: 1.6; } 75%, 100% { stroke: var(--mint); stroke-width: 2.6; } }
       @media (prefers-reduced-motion: reduce) {
-        .flow-pulse, .flow-pulse-mint, .flow-pulse-caramel, .core-ring { animation: none; }
+        .pulse, .pulse-red, .pulse-mint, .s1, .s2, .s3, .s4 { animation: none; }
       }
     </style>
 
+    <marker id="arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--caramel)"/>
+    </marker>
+    <marker id="arrM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--mint)"/>
+    </marker>
   </defs>
-  <rect x="0" y="0" width="1200" height="280" rx="16" ry="16" style="fill: var(--bg); stroke: var(--line); stroke-width: 1.5"/>
+  <rect x="0" y="0" width="1120" height="300" rx="18" ry="18" fill="var(--stage)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="28" y="34" class="tag">PHYSICAL MECHANISM CONTRAST · PRIOR ASSUMPTION VS. NEW REALITY</text>
 
-  <!-- Top Row: Static Failure -->
-  <text x="48" y="46" class="tag" style="fill: var(--caramel)">STATIC CONTROL</text>
-  <rect x="48" y="62" width="180" height="58" rx="10" ry="10" style="fill: var(--card); stroke: var(--line-strong); stroke-width: 1.8"/>
-  <text x="138" y="91" class="box-word">Uniform</text>
+  <!-- Row 1: Unprojected vs Mass Closure -->
+  <path class="line" d="M260,104 L340,104"/>
+  <path class="pulse-red" d="M260,104 L338,104" marker-end="url(#arrD)"/>
+  <path class="line" d="M580,104 L660,104"/>
+  <path class="pulse-mint" d="M580,104 L658,104" marker-end="url(#arrM)"/>
 
-  <line x1="228" y1="91" x2="322" y2="91" class="flow-pulse-caramel" marker-end="url(#arr-caramel)"/>
+  <rect class="s2" x="30" y="64" width="230" height="80" rx="12" ry="12" fill="var(--caramel-soft)"/>
+  <text x="145" y="95" class="word">Unprojected</text>
+  <text x="145" y="122" class="sub mono">ρ ≈ -0.023 · $523.5k Loss</text>
 
-  <rect x="328" y="62" width="180" height="58" rx="10" ry="10" style="fill: var(--caramel-soft); stroke: var(--caramel); stroke-width: 1.8"/>
-  <text x="418" y="91" class="box-word" style="fill: var(--caramel)">Channel</text>
+  <rect class="s2" x="342" y="64" width="238" height="80" rx="12" ry="12" fill="var(--card)"/>
+  <text x="461" y="95" class="word">Conservation</text>
+  <text x="461" y="122" class="sub mono">Vp Density Storage</text>
 
-  <line x1="508" y1="91" x2="602" y2="91" class="flow-pulse-caramel" marker-end="url(#arr-caramel)"/>
+  <rect class="s4" x="662" y="64" width="428" height="80" rx="12" ry="12" fill="var(--mint-soft)"/>
+  <text x="876" y="95" class="word">Valuation Restored</text>
+  <text x="876" y="122" class="sub mono">&gt;10× Flow Cut · Mean ρ = 0.941 · ~95% Saved</text>
 
-  <rect x="608" y="62" width="210" height="58" rx="10" ry="10" style="fill: var(--caramel-soft); stroke: var(--caramel); stroke-width: 1.8"/>
-  <text x="713" y="91" class="box-word" style="fill: var(--caramel)">Breakthrough</text>
+  <!-- Row 2: Carnot vs Real-Fluid R245fa -->
+  <path class="line" d="M260,218 L340,218"/>
+  <path class="pulse-red" d="M260,218 L338,218" marker-end="url(#arrD)"/>
+  <path class="line" d="M580,218 L660,218"/>
+  <path class="pulse-mint" d="M580,218 L658,218" marker-end="url(#arrM)"/>
 
-  <line x1="818" y1="91" x2="912" y2="91" class="flow-pulse-caramel" marker-end="url(#arr-caramel)"/>
+  <rect class="s3" x="30" y="178" width="230" height="80" rx="12" ry="12" fill="var(--caramel-soft)"/>
+  <text x="145" y="209" class="word">Carnot</text>
+  <text x="145" y="236" class="sub mono">0.857 MWe Overestimate</text>
 
-  <rect x="918" y="62" width="234" height="58" rx="10" ry="10" style="fill: var(--caramel-soft); stroke: var(--caramel); stroke-width: 2"/>
-  <text x="1035" y="91" class="box-word" style="fill: var(--caramel)">Cooling</text>
+  <rect class="s3" x="342" y="178" width="238" height="80" rx="12" ry="12" fill="var(--card)"/>
+  <text x="461" y="209" class="word">Saturation</text>
+  <text x="461" y="236" class="sub mono">R245fa · 58.1% Reverse</text>
 
-  <!-- Bottom Row: GeoPCE Dynamic Dipole -->
-  <text x="48" y="166" class="tag" style="fill: var(--mint)">GEOPCE DYNAMIC</text>
-  <rect x="48" y="182" width="180" height="58" rx="10" ry="10" style="fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.8"/>
-  <text x="138" y="211" class="box-word" style="fill: var(--teal)">Adaptive</text>
-
-  <line x1="228" y1="211" x2="322" y2="211" class="flow-pulse" marker-end="url(#arr-teal)"/>
-
-  <rect x="328" y="182" width="180" height="58" rx="10" ry="10" style="fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.8"/>
-  <text x="418" y="211" class="box-word" style="fill: var(--teal)">Dipole</text>
-
-  <line x1="508" y1="211" x2="602" y2="211" class="flow-pulse-mint" marker-end="url(#arr-mint)"/>
-
-  <rect x="608" y="182" width="210" height="58" rx="10" ry="10" style="fill: var(--mint-soft); stroke: var(--mint); stroke-width: 1.8"/>
-  <text x="713" y="211" class="box-word" style="fill: var(--mint)">Sweep</text>
-
-  <line x1="818" y1="211" x2="912" y2="211" class="flow-pulse-mint" marker-end="url(#arr-mint)"/>
-
-  <rect x="918" y="182" width="234" height="58" rx="10" ry="10" style="fill: var(--mint-soft); stroke: var(--mint); stroke-width: 2"/>
-  <text x="1035" y="211" class="box-word" style="fill: var(--mint)">Protected</text>
+  <rect class="s4" x="662" y="178" width="428" height="80" rx="12" ry="12" fill="var(--mint-soft)"/>
+  <text x="876" y="209" class="word">Co-Design</text>
+  <text x="876" y="236" class="sub mono">12 MWth Turbine Flips -33.1 → +341.0 kW</text>
 </svg>
