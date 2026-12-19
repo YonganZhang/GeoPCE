@@ -74,7 +74,7 @@ Deep geothermal reservoirs offer weather-independent, zero-carbon baseload elect
 # 1. Clone the repository
 git clone https://github.com/YonganZhang/GeoPCE.git && cd GeoPCE
 
-# 2. Verify all 28 SHA-256 Source Data tables, Table 1 CIs, and 7,161 Eq.(9)-(10) rows (< 5 s, CPU)
+# 2. Verify all 28 SHA-256 checksummed files (24 CSV tables, 3 JSON records and README), Table 1 CIs, and 7,161 Eq.(9)-(10) rows (< 5 s, CPU)
 python3 scripts/ce/verify_ce_source_data.py --data-dir ce_source_data
 
 # 3. Run the self-contained Code Ocean reproducibility capsule (23/23 invariant tests + offline smoke)
@@ -186,7 +186,7 @@ Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely mo
 | `docs/assets/samples/` | Six downloadable/uploadable benchmark input files (`01`–`05` `.json` scenarios + `06` 20-year `.csv` schedule) |
 | `scripts/ce/live_operator.py` | SHA-256 verified `42.86M` `geopce_v31_seed7` EMA neural-operator & pore-volume closure loader |
 | `code_ocean_capsule/` | Self-contained reproducibility capsule (`bash code/run`, `23/23` tests + offline smoke) |
-| `ce_source_data/` | Complete `28`-file SHA-256 checksummed *Communications Engineering* Source Data archive |
+| `ce_source_data/` | Complete 28 SHA-256 checksummed files (24 CSV tables, 3 JSON records and README) in the *Communications Engineering* Source Data archive |
 | `docs/` | Bilingual interactive project portal published at `https://yonganzhang.github.io/GeoPCE/` |
 | `figures/` | Publication-grade Main Figs. 1–5, Supplementary Figs. 1–5, and editable `Supplementary_Fig_1_architecture.pptx` |
 | `tests/` | Core physical & mathematical invariant tests (`pytest`) |
@@ -209,7 +209,7 @@ Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely mo
   title   = {Lifecycle power planning for multi-well geothermal systems with a physics-guided agent},
   author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and Gong, An and Chen, Yuntian and Chen, Zhangxing},
   year    = {2026},
-  note    = {Manuscript submitted to Communications Engineering},
+  note    = {Preprint / Manuscript prepared for Communications Engineering},
   url     = {https://github.com/YonganZhang/GeoPCE}
 }
 ```

@@ -74,7 +74,7 @@
 # 1. 克隆仓库
 git clone https://github.com/YonganZhang/GeoPCE.git && cd GeoPCE
 
-# 2. 零依赖 CPU 独立核验全部 28 份 SHA-256 源数据、表 1 置信区间与 7,161 行式(9)-(10)规划推演（< 5 秒）
+# 2. 零依赖 CPU 独立核验全部 28 个 SHA-256 校验源数据文件（含 24 张 CSV 表、3 份 JSON 与说明）、表 1 置信区间与 7,161 行式(9)-(10)规划推演（< 5 秒）
 python3 scripts/ce/verify_ce_source_data.py --data-dir ce_source_data
 
 # 3. 运行独立复现胶囊（23/23 物理不变量测试 + 离线冒烟校验）
@@ -186,7 +186,7 @@ print(f"12 MWth 机组净电出力: {res_12mw['cycle_MW'][0]:.3f} MWe (吸热 {r
 | `docs/assets/samples/` | 六套可下载/可上传的标准基准输入文件（`01`–`05` `.json` 场景 + `06` 二十年 `.csv` 生产日程） |
 | `scripts/ce/live_operator.py` | 经 SHA-256 校验的 `4,286 万`参数 `geopce_v31_seed7` EMA 神经算子与质量守恒推理模块 |
 | `code_ocean_capsule/` | 独立自包含复现胶囊（`bash code/run`，23/23 项核验全通过） |
-| `ce_source_data/` | 完整 `28` 份经 SHA-256 校验的 *Communications Engineering* 源数据归档 |
+| `ce_source_data/` | 完整 `28` 个 SHA-256 校验源数据文件（含 24 张 CSV 表、3 份 JSON 与说明） |
 | `docs/` | 中英双语交互式项目官网（托管于 `https://yonganzhang.github.io/GeoPCE/`） |
 | `figures/` | 论文主图 1–5、补充图 1–5 与可编辑架构图 `Supplementary_Fig_1_architecture.pptx` |
 | `tests/` | 核心物理不变量与数学自检测试集 |
@@ -209,7 +209,7 @@ print(f"12 MWth 机组净电出力: {res_12mw['cycle_MW'][0]:.3f} MWe (吸热 {r
   title   = {Lifecycle power planning for multi-well geothermal systems with a physics-guided agent},
   author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and Gong, An and Chen, Yuntian and Chen, Zhangxing},
   year    = {2026},
-  note    = {Manuscript submitted to Communications Engineering},
+  note    = {Preprint / Manuscript prepared for Communications Engineering},
   url     = {https://github.com/YonganZhang/GeoPCE}
 }
 ```
