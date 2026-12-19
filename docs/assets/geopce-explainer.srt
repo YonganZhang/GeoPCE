@@ -1,0 +1,140 @@
+1
+00:00:00,380 --> 00:00:03,918
+Deep geothermal offers 24/7 zero-carbon power
+
+2
+00:00:03,918 --> 00:00:07,290
+yet global capacity sits near 15 to 16 gigawatts
+
+3
+00:00:07,998 --> 00:00:10,451
+Growth stalls because underground flow models
+
+4
+00:00:10,451 --> 00:00:11,642
+surface turbines
+
+5
+00:00:11,642 --> 00:00:14,248
+and operational safety remain planned in isolation
+
+6
+00:00:14,944 --> 00:00:16,701
+Uniting them starts underground
+
+7
+00:00:16,701 --> 00:00:18,800
+where pressure and heat obey different rules
+
+8
+00:00:19,980 --> 00:00:22,657
+Pressure balances everywhere across a reservoir
+
+9
+00:00:22,657 --> 00:00:26,466
+while cold reinjected water moves directionally along permeable streaks
+
+10
+00:00:27,166 --> 00:00:29,937
+GeoPCE mirrors this physical asymmetry
+
+11
+00:00:29,937 --> 00:00:37,862
+speeding 20-year 3D forecasting over three-hundred-fold across 115 blind reservoirs at 1.50 percent temperature error
+
+12
+00:00:38,552 --> 00:00:42,255
+Yet accurate 3D maps still misjudge value right beside the wells
+
+13
+00:00:43,447 --> 00:00:46,926
+Under gentle 0.25-megapascal drawdowns
+
+14
+00:00:46,926 --> 00:00:49,414
+tiny near-well pressure errors distort inflow
+
+15
+00:00:49,414 --> 00:00:51,489
+collapsing economic rankings near zero
+
+16
+00:00:52,193 --> 00:00:56,969
+Enforcing parameter-free pore-volume mass conservation cuts flow error over tenfold
+
+17
+00:00:56,969 --> 00:00:59,728
+lifting rank correlation above 0.94
+
+18
+00:01:00,435 --> 00:01:02,298
+Once underground flows are right
+
+19
+00:01:02,298 --> 00:01:04,303
+a sharper surprise waits at the surface
+
+20
+00:01:05,513 --> 00:01:10,053
+Coupled to a real-fluid R245fa organic Rankine cycle
+
+21
+00:01:10,053 --> 00:01:12,789
+produced brine hits an 8-megawatt thermal plant limit
+
+22
+00:01:13,491 --> 00:01:18,774
+Pumping more heat actually drops net electricity in 58.1 percent of blind formations
+
+23
+00:01:18,774 --> 00:01:22,111
+cutting average output by half versus simplified Carnot formulas
+
+24
+00:01:22,813 --> 00:01:26,150
+Turbine capacity and well flow must be co-designed
+
+25
+00:01:26,150 --> 00:01:27,176
+how do we plan safely
+
+26
+00:01:28,380 --> 00:01:34,948
+GeoPCE pairs validation-calibrated quantile safety envelopes with just 3 to 7 targeted open-DARTS simulations
+
+27
+00:01:35,638 --> 00:01:39,860
+This recovers falsely rejected reservoirs like Case 0419
+
+28
+00:01:39,860 --> 00:01:41,475
+blocks thermal violations
+
+29
+00:01:41,475 --> 00:01:44,105
+and keeps every selected plan within physical limits
+
+30
+00:01:44,792 --> 00:01:48,908
+It doubles fixed-pattern dispatch value to 2.05 times
+
+31
+00:01:48,908 --> 00:01:51,643
+while flagging severe geological shift on Utah FORGE
+
+32
+00:01:52,847 --> 00:01:55,795
+Linking pore-scale conservation to twenty-year grid value
+
+33
+00:01:55,795 --> 00:01:59,250
+GeoPCE unites subsurface physics with lifecycle power planning
+
+34
+00:01:59,937 --> 00:02:02,296
+Explore six benchmark input files
+
+35
+00:02:02,296 --> 00:02:06,729
+or upload your own schedules on the GeoPCE interactive portal and GitHub repository
+
