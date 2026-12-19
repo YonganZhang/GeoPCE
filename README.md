@@ -53,7 +53,7 @@
 
 ## 📄 Abstract
 
-Deep geothermal reservoirs offer weather-independent, zero-carbon baseload electricity, yet commercial multi-well development stalls at three cross-system gaps: flow surrogates scramble economic rankings under gentle drawdowns, simplified power formulas miss real-fluid turbine saturation, and surrogate-only search struggles to balance thermal safety with lifecycle return. **GeoPCE** unites a directed thermo-hydraulic neural operator, parameter-free pore-volume mass conservation, a real-fluid `CoolProp` R245fa turbine model, and targeted physical verification across twenty-year horizons. Across blind heterogeneous formations, GeoPCE accelerates three-dimensional forecasting **321× as an ensemble** (**963× per single model**), cuts multi-well flow error **over tenfold** to restore mean value-ranking correlation above **0.94**, exposes a prevalent **net-power reversal across 58.1% (18/31) of blind formations**, and adds roughly **~$300k per reservoir** over preset multi-stage scheduling—doubling fixed-pattern dispatch value (**2.05×**), lifting symmetric pre-investment mean value to **1.52×**, and raising median value to **2.32×**.
+Deep geothermal reservoirs offer weather-independent, zero-carbon baseload electricity, yet commercial multi-well development stalls at three cross-system gaps: flow surrogates scramble economic rankings under gentle drawdowns, simplified power formulas miss real-fluid turbine saturation, and surrogate-only search struggles to balance thermal safety with lifecycle return. **GeoPCE** unites a directed thermo-hydraulic neural operator, parameter-free pore-volume mass conservation, a real-fluid `CoolProp` R245fa turbine model, and targeted physical verification across twenty-year horizons. Across blind heterogeneous formations, GeoPCE accelerates three-dimensional forecasting **321× as an ensemble** (**963× per single model**), cuts multi-well flow error **over tenfold** to restore mean value-ranking correlation to **0.941** (`0.934` decoupled), exposes a prevalent **net-power reversal across 58.1% (18/31) of blind formations**, and adds roughly **~$300k per reservoir** over preset multi-stage scheduling—doubling fixed-pattern dispatch value (**2.05×**), lifting symmetric pre-investment mean value to **1.52×**, and raising median value to **2.32×**.
 
 ---
 
@@ -133,12 +133,12 @@ Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely mo
 | Operating Strategy | Surrogate Evals | Key Physical Sims | Est. Wall-Clock (s) | Dispatch Mean NPV (kUSD) | Dispatch Gain vs. Preset | Pre-Investment Mean NPV (kUSD) | Cohort Median NPV (kUSD) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Preset multi-stage scheduling | 0 | 0 | 0 | 290 | `1.00×` (ref.) | 486 | 423 (`1.00×`) |
-| Surrogate-only static planning | 77 | 0 | 34 | 429 | `1.48×` (`+138`) | 577 (`1.19×`) | 695 |
-| Surrogate-only feedback control | 480 | 0 | 213 | 464 | `1.60×` (`+174`) | 609 (`1.25×`) | 739 |
-| Surrogate-only open-loop planning | 480 | 0 | 213 | 466 | `1.61×` (`+176`) | 611 (`1.26×`) | 751 |
+| Surrogate-only static planning | 77 | 0 | 34 | 429 | `1.48×` (`+138`) | 577 (`1.19×`) | 601 |
+| Surrogate-only feedback control | 480 | 0 | 213 | 464 | `1.60×` (`+174`) | 609 (`1.25×`) | 604 |
+| Surrogate-only open-loop planning | 480 | 0 | 213 | 466 | `1.61×` (`+176`) | 611 (`1.26×`) | 604 |
 | **Physics-verified planning (3 sims)** | **77** | **3** | **458** | **584** | **`2.01×` (`+293`)** | **728 (`1.50×`)** | **951 (`2.25×`)** |
 | **Physics-verified planning (7 sims)** | **77** | **7** | **1,024** | **594** | **`2.05×` (`+304`)** | **739 (`1.52×`)** | **981 (`2.32×`)** |
-| 77-plan static grid upper bound | 0 | 77 | 10,888 | 598 | `2.06×` (`+307`) | 742 (`1.53×`) | 986 (`2.33×`) |
+| 77-plan static grid upper bound | 0 | 77 | 10,888 | 598 | `2.06×` (`+307`) | 742 (`1.53×`) | 995 (`2.35×`) |
 
 <details>
 <summary>📈 Expand Mechanism Comparison: Mass Conservation Closure Across 28 Blind Formations (2,156 Plans)</summary>
@@ -168,7 +168,7 @@ Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely mo
 
 ## ❓ FAQ & Troubleshooting
 
-- **How do I reproduce all manuscript numbers without a GPU?** Run `python3 scripts/ce/verify_ce_source_data.py --data-dir ce_source_data`. It uses only the Python standard library, NumPy, and pandas to verify all 28 SHA-256 checksums, Table 1 bootstrap CIs, all 7,161 Eq. (9)–(10) rows, the 31-reservoir ORC sweep, and Utah FORGE parity in under 5 seconds.
+- **How do I verify all published tables and audits without a GPU?** Run `python3 scripts/ce/verify_ce_source_data.py --data-dir ce_source_data`. It uses only the Python standard library, NumPy, and pandas to verify all 28 SHA-256 checksums, Table 1 bootstrap CIs, all 7,161 Eq. (9)–(10) rows, the 31-reservoir ORC sweep, and Utah FORGE parity in under 5 seconds.
 - **How do I test the live CoolProp R245fa solver and trained neural operator interactively?** Install dependencies (`conda env create -f environment.yml`) and run `python3 scripts/ce/demo_server.py`, then open `http://127.0.0.1:8765/`. The local server executes live `CoolProp 8.1.0` R245fa sweeps, exact `7,161`-row Eqs. (9)–(10) verification, and real `42.86M`-parameter `geopce_v31_seed7` EMA forward passes (auto-cached from Hugging Face with SHA-256 checks). The static GitHub Pages site at [`yonganzhang.github.io/GeoPCE`](https://yonganzhang.github.io/GeoPCE/) automatically serves the verified offline `ce_site_data.json` bundle with zero 404 errors.
 - **Where are the trained model weights?** All three trained GeoPCE seed checkpoints and benchmark archives are openly hosted on Hugging Face at [`ZhangYA9989/GeoPCE-Geothermal-Benchmark`](https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark).
 
@@ -205,11 +205,11 @@ Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely mo
 ## 📚 Citation
 
 ```bibtex
-@article{zhang2026geopce,
+@misc{zhang2026geopce,
   title   = {Lifecycle power planning for multi-well geothermal systems with a physics-guided agent},
   author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and Gong, An and Chen, Yuntian and Chen, Zhangxing},
-  journal = {Communications Engineering},
   year    = {2026},
+  note    = {Manuscript submitted to Communications Engineering},
   url     = {https://github.com/YonganZhang/GeoPCE}
 }
 ```
