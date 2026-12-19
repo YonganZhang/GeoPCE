@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E7490'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-weight='800' fill='white'%3EG%3C/text%3E%3C/svg%3E" />
   <title>GeoPCE — A Physics-Guided Agent for Twenty-Year Geothermal Power Planning</title>
-  <meta name="description" content="GeoPCE unites directed thermo-hydraulic neural operators, whole-reservoir mass conservation, real-fluid CoolProp R245fa ORC valuation, and physics-verified intelligent planning across twenty-year multi-well geothermal lifecycles." />
+  <meta name="description" content="GeoPCE unites directed thermo-hydraulic neural operators, whole-reservoir mass conservation, real-fluid CoolProp R245fa ORC thermodynamics, and physics-verified intelligent planning across twenty-year multi-well geothermal lifecycles." />
   <style>
     :root {
       --paper: #FCFBF7;
@@ -14,9 +14,9 @@
       --ink: #1F2421;
       --ink-muted: #5A625D;
       --rule: #E4DDD0;
-      --t-num: #1D4E89;     /* 岩蓝常态 */
-      --t-event: #A63A2B;   /* 绛红痛点反转 */
-      --t-safe: #176B5B;    /* 松石绿守恒与安全 */
+      --t-num: #1D4E89;     /* Rock blue: regular quantitative readout */
+      --t-event: #A63A2B;   /* Vermilion: physical distortion / reversal / risk */
+      --t-safe: #176B5B;    /* Turquoise: conservation / verified compliance */
       --accent: #0E7490;
       --radius: 14px;
     }
@@ -75,8 +75,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 14.5px;
+      gap: 18px;
+      font-size: 14px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     .nav-links a { color: var(--ink-muted); text-decoration: none; transition: color 0.15s; }
@@ -97,7 +97,7 @@
     .hero {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 50px 24px 44px;
+      padding: 48px 24px 40px;
       display: grid;
       grid-template-columns: 0.78fr 1.22fr;
       gap: 40px;
@@ -108,7 +108,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent);
       background: #E8F6F9;
@@ -119,7 +119,7 @@
     }
     .hero h1 {
       margin: 0 0 14px;
-      font-size: clamp(29px, 3.2vw, 41px);
+      font-size: clamp(28px, 3.1vw, 40px);
       line-height: 1.18;
       letter-spacing: -0.7px;
       font-weight: 800;
@@ -127,7 +127,7 @@
     }
     .hero-lead {
       margin: 0 0 22px;
-      font-size: 16.5px;
+      font-size: 16px;
       color: var(--ink-muted);
     }
     .hero-actions {
@@ -140,7 +140,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 9px;
       font-size: 14px;
       font-weight: 600;
@@ -149,6 +149,7 @@
       background: var(--card);
       border: 1px solid var(--rule);
       transition: all 0.15s;
+      cursor: pointer;
     }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
     .btn-primary {
@@ -173,7 +174,7 @@
       display: block;
     }
 
-    main { max-width: 1020px; margin: 0 auto; padding: 0 24px 64px; }
+    main { max-width: 1040px; margin: 0 auto; padding: 0 24px 64px; }
     .qa-section {
       padding: 46px 0;
       border-top: 1px solid var(--rule);
@@ -189,8 +190,8 @@
     }
     .qa-section h2 {
       margin: 0 0 14px;
-      font-size: clamp(23px, 2.5vw, 30px);
-      line-height: 1.25;
+      font-size: clamp(22px, 2.4vw, 29px);
+      line-height: 1.26;
       letter-spacing: -0.4px;
     }
     .qa-section p { margin: 0 0 18px; color: #2D3330; }
@@ -230,6 +231,11 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--rule);
     }
+    .sandbox-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
     .mode-badge {
       font-size: 12px;
       font-weight: 700;
@@ -237,6 +243,11 @@
       border-radius: 999px;
       background: var(--paper-soft);
       border: 1px solid var(--rule);
+      color: var(--t-safe);
+    }
+    .mode-badge.live {
+      background: #E6F6F1;
+      border-color: #B4E2D6;
       color: var(--t-safe);
     }
     .tab-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -251,6 +262,7 @@
       cursor: pointer;
       transition: all 0.15s;
     }
+    .tab-btn:hover { border-color: var(--t-num); }
     .tab-btn.active {
       background: var(--t-num);
       color: #FFFFFF;
@@ -258,7 +270,7 @@
     }
     .controls-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
       margin: 14px 0 18px;
       padding: 14px;
@@ -269,6 +281,7 @@
     .ctrl label {
       display: flex;
       justify-content: space-between;
+      gap: 8px;
       font-size: 13px;
       font-weight: 600;
       color: var(--ink);
@@ -279,11 +292,17 @@
       accent-color: var(--t-num);
     }
     .ctrl select {
-      padding: 6px 8px;
+      padding: 7px 9px;
       border-radius: 6px;
       border: 1px solid var(--rule);
       background: #FFFFFF;
       font-size: 13.5px;
+      color: var(--ink);
+    }
+    .ctrl-note {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
     }
     .chart-wrap {
       background: var(--paper);
@@ -304,7 +323,35 @@
       border: 1px solid var(--rule);
     }
     .m-chip .ml { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
-    .m-chip .mv { font-size: 18px; font-weight: 800; margin-top: 2px; font-family: ui-monospace, Menlo, monospace; }
+    .m-chip .mv { font-size: 17px; font-weight: 800; margin-top: 2px; font-family: ui-monospace, Menlo, monospace; }
+    .m-chip .ms { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+    }
+    .status-banner.safe { background: #ECF7F4; border-color: #BFE3D8; color: #134E43; }
+    .status-banner.warn { background: #FDF2F0; border-color: #ECC5BF; color: #7C281E; }
+
+    .cand-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .cand-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: ui-monospace, Menlo, monospace;
+      background: #E8F0FA;
+      color: var(--t-num);
+      border: 1px solid #C8DBF2;
+    }
+    .cand-pill.blocked { background: #FBE9E7; color: var(--t-event); border-color: #EBC3BC; }
+    .cand-pill.winner { background: #E6F6F1; color: var(--t-safe); border-color: #B4E2D6; }
 
     table.data-tbl {
       width: 100%;
@@ -322,6 +369,137 @@
     table.data-tbl th { color: var(--ink-muted); font-weight: 700; background: var(--paper-soft); }
     table.data-tbl tr.hl td { background: #ECF7F4; font-weight: 700; }
 
+    /* Publication Figure Gallery */
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .fig-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+      display: flex;
+      flex-direction: column;
+    }
+    .fig-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 26px rgba(31, 36, 33, 0.08);
+    }
+    .fig-thumb {
+      background: #FFFFFF;
+      height: 195px;
+      overflow: hidden;
+      padding: 10px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fig-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .fig-meta {
+      padding: 13px 15px 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .fig-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .fig-meta h3 { margin: 4px 0 6px; font-size: 15px; line-height: 1.35; color: var(--ink); }
+    .fig-meta p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 24, 26, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-panel {
+      background: var(--card);
+      border-radius: 16px;
+      max-width: 1060px;
+      width: 100%;
+      max-height: 92vh;
+      overflow: auto;
+      padding: 20px 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .lb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .lb-head h3 { margin: 0; font-size: 18px; color: var(--ink); }
+    .lb-close {
+      border: 1px solid var(--rule);
+      background: var(--paper-soft);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-panel img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background: #FFFFFF;
+    }
+    .lb-foot {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Code blocks with copy button */
+    .code-card {
+      position: relative;
+      margin: 16px 0;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #EAECEF;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.18); }
     pre {
       background: #1C2124;
       color: #EAECEF;
@@ -329,7 +507,8 @@
       border-radius: 10px;
       overflow-x: auto;
       font-size: 13.5px;
-      line-height: 1.55;
+      line-height: 1.58;
+      margin: 0;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
@@ -354,10 +533,12 @@
     <div class="nav-inner">
       <a href="#" class="brand">GeoPCE <small>Communications Engineering</small></a>
       <nav class="nav-links">
-        <a href="#q1" class="hide-sm" data-en="Physics & Closure" data-zh="耦合与守恒">Physics &amp; Closure</a>
-        <a href="#q2" class="hide-sm" data-en="ORC Reversal Lab" data-zh="净电反转沙盒">ORC Reversal Lab</a>
-        <a href="#q3" class="hide-sm" data-en="Planning & FORGE" data-zh="规划与实证">Planning &amp; FORGE</a>
-        <a href="#q4" class="hide-sm" data-en="Code & Cite" data-zh="复现与引用">Code &amp; Cite</a>
+        <a href="#q1" class="hide-sm" data-en="Operator Probe" data-zh="算子探针">Operator Probe</a>
+        <a href="#q2" class="hide-sm" data-en="ORC Lab" data-zh="净电沙盒">ORC Lab</a>
+        <a href="#q3" class="hide-sm" data-en="Plan Verifier" data-zh="规划验证">Plan Verifier</a>
+        <a href="#q4" class="hide-sm" data-en="Value &amp; FORGE" data-zh="策略与实证">Value &amp; FORGE</a>
+        <a href="#q5" class="hide-sm" data-en="Figures" data-zh="论文图件">Figures</a>
+        <a href="#q6" class="hide-sm" data-en="Code &amp; Cite" data-zh="复现与引用">Code &amp; Cite</a>
         <button class="lang-btn" id="langToggle" type="button">中文</button>
       </nav>
     </div>
@@ -371,67 +552,108 @@
         A physics-guided agent for twenty-year geothermal power planning.
       </h1>
       <p class="hero-lead"
-         data-en="GeoPCE unites directed thermo-hydraulic neural operators, parameter-free pore-volume mass conservation, real-fluid CoolProp R245fa ORC thermodynamics, and physics-verified intelligent planning—accelerating 20-year modeling 321×–963× while doubling benchmark geothermal value."
-         data-zh="GeoPCE 在统一架构内贯通定向水热耦合神经算子、无参数孔隙体积质量守恒、真实工质 CoolProp R245fa 变工况有机朗肯循环与物理协同智能规划，实现二十年三维推演提速 321–963 倍，并使基准储层发电价值翻倍。">
-        GeoPCE unites directed thermo-hydraulic neural operators, parameter-free pore-volume mass conservation, real-fluid CoolProp R245fa ORC thermodynamics, and physics-verified intelligent planning—accelerating 20-year modeling 321×–963× while doubling benchmark geothermal value.
+         data-en="GeoPCE combines a physics-guided neural operator, mass-conserving flow closure, a real-fluid CoolProp R245fa turbine model, and targeted physical verification—accelerating 20-year reservoir forecasting 321×–963× while doubling benchmark geothermal power value."
+         data-zh="GeoPCE 融合物理引导神经算子、全储层质量守恒闭合、真实工质 CoolProp R245fa 透平模型与靶向物理核验，将二十年三维推演提速 321–963 倍，并使基准地热储层的发电价值翻倍。">
+        GeoPCE combines a physics-guided neural operator, mass-conserving flow closure, a real-fluid CoolProp R245fa turbine model, and targeted physical verification—accelerating 20-year reservoir forecasting 321×–963× while doubling benchmark geothermal power value.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/YonganZhang/GeoPCE" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark" target="_blank" rel="noopener" data-en="Source Data &amp; Weights" data-zh="源数据与模型权重">Source Data &amp; Weights</a>
-        <a class="btn" href="#q2" data-en="Interactive Lab" data-zh="交互沙盒">Interactive Lab</a>
-        <a class="btn" href="#q4" data-en="BibTeX" data-zh="引用">BibTeX</a>
+        <a class="btn" href="https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark" target="_blank" rel="noopener" data-en="Data &amp; Weights (HF)" data-zh="数据与权重 (HF)">Data &amp; Weights (HF)</a>
+        <a class="btn" href="#q1" data-en="Interactive Labs" data-zh="交互实验室">Interactive Labs</a>
+        <a class="btn" href="#q6" data-en="BibTeX" data-zh="引用">BibTeX</a>
       </div>
     </div>
 
     <div class="video-frame">
-      <video controls preload="metadata" poster="assets/video_poster_play.png">
+      <video controls preload="metadata" poster="assets/video_poster.png">
         <source src="assets/geopce-explainer.mp4" type="video/mp4" />
       </video>
     </div>
   </section>
 
   <main>
-    <!-- Q1 -->
+    <!-- Q1: Directed Coupling, Mass-Conservation Closure & Live 42.86M Operator Probe -->
     <section class="qa-section" id="q1">
-      <div class="qa-kicker" data-en="Pillar 1 &amp; 2 · Directed Coupling &amp; Mass-Conservation Closure" data-zh="贡献一与二 · 定向水热耦合与质量守恒闭合">Pillar 1 &amp; 2 · Directed Coupling &amp; Mass-Conservation Closure</div>
-      <h2 data-en="Why do visually accurate 3D flow surrogates still collapse on economic rankings?"
-          data-zh="为何三维温压误差低至 1% 量级，神经代理的经济排序依然会彻底失效？">
-        Why do visually accurate 3D flow surrogates still collapse on economic rankings?
+      <div class="qa-kicker" data-en="Q1 · Directed Thermo-Hydraulic Coupling &amp; Mass Closure" data-zh="一问 · 定向水热耦合与全储层质量守恒">Q1 · Directed Thermo-Hydraulic Coupling &amp; Mass Closure</div>
+      <h2 data-en="Why can a 1.5% accurate 3D surrogate still scramble twenty-year economic rankings?"
+          data-zh="三维温压误差低至 1.5%，为何神经代理的二十年经济排序仍会失灵？">
+        Why can a 1.5% accurate 3D surrogate still scramble twenty-year economic rankings?
       </h2>
-      <p data-en="Across 115 held-out blind reservoirs, GeoPCE respects the physical asymmetry between global elliptic pressure balance and directional advective heat sweep—routing detached Darcy velocity unidirectionally from pressure into temperature to achieve <span class='t-num'>1.50% temperature</span> and <span class='t-num'>0.40% pressure</span> mean error at <span class='t-safe'>321× ensemble / 963× single-model speedup</span>. Yet under gentle <span class='t-event'>0.25 MPa drawdowns</span>, local Peaceman well inflow magnifies sub-megapascal pressure residuals until unprojected power-value rankings collapse near zero (<span class='t-event'>ρ = -0.023 / 0.047</span>, incurring <span class='t-event'>$523.5k loss</span>). Parameter-free pore-volume mass conservation cuts flow error <span class='t-safe'>over tenfold</span> (~96%), lifts mean rank correlation above <span class='t-safe'>0.94</span>, and eliminates roughly <span class='t-safe'>95% of selection losses</span>."
-         data-zh="在 115 座盲测三维储层上，GeoPCE 顺应全局椭圆压力平衡与定向对流传热的物理非对称性，从近井压力细化网络单向引导达西流速驱动迎风热锋面，在集成 <span class='t-safe'>321 倍</span>（单模型 <span class='t-safe'>963 倍</span>）加速下将温度与压力平均误差压低至 <span class='t-num'>1.50%</span> 与 <span class='t-num'>0.40%</span>。然而在约 <span class='t-event'>0.25 MPa</span> 温和生产压差下，局部皮斯曼井流关系会成倍放大亚兆帕级近井压力残差，导致未闭合代理的经济排序崩塌至零附近（<span class='t-event'>ρ = -0.023 / 0.047</span>，错选损失高达 <span class='t-event'>52.35 万美元</span>）。施加无参数孔隙体积质量守恒后，多井产液误差削减<span class='t-safe'>逾十倍</span>（约 96%），平均排序相关性跃升至 <span class='t-safe'>0.94 以上</span>并消除约 <span class='t-safe'>95%</span> 错选损失。">
-        Across 115 held-out blind reservoirs, GeoPCE respects the physical asymmetry between global elliptic pressure balance and directional advective heat sweep—routing detached Darcy velocity unidirectionally from pressure into temperature to achieve <span class="t-num">1.50% temperature</span> and <span class="t-num">0.40% pressure</span> mean error at <span class="t-safe">321× ensemble / 963× single-model speedup</span>. Yet under gentle <span class="t-event">0.25 MPa drawdowns</span>, local Peaceman well inflow magnifies sub-megapascal pressure residuals until unprojected power-value rankings collapse near zero (<span class="t-event">ρ = -0.023 / 0.047</span>, incurring <span class="t-event">$523.5k loss</span>). Parameter-free pore-volume mass conservation cuts flow error <span class="t-safe">over tenfold</span> (~96%), lifts mean rank correlation above <span class="t-safe">0.94</span>, and eliminates roughly <span class="t-safe">95% of selection losses</span>.
+      <p data-en="Underground pressure equilibrates rapidly across the whole rock formation, whereas cold reinjected water moves directionally along permeable streaks. GeoPCE mirrors this physical asymmetry by feeding Darcy velocity unidirectionally from pressure into temperature, achieving <span class='t-num'>1.50% temperature</span> and <span class='t-num'>0.40% pressure</span> mean error across 115 blind reservoirs at <span class='t-safe'>321× ensemble (963× single-model) speedup</span>. Yet under gentle <span class='t-event'>0.25 MPa drawdowns</span>, local well inflow formulas amplify tiny pressure errors until raw economic rankings collapse near zero (<span class='t-event'>ρ = -0.023 / 0.047</span>; <span class='t-event'>$523.5k top-choice loss</span>). Parameter-free pore-volume mass conservation cuts flow error <span class='t-safe'>over tenfold (~96%)</span>, restores rank correlation above <span class='t-safe'>0.94</span>, and eliminates roughly <span class='t-safe'>95% of selection losses</span>."
+         data-zh="地下压力场在整座岩体中迅速平衡，而回灌冷水则沿高渗通道定向推进。GeoPCE 顺应这一物理非对称性，从压力场单向提取达西流速驱动热锋面演化，在 115 座盲测储层上实现 <span class='t-num'>1.50%</span> 温度与 <span class='t-num'>0.40%</span> 压力平均误差，并带来集成 <span class='t-safe'>321 倍</span>（单模型 <span class='t-safe'>963 倍</span>）提速。然而在约 <span class='t-event'>0.25 MPa</span> 的温和生产压差下，局部井流公式会成倍放大微小的近井压力残差，导致未闭合代理的价值排序跌至零附近（<span class='t-event'>ρ = -0.023 / 0.047</span>，错选损失高达 <span class='t-event'>52.35 万美元</span>）。施加无参数孔隙体积质量守恒后，产液误差骤降<span class='t-safe'>逾十倍（约 96%）</span>，平均排序相关性恢复至 <span class='t-safe'>0.94 以上</span>，并消除约 <span class='t-safe'>95%</span> 的错选损失。">
+        Underground pressure equilibrates rapidly across the whole rock formation, whereas cold reinjected water moves directionally along permeable streaks. GeoPCE mirrors this physical asymmetry by feeding Darcy velocity unidirectionally from pressure into temperature, achieving <span class="t-num">1.50% temperature</span> and <span class="t-num">0.40% pressure</span> mean error across 115 blind reservoirs at <span class="t-safe">321× ensemble (963× single-model) speedup</span>. Yet under gentle <span class="t-event">0.25 MPa drawdowns</span>, local well inflow formulas amplify tiny pressure errors until raw economic rankings collapse near zero (<span class="t-event">ρ = -0.023 / 0.047</span>; <span class="t-event">$523.5k top-choice loss</span>). Parameter-free pore-volume mass conservation cuts flow error <span class="t-safe">over tenfold (~96%)</span>, restores rank correlation above <span class="t-safe">0.94</span>, and eliminates roughly <span class="t-safe">95% of selection losses</span>.
       </p>
+
       <div class="figure-box">
         <img src="assets/overview_flow.svg" alt="GeoPCE cross-system workflow" />
         <div class="figure-caption"
-             data-en="GeoPCE links directed 4D thermo-hydraulic operators, pore-volume mass closure, real-fluid R245fa ORC valuation, and targeted open-DARTS verification."
-             data-zh="GeoPCE 在统一链路内贯通定向四维水热算子、孔隙体积质量守恒、真实工质 R245fa 热电估值与靶向物理核验。">
-          GeoPCE links directed 4D thermo-hydraulic operators, pore-volume mass closure, real-fluid R245fa ORC valuation, and targeted open-DARTS verification.
+             data-en="GeoPCE links directed 4D thermo-hydraulic neural operators, pore-volume mass closure, real-fluid R245fa turbine valuation, and targeted open-DARTS verification."
+             data-zh="GeoPCE 在统一链路内贯通定向四维水热神经算子、全储层孔隙体积质量守恒、真实工质 R245fa 热电估值与靶向物理核验。">
+          GeoPCE links directed 4D thermo-hydraulic neural operators, pore-volume mass closure, real-fluid R245fa turbine valuation, and targeted open-DARTS verification.
         </div>
       </div>
-      <div class="figure-box">
-        <img src="assets/discovery_flow.svg" alt="Mass conservation and net-power reversal" />
-        <div class="figure-caption"
-             data-en="Prior assumptions vs. verified cross-system reality across 28–31 blind formations."
-             data-zh="28–31 座盲测储层揭示的跨系统反差规律：质量守恒重建价值排序，透平饱和触发净电反转。">
-          Prior assumptions vs. verified cross-system reality across 28–31 blind formations.
+
+      <!-- Interactive Lab 1: Live 42.86M Neural-Operator & Mass-Conservation Probe -->
+      <div class="sandbox">
+        <div class="sandbox-top">
+          <div class="sandbox-title" data-en="Lab 1 · 42.86M GeoPCE Neural-Operator &amp; Mass-Closure Probe" data-zh="实验室 1 · 4,286 万参数 GeoPCE 神经算子与质量守恒探针">Lab 1 · 42.86M GeoPCE Neural-Operator &amp; Mass-Closure Probe</div>
+          <span class="mode-badge" id="opBackendBadge">Verified Seed-7 RTX 5080 Archive</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="ctrl">
+            <label><span data-en="Blind Reservoir Formation" data-zh="盲测储层算例">Blind Reservoir Formation</span><span id="opPatternTag">4+1 Five-Spot</span></label>
+            <select id="opCaseSelect">
+              <option value="675">Case 0675 (4+1 Five-Spot)</option>
+              <option value="62">Case 0062 (2+2 Multi-Producer)</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label><span data-en="Injection Rate Multiplier" data-zh="注水循环倍率">Injection Rate Multiplier</span><span id="opMultVal">1.00×</span></label>
+            <input type="range" id="opMultSlider" min="0.70" max="1.30" step="0.05" value="1.00" />
+            <div class="ctrl-note" id="opMultNote" data-en="Static Pages displays verified 0.70× / 1.00× / 1.30× snapshots; run demo_server.py locally for continuous live PyTorch sweeps." data-zh="静态官网展示经 RTX 5080 实测归档的 0.70× / 1.00× / 1.30× 快照；本地运行 demo_server.py 可实时执行连续倍率前向推演。">Static Pages displays verified 0.70× / 1.00× / 1.30× snapshots; run demo_server.py locally for continuous live PyTorch sweeps.</div>
+          </div>
+          <div class="ctrl" id="opPressCtrl">
+            <label><span data-en="BHP Perturbation (Local Live)" data-zh="井底压差微调（本地实时）">BHP Perturbation (Local Live)</span><span id="opPressVal">0.00 MPa</span></label>
+            <input type="range" id="opPressSlider" min="-0.20" max="0.20" step="0.05" value="0.00" />
+            <div class="ctrl-note" id="opActionRow">
+              <button class="btn" id="opRunBtn" type="button" style="padding:5px 11px;font-size:12.5px;" data-en="Inspect Verified Snapshot" data-zh="查看实测归档快照">Inspect Verified Snapshot</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-strip" id="opMetrics"></div>
+        <div class="status-banner safe" id="opStatusBanner"></div>
+
+        <div style="margin-top:18px;">
+          <div style="font-size:13.5px;font-weight:700;color:var(--ink-muted);margin-bottom:6px;" data-en="28-Reservoir Mechanism Proof (2,156 Blind Plans): Effect of Pore-Volume Mass Conservation" data-zh="28 座前瞻盲测储层（2,156 方案）机制对照：无参数孔隙体积质量守恒闭合效果">28-Reservoir Mechanism Proof (2,156 Blind Plans): Effect of Pore-Volume Mass Conservation</div>
+          <div id="mcTableWrap"></div>
         </div>
       </div>
     </section>
 
     <!-- Q2: Interactive Real-Fluid ORC Reversal Lab -->
     <section class="qa-section" id="q2">
-      <div class="qa-kicker" data-en="Pillar 3 · Interactive Real-Fluid ORC Reversal Lab" data-zh="贡献三 · 真实工质 ORC 净电反转交互实验室">Pillar 3 · Interactive Real-Fluid ORC Reversal Lab</div>
+      <div class="qa-kicker" data-en="Q2 · Real-Fluid CoolProp R245fa Net-Power Reversal" data-zh="二问 · 真实工质 CoolProp R245fa 净电反转规律">Q2 · Real-Fluid CoolProp R245fa Net-Power Reversal</div>
       <h2 data-en="Why can extracting more subsurface heat reduce net electricity delivered to the grid?"
-          data-zh="为什么加大地下采热流量，地面上网净发电量反而由升转降？">
+          data-zh="为什么加大地下采热，地面上网净发电量反而由升转降？">
         Why can extracting more subsurface heat reduce net electricity delivered to the grid?
       </h2>
-      <p data-en="Coupling multi-well enthalpy streams to a real-fluid <span class='t-num'>CoolProp R245fa</span> sliding-pressure organic Rankine cycle across <span class='t-num'>47,740 schedule-years</span> reveals that <span class='t-event'>58.1% (18 of 31)</span> of blind reservoirs experience <span class='t-event'>net-power reversal</span> at high circulation rates once wellhead heat saturates the 8 MWth plant ceiling while wellbore lift, cooling, and feed pumping continue escalating. Mean net power falls by <span class='t-event'>51.1%</span> relative to simplified Carnot estimation, shifting <span class='t-event'>37.5%</span> of candidate plans to negative NPV. Explore all 31 blind reservoirs below or perturb turbine capacity interactively."
-         data-zh="将多井产出焓流接入基于 <span class='t-num'>CoolProp R245fa</span> 的真实工质变工况有机朗肯循环，跨越 <span class='t-num'>47,740 个计划年</span>追踪发现：一旦井口供热触顶 8 MWth 吸热上限而举升、冷却与给水泵耗继续攀升，近六成（<span class='t-event'>58.1%，18/31</span>）盲测储层会在高流量区发生<span class='t-event'>净电反转</span>，平均净发电功率较简化卡诺估算削减 <span class='t-event'>51.1%</span>，令 <span class='t-event'>37.5%</span> 的方案转为亏损。下方可逐一检索 31 座盲测储层或拖动透平容量参数实时试算。">
-        Coupling multi-well enthalpy streams to a real-fluid <span class="t-num">CoolProp R245fa</span> sliding-pressure organic Rankine cycle across <span class="t-num">47,740 schedule-years</span> reveals that <span class="t-event">58.1% (18 of 31)</span> of blind reservoirs experience <span class="t-event">net-power reversal</span> at high circulation rates once wellhead heat saturates the 8 MWth plant ceiling while wellbore lift, cooling, and feed pumping continue escalating. Mean net power falls by <span class="t-event">51.1%</span> relative to simplified Carnot estimation, shifting <span class="t-event">37.5%</span> of candidate plans to negative NPV. Explore all 31 blind reservoirs below or perturb turbine capacity interactively.
+      <p data-en="Coupling multi-well brine streams to a real-fluid <span class='t-num'>CoolProp R245fa</span> organic Rankine cycle across <span class='t-num'>47,740 schedule-years</span> exposes a striking reversal. In <span class='t-event'>58.1% (18 of 31)</span> of blind reservoirs, pushing circulation higher actually cuts net grid electricity once wellhead heat saturates the 8 MWth plant ceiling while lift, air-cooling, and feed pumping keep rising. Mean net output falls <span class='t-event'>51.1%</span> below simplified Carnot estimates, turning <span class='t-event'>37.5%</span> of candidate plans negative in NPV. Expanding sliding-pressure turbine flow area together with plant heat capacity (e.g., <span class='t-safe'>8 → 12 MWth</span>) resolves this reversal."
+         data-zh="将多井产出热流接入真实工质 <span class='t-num'>CoolProp R245fa</span> 变工况有机朗肯循环，横跨 <span class='t-num'>47,740 个计划年</span>追踪后，一个反直觉的物理规律浮现出来。在 <span class='t-event'>58.1%（18/31）</span>的盲测储层中，一旦井口供热触顶 8 MWth 机组吸热上限，继续提高循环流量只会让举升、风冷与给水泵耗不断攀升，反而拖低上网净电。真实机组平均净电较简化卡诺估算低了 <span class='t-event'>51.1%</span>，令 <span class='t-event'>37.5%</span> 的候选方案由盈转亏。唯有同步扩大滑压透平通流容量与换热上限（如 <span class='t-safe'>8 → 12 MWth</span>），才能消除这一反转。">
+        Coupling multi-well brine streams to a real-fluid <span class="t-num">CoolProp R245fa</span> organic Rankine cycle across <span class="t-num">47,740 schedule-years</span> exposes a striking reversal. In <span class="t-event">58.1% (18 of 31)</span> of blind reservoirs, pushing circulation higher actually cuts net grid electricity once wellhead heat saturates the 8 MWth plant ceiling while lift, air-cooling, and feed pumping keep rising. Mean net output falls <span class="t-event">51.1%</span> below simplified Carnot estimates, turning <span class="t-event">37.5%</span> of candidate plans negative in NPV. Expanding sliding-pressure turbine flow area together with plant heat capacity (e.g., <span class="t-safe">8 → 12 MWth</span>) resolves this reversal.
       </p>
 
+      <div class="figure-box">
+        <img src="assets/discovery_flow.svg" alt="Mass conservation and net-power reversal" />
+        <div class="figure-caption"
+             data-en="Cross-system physical reality across 28–31 blind formations: mass closure restores value ranking, while turbine choking triggers high-flow net-power reversal."
+             data-zh="28–31 座盲测储层揭示的跨系统反差规律：质量守恒重建价值排序，透平饱和与寄生泵耗触发高流量净电反转。">
+          Cross-system physical reality across 28–31 blind formations: mass closure restores value ranking, while turbine choking triggers high-flow net-power reversal.
+        </div>
+      </div>
+
+      <!-- Interactive Lab 2: ORC Explorer & Live CoolProp Co-Design Simulator -->
       <div class="sandbox">
         <div class="sandbox-top">
           <div class="tab-row">
@@ -449,10 +671,10 @@
           <div class="ctrl">
             <label><span data-en="Quick Presets" data-zh="典型储层快捷切换">Quick Presets</span></label>
             <div class="tab-row">
-              <button class="tab-btn orc-quick" data-case="0419" type="button">0419 (Reversal)</button>
-              <button class="tab-btn orc-quick" data-case="0062" type="button">0062 (Deep 2+2)</button>
-              <button class="tab-btn orc-quick" data-case="0455" type="button">0455 (High-k)</button>
-              <button class="tab-btn orc-quick" data-case="0539" type="button">0539 (5-Spot)</button>
+              <button class="tab-btn orc-quick" data-case="0419" type="button" data-en="0419 (Reversal)" data-zh="0419（净电反转）">0419 (Reversal)</button>
+              <button class="tab-btn orc-quick" data-case="0062" type="button" data-en="0062 (Deep 2+2)" data-zh="0062（深层 2+2）">0062 (Deep 2+2)</button>
+              <button class="tab-btn orc-quick" data-case="0455" type="button" data-en="0455 (High-k)" data-zh="0455（高渗五点）">0455 (High-k)</button>
+              <button class="tab-btn orc-quick" data-case="0539" type="button" data-en="0539 (5-Spot)" data-zh="0539（常规五点）">0539 (5-Spot)</button>
             </div>
           </div>
         </div>
@@ -474,6 +696,12 @@
             <label><span data-en="Nominal Mass Flow (kg/s)" data-zh="基准循环流量 (kg/s)">Nominal Mass Flow (kg/s)</span><span id="valFlow">24</span></label>
             <input type="range" id="slFlow" min="14" max="40" step="1" value="24" />
           </div>
+          <div class="ctrl" style="grid-column: 1 / -1;">
+            <div class="tab-row">
+              <button class="tab-btn" id="orcPreset8" type="button" data-en="Baseline 8 MWth Plant (Reversal)" data-zh="基准 8 MWth 机组（发生反转）">Baseline 8 MWth Plant (Reversal)</button>
+              <button class="tab-btn" id="orcPreset12" type="button" data-en="Co-Designed 12 MWth Turbine + Heat Cap (Reversal Resolved)" data-zh="协同扩容 12 MWth 透平与换热上限（消除反转）">Co-Designed 12 MWth Turbine + Heat Cap (Reversal Resolved)</button>
+            </div>
+          </div>
         </div>
 
         <div class="chart-wrap">
@@ -484,16 +712,69 @@
       </div>
     </section>
 
-    <!-- Q3: Interactive Dual-Perspective Strategy Ladder & Utah FORGE Safety Lab -->
+    <!-- Q3: Interactive Safety-Envelope & K-Budget Plan Verifier -->
     <section class="qa-section" id="q3">
-      <div class="qa-kicker" data-en="Pillar 4 · Transferable Physics-Verified Intelligent Planning" data-zh="贡献四 · 可迁移的物理协同智能规划范式">Pillar 4 · Transferable Physics-Verified Intelligent Planning</div>
-      <h2 data-en="How do 3–7 key physical simulations double benchmark value over preset scheduling?"
-          data-zh="仅投入 3–7 次关键物理仿真，如何实现单库发电价值翻倍与跨场地稳健迁移？">
-        How do 3–7 key physical simulations double benchmark value over preset scheduling?
+      <div class="qa-kicker" data-en="Q3 · Interactive Safety-Envelope &amp; Targeted Verification Lab" data-zh="三问 · 安全包络与靶向物理核验交互实验室">Q3 · Interactive Safety-Envelope &amp; Targeted Verification Lab</div>
+      <h2 data-en="How do 3–7 targeted physical simulations recover missed reservoirs and block thermal violations?"
+          data-zh="仅投入 3–7 次靶向物理仿真，如何挽回误弃储层并拦截热突破风险？">
+        How do 3–7 targeted physical simulations recover missed reservoirs and block thermal violations?
       </h2>
-      <p data-en="Expanding zero-simulation surrogate search sixfold (480 evaluations) yields negligible value on non-fallback formations (<span class='t-event'>&lt; USD 400</span>). By contrast, uniting validation-calibrated quantile safety envelopes with uncertainty-guided verification of <span class='t-safe'>3–7 key open-DARTS plans</span> (4.2%–9.4% of full-grid compute) keeps every selected plan within physical operating limits, adds roughly <span class='t-safe'>USD 300 thousand per reservoir</span> over preset scheduling, doubles fixed-pattern dispatch value (<span class='t-safe'>2.05×</span>), lifts symmetric pre-investment mean value by <span class='t-safe'>52%</span>, and raises median reservoir value to <span class='t-safe'>2.32×</span> across both regimes—while flagging severe domain shift on the <span class='t-num'>Utah FORGE</span> granite corridor."
-         data-zh="将零仿真纯代理动态寻优扩大六倍（480 次评估）对非回退储层净现值几乎无增益（变动 <span class='t-event'>不足 400 美元</span>）。相比之下，融合验证集分位安全包络与不确定度引导的 <span class='t-safe'>3–7 次关键物理仿真</span>（仅占全网格耗时的 4.2%–9.4%），可保障全部中选方案严格满足物理运行约束，较经验分段预设调控实现单库平均增值约 <span class='t-safe'>30 万美元</span>，使既定井网运行价值翻倍（<span class='t-safe'>2.05 倍</span>）、对称投前优选均值提升 <span class='t-safe'>52%</span>、两视角中位价值一致跃升至 <span class='t-safe'>2.32 倍</span>，并在 <span class='t-num'>Utah FORGE</span> 花岗岩算例上实现强域偏移零样本预警与全物理扫描止损。">
-        Expanding zero-simulation surrogate search sixfold (480 evaluations) yields negligible value on non-fallback formations (<span class="t-event">&lt; USD 400</span>). By contrast, uniting validation-calibrated quantile safety envelopes with uncertainty-guided verification of <span class="t-safe">3–7 key open-DARTS plans</span> (4.2%–9.4% of full-grid compute) keeps every selected plan within physical operating limits, adds roughly <span class="t-safe">USD 300 thousand per reservoir</span> over preset scheduling, doubles fixed-pattern dispatch value (<span class="t-safe">2.05×</span>), lifts symmetric pre-investment mean value by <span class="t-safe">52%</span>, and raises median reservoir value to <span class="t-safe">2.32×</span> across both regimes—while flagging severe domain shift on the <span class="t-num">Utah FORGE</span> granite corridor.
+      <p data-en="A quantile safety envelope calibrated on 123 validation reservoirs guards blind deployments against thermal breakthrough. Yet surrogate-only planning (<span class='t-num'>K = 0</span>) still faces two pitfalls: it can over-cautiously reject profitable reservoirs (such as <span class='t-event'>Case 0419</span>) or let rare thermal excursions slip through (such as <span class='t-event'>Plan 76 in Case 0839</span>). Alternating just <span class='t-safe'>3–7 targeted open-DARTS simulations</span> across the most uncertain admitted and rejected candidates resolves both failures, ensuring every selected plan across all 28 prospective reservoirs stays within physical operating limits while recovering over <span class='t-safe'>USD 1.20M</span> in Case 0419."
+         data-zh="基于 123 座验证储层标定的分位安全包络能有效防范盲测热突破，但零物理核验的纯代理规划（<span class='t-num'>K = 0</span>）仍面临双重隐患：既可能过度保守而误弃高产储层（如 <span class='t-event'>Case 0419</span>），也可能漏掉个别越限方案（如 <span class='t-event'>Case 0839 的 76 号方案</span>）。在初筛通过集与拒选集之间交替投入 <span class='t-safe'>3–7 次靶向 open-DARTS 仿真</span>，即可同步破解两类失误：在 Case 0419 中仅 3 次仿真便挽回逾 <span class='t-safe'>120 万美元</span>净现值，并使 28 座前瞻盲测储层全部中选方案严格落在物理运行约束之内。">
+        A quantile safety envelope calibrated on 123 validation reservoirs guards blind deployments against thermal breakthrough. Yet surrogate-only planning (<span class="t-num">K = 0</span>) still faces two pitfalls: it can over-cautiously reject profitable reservoirs (such as <span class="t-event">Case 0419</span>) or let rare thermal excursions slip through (such as <span class="t-event">Plan 76 in Case 0839</span>). Alternating just <span class="t-safe">3–7 targeted open-DARTS simulations</span> across the most uncertain admitted and rejected candidates resolves both failures, ensuring every selected plan across all 28 prospective reservoirs stays within physical operating limits while recovering over <span class="t-safe">USD 1.20M</span> in Case 0419.
+      </p>
+
+      <div class="sandbox">
+        <div class="sandbox-top">
+          <div class="sandbox-title" data-en="Lab 3 · Live Eqs. (9)–(10) Safety-Envelope &amp; K-Budget Plan Verifier" data-zh="实验室 3 · 式 (9)–(10) 安全包络与 K 预算规划核验器">Lab 3 · Live Eqs. (9)–(10) Safety-Envelope &amp; K-Budget Plan Verifier</div>
+          <span class="mode-badge" id="pvBackendBadge">Exact 7,161-Row Precomputed Archive</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="ctrl">
+            <label><span data-en="Target Blind Reservoir" data-zh="目标盲测储层">Target Blind Reservoir</span><span id="pvPatternTag">4+1</span></label>
+            <select id="pvCaseSelect"></select>
+          </div>
+          <div class="ctrl">
+            <label><span data-en="Safety Envelope Calibration" data-zh="安全包络标定方式">Safety Envelope Calibration</span><span id="pvMarginTag">ΔT 2.75 °C · ΔP 0.25 MPa</span></label>
+            <div class="tab-row">
+              <button class="tab-btn pv-env active" data-env="joint95" type="button" data-en="Joint 95%" data-zh="联合 95% 分位">Joint 95%</button>
+              <button class="tab-btn pv-env" data-env="joint90" type="button" data-en="Joint 90%" data-zh="联合 90% 分位">Joint 90%</button>
+              <button class="tab-btn pv-env" data-env="empirical" type="button" data-en="Empirical" data-zh="经验裕度">Empirical</button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <label><span data-en="Targeted Physical Budget (K sims)" data-zh="关键物理仿真预算 (K 次)">Targeted Physical Budget (K sims)</span><span id="pvKTag">K = 3 (3.9%)</span></label>
+            <div class="tab-row" id="pvKButtons">
+              <button class="tab-btn pv-k" data-k="0" type="button" data-en="K = 0 (Surrogate Only)" data-zh="K = 0（纯代理）">K = 0 (Surrogate Only)</button>
+              <button class="tab-btn pv-k active" data-k="3" type="button">K = 3</button>
+              <button class="tab-btn pv-k" data-k="7" type="button">K = 7</button>
+            </div>
+            <div id="pvKSliderWrap" style="display:none;margin-top:8px;">
+              <input type="range" id="pvKSlider" min="0" max="20" step="1" value="3" />
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="pvSvg" viewBox="0 0 880 155" style="width:100%;height:auto;display:block;" aria-label="Plan verification value and compliance summary"></svg>
+        </div>
+
+        <div class="metrics-strip" id="pvMetrics"></div>
+        <div class="status-banner" id="pvNarrative"></div>
+      </div>
+    </section>
+
+    <!-- Q4: Dual-Perspective Strategy Ladder & Utah FORGE Safety Lab -->
+    <section class="qa-section" id="q4">
+      <div class="qa-kicker" data-en="Q4 · Dual-Perspective Value Ladder &amp; Utah FORGE Transfer" data-zh="四问 · 双视角价值阶梯与 Utah FORGE 跨场地迁移">Q4 · Dual-Perspective Value Ladder &amp; Utah FORGE Transfer</div>
+      <h2 data-en="Why does minimal physical verification outperform sixfold larger surrogate-only search?"
+          data-zh="为何极少量关键物理仿真，回报远超六倍规模的纯代理寻优？">
+        Why does minimal physical verification outperform sixfold larger surrogate-only search?
+      </h2>
+      <p data-en="Expanding zero-simulation surrogate search sixfold (480 evaluations) moves returns on non-fallback formations by less than <span class='t-event'>USD 400</span>. By contrast, verifying just <span class='t-safe'>3–7 key open-DARTS candidates</span> (4.2%–9.4% of full-grid compute) adds roughly <span class='t-safe'>~$300k per reservoir</span> over preset multi-stage scheduling, doubles fixed-pattern dispatch value (<span class='t-safe'>2.05×</span>), raises symmetric pre-investment mean value to <span class='t-safe'>1.52×</span>, and lifts median value to <span class='t-safe'>2.32×</span> across both perspectives. When tested on the deep <span class='t-num'>Utah FORGE</span> granite corridor, the same safety envelope flags severe geological domain shift upfront so engineers run a full-physics check before committing capital."
+         data-zh="将零仿真纯代理寻优扩大六倍至 480 次评估，对非回退储层的净现值增益不足 <span class='t-event'>400 美元</span>。相比之下，围绕关键候选投入 <span class='t-safe'>3–7 次 open-DARTS 仿真</span>（仅占全网格耗时的 4.2%–9.4%），即可较经验分段预设调控实现单库平均增值约 <span class='t-safe'>30 万美元</span>，使既定井网运行价值翻倍（<span class='t-safe'>2.05 倍</span>）、对称投前优选均值升至 <span class='t-safe'>1.52 倍</span>、双视角中位收益一致跃升至 <span class='t-safe'>2.32 倍</span>。迁移至 <span class='t-num'>Utah FORGE</span> 深层花岗岩算例时，同一安全机制会主动预警剧烈地质域偏移，提示工程师在投前改走全物理扫描及时止损。">
+        Expanding zero-simulation surrogate search sixfold (480 evaluations) moves returns on non-fallback formations by less than <span class="t-event">USD 400</span>. By contrast, verifying just <span class="t-safe">3–7 key open-DARTS candidates</span> (4.2%–9.4% of full-grid compute) adds roughly <span class="t-safe">~$300k per reservoir</span> over preset multi-stage scheduling, doubles fixed-pattern dispatch value (<span class="t-safe">2.05×</span>), raises symmetric pre-investment mean value to <span class="t-safe">1.52×</span>, and lifts median value to <span class="t-safe">2.32×</span> across both perspectives. When tested on the deep <span class="t-num">Utah FORGE</span> granite corridor, the same safety envelope flags severe geological domain shift upfront so engineers run a full-physics check before committing capital.
       </p>
 
       <div class="sandbox">
@@ -518,36 +799,78 @@
       </div>
     </section>
 
-    <!-- Q4: Reproducibility & Citation -->
-    <section class="qa-section" id="q4">
-      <div class="qa-kicker" data-en="Open Science · Code Availability &amp; Citation" data-zh="开放科学 · 代码可用性与一键核验">Open Science · Code Availability &amp; Citation</div>
-      <h2 data-en="Reproduce all 28 Source Data files and 7,161 Eq. (9)–(10) rows in under 5 seconds"
-          data-zh="普通 CPU 五秒内独立重算全部 28 份源数据与 7,161 行规划推演">
-        Reproduce all 28 Source Data files and 7,161 Eq. (9)–(10) rows in under 5 seconds
+    <!-- Q5: Publication Figure Gallery (Click-to-Zoom Lightbox) -->
+    <section class="qa-section" id="q5">
+      <div class="qa-kicker" data-en="Q5 · Publication Figure Gallery" data-zh="五问 · 论文核心图件画廊（点击放大检阅）">Q5 · Publication Figure Gallery</div>
+      <h2 data-en="Inspect all main figures and the editable GeoPCE architecture diagram"
+          data-zh="逐幅检阅论文正文图件与可编辑系统总架构图">
+        Inspect all main figures and the editable GeoPCE architecture diagram
       </h2>
-      <p data-en="All 28 SHA-256 checksummed Source Data tables, standalone CoolProp ORC modules, clean-environment verification scripts, and three trained GeoPCE checkpoints are openly archived on GitHub and Hugging Face."
-         data-zh="全部 28 份经 SHA-256 校验的源数据、独立 CoolProp ORC 模块、洁净环境核验脚本及三组已训练 GeoPCE 权重均已公开托管于 GitHub 与 Hugging Face。">
-        All 28 SHA-256 checksummed Source Data tables, standalone CoolProp ORC modules, clean-environment verification scripts, and three trained GeoPCE checkpoints are openly archived on GitHub and Hugging Face.
+      <p data-en="Click any panel below to inspect high-resolution figures from the <em>Communications Engineering</em> manuscript. The complete editable vector/PowerPoint architecture diagram is also archived in the repository."
+         data-zh="点击下方任意图卡即可全屏放大检阅 <em>Communications Engineering</em> 正文与补充架构图；完整可编辑 PowerPoint 总架构源文件同步托管于 GitHub 仓库。">
+        Click any panel below to inspect high-resolution figures from the <em>Communications Engineering</em> manuscript. The complete editable vector/PowerPoint architecture diagram is also archived in the repository.
       </p>
-<pre><code>git clone https://github.com/YonganZhang/GeoPCE.git &amp;&amp; cd GeoPCE
-python3 scripts/ce/verify_ce_source_data.py --data-dir ce_source_data
-python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) sandbox</code></pre>
+      <div class="fig-grid" id="figGallery"></div>
+    </section>
 
-<pre><code>@article{zhang2026geopce,
+    <!-- Q6: Reproducibility, Clean Verifier, Local L4 Server & Citation -->
+    <section class="qa-section" id="q6">
+      <div class="qa-kicker" data-en="Q6 · Open Science, Reproducibility &amp; Citation" data-zh="六问 · 开放科学、一键复现与引用信息">Q6 · Open Science, Reproducibility &amp; Citation</div>
+      <h2 data-en="Verify all 28 Source Data files, 7,161 planning rows, and live 42.86M weights locally"
+          data-zh="五秒独立核验全部 28 份源数据与 7,161 行推演，一键启动本地实算后端">
+        Verify all 28 Source Data files, 7,161 planning rows, and live 42.86M weights locally
+      </h2>
+      <p data-en="Every published table, bootstrap confidence interval, 31-reservoir ORC sweep, and 7,161-row Eq. (9)–(10) planning trace is archived with SHA-256 checksums across GitHub and Hugging Face. Static GitHub Pages serves this verified offline bundle with zero external API errors; launching <code>scripts/ce/demo_server.py</code> locally connects this exact portal to live <code>CoolProp 8.1.0</code> thermodynamics and the trained <code>42.86M</code> <code>geopce_v31_seed7</code> EMA neural operator."
+         data-zh="论文全部 28 份源数据表、表 1 双视角自助法置信区间、31 座储层 ORC 扫描与 7,161 行式 (9)–(10) 推演均附完整 SHA-256 校验并公开托管于 GitHub 与 Hugging Face。静态 GitHub Pages 官网直接读取经校验的离线数据包，零报错秒开；在本地启动 <code>scripts/ce/demo_server.py</code> 后，同一网页将自动切换至本地真实 <code>CoolProp 8.1.0</code> 热力学求解与 <code>4,286 万</code>参数 <code>geopce_v31_seed7</code> EMA 神经算子实时前向推演。">
+        Every published table, bootstrap confidence interval, 31-reservoir ORC sweep, and 7,161-row Eq. (9)–(10) planning trace is archived with SHA-256 checksums across GitHub and Hugging Face. Static GitHub Pages serves this verified offline bundle with zero external API errors; launching <code>scripts/ce/demo_server.py</code> locally connects this exact portal to live <code>CoolProp 8.1.0</code> thermodynamics and the trained <code>42.86M</code> <code>geopce_v31_seed7</code> EMA neural operator.
+      </p>
+
+      <div class="code-card">
+        <button class="copy-btn" data-copy="cmdCode" type="button" data-en="Copy" data-zh="复制">Copy</button>
+<pre id="cmdCode"><code># 1. Clone repository &amp; verify all 28 SHA-256 Source Data files + 7,161 Eq.(9)-(10) rows (&lt; 5 s, CPU)
+git clone https://github.com/YonganZhang/GeoPCE.git &amp;&amp; cd GeoPCE
+python3 scripts/ce/verify_ce_source_data.py --data-dir ce_source_data
+
+# 2. Run the self-contained Code Ocean reproducibility capsule (23/23 tests + offline smoke)
+bash code_ocean_capsule/code/run
+
+# 3. Launch the local live L4 portal (real CoolProp 8.1.0 R245fa + 42.86M seed-7 EMA weights)
+python3 scripts/ce/demo_server.py</code></pre>
+      </div>
+
+      <div class="code-card">
+        <button class="copy-btn" data-copy="bibCode" type="button" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+<pre id="bibCode"><code>@article{zhang2026geopce,
   title   = {Lifecycle power planning for multi-well geothermal systems with a physics-guided agent},
   author  = {Zhang, Yongan and Zhang, Junwei and Li, Yizheng and Gong, An and Chen, Yuntian and Chen, Zhangxing},
   journal = {Communications Engineering},
   year    = {2026},
   url     = {https://github.com/YonganZhang/GeoPCE}
 }</code></pre>
+      </div>
     </section>
   </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="figLightbox" role="dialog" aria-modal="true" aria-label="Publication figure preview">
+    <div class="lb-panel">
+      <div class="lb-head">
+        <h3 id="lbTitle"></h3>
+        <button class="lb-close" id="lbClose" type="button" data-en="Close ✕" data-zh="关闭 ✕">Close ✕</button>
+      </div>
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-foot">
+        <span id="lbDesc"></span>
+        <div id="lbLinks"></div>
+      </div>
+    </div>
+  </div>
 
   <footer>
     GeoPCE · Yongan Zhang, Junwei Zhang*, Yizheng Li, An Gong, Yuntian Chen*, Zhangxing Chen* ·
     <a href="https://github.com/YonganZhang/GeoPCE" target="_blank" rel="noopener">GitHub</a> ·
     <a href="https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark" target="_blank" rel="noopener">Hugging Face</a> ·
-    <a href="https://yonganzhang.github.io/" target="_blank" rel="noopener">Homepage</a>
+    <a href="https://yonganzhang.github.io/" target="_blank" rel="noopener" data-en="Author Homepage" data-zh="作者主页">Author Homepage</a>
   </footer>
 
   <script>
@@ -555,29 +878,71 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
     let LANG = 'en';
     let DATA = null;
     let LIVE_API = false;
+    let HEALTH = null;
     let orcMode = 'blind';
     let stratView = 'dispatch';
+    let pvEnv = 'joint95';
+    let pvK = 3;
 
     const $ = (id) => document.getElementById(id);
 
-    function applyLang() {
-      document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
-      document.documentElement.dataset.lang = LANG;
-      $('langToggle').textContent = LANG === 'en' ? '中文' : 'EN';
-      document.querySelectorAll('[data-en]').forEach((el) => {
-        const val = LANG === 'en' ? el.dataset.en : el.dataset.zh;
-        if (val) el.innerHTML = val;
-      });
-      if (DATA) {
-        renderOrc();
-        renderStrat();
+    const FIGURES = [
+      {
+        src: 'assets/supp_fig1_architecture.png',
+        pptx: 'https://github.com/YonganZhang/GeoPCE/raw/main/figures/Supplementary_Fig_1_architecture.pptx',
+        tag_en: 'Supplementary Fig. 1 · Architecture',
+        tag_zh: '补充图 1 · 系统总架构',
+        title_en: 'Cross-System GeoPCE Agent Architecture',
+        title_zh: 'GeoPCE 跨系统物理引导智能体总架构',
+        desc_en: 'Directed thermo-hydraulic neural operator, pore-volume mass conservation, real-fluid R245fa ORC valuation, and targeted open-DARTS verification.',
+        desc_zh: '完整呈现定向水热耦合神经算子、全储层孔隙体积质量守恒、真实工质 R245fa 热电估值与靶向物理核验闭环。'
+      },
+      {
+        src: 'assets/fig1_field.png',
+        tag_en: 'Fig. 1 · 3D Field Fidelity',
+        tag_zh: '正文图 1 · 三维场保真度',
+        title_en: 'Twenty-Year 3D Pressure & Temperature Reconstruction',
+        title_zh: '二十年三维非均质储层温压场重构对比',
+        desc_en: 'Blind multi-well spatial fidelity comparing open-DARTS ground truth against GeoPCE across steep cold-front gradients.',
+        desc_zh: '对比 open-DARTS 真值与 GeoPCE 在剧烈冷锋梯度下的二十年三维温压场盲测空间重构精度。'
+      },
+      {
+        src: 'assets/fig2_benchmark.png',
+        tag_en: 'Fig. 2 · 115-Reservoir Benchmark',
+        tag_zh: '正文图 2 · 115 座储层基准',
+        title_en: 'Cross-Architecture Accuracy, Mass Closure & Speedup',
+        title_zh: '跨架构精度、质量守恒与推理加速基准对比',
+        desc_en: '1.50% temperature and 0.40% pressure mean error across 115 held-out reservoirs at 321× ensemble / 963× single-model acceleration.',
+        desc_zh: '115 座盲测储层上实现 1.50% 温度与 0.40% 压力平均误差及 321–963 倍推演加速。'
+      },
+      {
+        src: 'assets/fig3_control.png',
+        tag_en: 'Fig. 3 · Cold-Front Control',
+        tag_zh: '正文图 3 · 多井冷锋调控',
+        title_en: 'Multi-Well Rate Allocation & Thermal Breakthrough Delay',
+        title_zh: '多井注采配比优化与热突破延缓机制',
+        desc_en: 'Balancing directional cold-water sweep across heterogeneous permeability streaks protects producer wellhead enthalpy over two decades.',
+        desc_zh: '沿非均质高渗条带均衡冷水扫掠路径，在二十年周期内保护生产井口产出热焓并推迟热突破。'
+      },
+      {
+        src: 'assets/fig4_distributions.png',
+        tag_en: 'Fig. 4 · Net-Power Reversal',
+        tag_zh: '正文图 4 · 净电反转分异',
+        title_en: 'Heat Extraction Growth vs. Real-Fluid R245fa Power Saturation',
+        title_zh: '采热持续增长与真实工质 R245fa 净电饱和反转',
+        desc_en: 'Once produced heat saturates the 8 MWth plant ceiling while parasitic pumping climbs, 58.1% of blind formations lose net electricity.',
+        desc_zh: '井口采热触顶 8 MWth 吸热上限后，寄生泵耗持续抬升令 58.1% 盲测储层出现高流量净电反转。'
+      },
+      {
+        src: 'assets/fig5_pareto.png',
+        tag_en: 'Fig. 5 · Planning & Transfer',
+        tag_zh: '正文图 5 · 价值权衡与迁移',
+        title_en: 'Heating vs. Electricity Divergence & Strategy Value Frontier',
+        title_zh: '供热与发电目标帕累托分异及策略价值前沿',
+        desc_en: 'Targeted verification of 3–7 key plans doubles fixed-pattern dispatch value (2.05×) while keeping every selected plan within physical operating limits.',
+        desc_zh: '仅投入 3–7 次关键物理仿真即可使既定井网发电价值翻倍（2.05 倍），并保障全部中选方案满足物理运行约束。'
       }
-    }
-
-    $('langToggle').addEventListener('click', () => {
-      LANG = LANG === 'en' ? 'zh' : 'en';
-      applyLang();
-    });
+    ];
 
     function svgEl(tag, attrs, text) {
       const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -586,13 +951,141 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
       return n;
     }
 
+    function updateBackendBadges() {
+      const opBadge = $('opBackendBadge');
+      const orcBadge = $('backendBadge');
+      const pvBadge = $('pvBackendBadge');
+      if (LIVE_API && HEALTH) {
+        const dev = HEALTH.operator && HEALTH.operator.device ? HEALTH.operator.device : 'local';
+        opBadge.textContent = LANG === 'en' ? `Local L4 Live PyTorch (${dev})` : `本地 L4 实时 PyTorch 推理（${dev}）`;
+        opBadge.classList.add('live');
+        orcBadge.textContent = LANG === 'en' ? `Live CoolProp ${HEALTH.coolprop_version} Server` : `本地实时 CoolProp ${HEALTH.coolprop_version} 后端`;
+        orcBadge.classList.add('live');
+        pvBadge.textContent = LANG === 'en' ? `Live Local Eq. (9)–(10) Engine (7,161 rows)` : `本地实时式 (9)–(10) 引擎（7,161 行）`;
+        pvBadge.classList.add('live');
+        $('opRunBtn').textContent = LANG === 'en' ? 'Run Live 42.86M Forward Pass' : '实时运行 4,286 万参数前向推理';
+        $('opPressSlider').disabled = false;
+        $('pvKSliderWrap').style.display = 'block';
+      } else {
+        opBadge.textContent = LANG === 'en' ? 'Verified RTX 5080 Seed-7 Archive (Static Pages)' : '经核验 RTX 5080 Seed-7 实测归档（静态官网）';
+        opBadge.classList.remove('live');
+        orcBadge.textContent = LANG === 'en' ? 'Verified Offline Dataset (Static Pages)' : '经校验离线源数据（静态官网）';
+        orcBadge.classList.remove('live');
+        pvBadge.textContent = LANG === 'en' ? 'Exact Eq. (9)–(10) Precomputed Archive' : '精确式 (9)–(10) 预计算实测归档';
+        pvBadge.classList.remove('live');
+        $('opRunBtn').textContent = LANG === 'en' ? 'Inspect Verified Snapshot' : '刷新实测归档快照';
+        $('opPressSlider').value = '0.00';
+        $('opPressVal').textContent = '0.00 MPa';
+        $('opPressSlider').disabled = true;
+        $('pvKSliderWrap').style.display = 'none';
+      }
+    }
+
+    function renderMassConservationTable() {
+      if (!DATA) return;
+      const labelMap = {
+        'base-0': ['Decoupled Base PCNO', '解耦基线 Base PCNO', false],
+        'base-1': ['Decoupled Base PCNO', '解耦基线 Base PCNO', true],
+        'geopce_v31-0': ['GeoPCE coupled operator', 'GeoPCE 定向耦合算子', false],
+        'geopce_v31-1': ['GeoPCE coupled operator', 'GeoPCE 定向耦合算子', true],
+      };
+      const hdr = LANG === 'en'
+        ? '<tr><th>Surrogate Variant</th><th>Mass Closure</th><th>Min-Annual Flow MAE (kg/s)</th><th>Mean Rank ρ</th><th>Selection Loss (kUSD)</th><th>False Rejections (of 28)</th></tr>'
+        : '<tr><th>代理架构</th><th>孔隙质量守恒</th><th>最小年流量误差 (kg/s)</th><th>平均排序 ρ</th><th>错选损失 (万美元)</th><th>误弃储层 (共 28 座)</th></tr>';
+      const rows = DATA.mass_conservation.map((r) => {
+        const info = labelMap[r.variant] || [r.variant, r.variant, false];
+        const isBest = r.variant === 'geopce_v31-1';
+        const closureText = info[2] ? (LANG === 'en' ? 'Enabled' : '开启') : (LANG === 'en' ? 'Disabled' : '关闭');
+        const lossStr = LANG === 'en' ? `$${r.regret_kUSD.toFixed(1)}k` : `${(r.regret_kUSD / 10).toFixed(2)}`;
+        return `<tr class="${isBest ? 'hl' : ''}"><td>${LANG === 'en' ? info[0] : info[1]}</td><td>${closureText}</td><td>${r.min_flow_MAE.toFixed(2)}</td><td>${r.rho_mean.toFixed(3)}</td><td>${lossStr}</td><td>${r.false_infeasible_28}</td></tr>`;
+      }).join('');
+      $('mcTableWrap').innerHTML = `<table class="data-tbl"><thead>${hdr}</thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function renderOperatorMetrics(rec, sourceMode) {
+      const prodFlows = (rec.mean_flow_by_producer || []).map((v, i) => `P${i + 1}: ${v.toFixed(2)}`).join(' · ');
+      const residual = rec.max_mass_residual_kg_s !== undefined ? rec.max_mass_residual_kg_s.toExponential(2) : '—';
+      const hashShort = (rec.year20_field_sha256 || '').slice(0, 12);
+      const timing = rec.elapsed_ms
+        ? `${rec.elapsed_ms.toFixed(1)} ms`
+        : (LANG === 'en' ? `${rec.warm_gpu_ms} ms (RTX 5080 ref)` : `${rec.warm_gpu_ms} ms（RTX 5080 实测参考）`);
+      $('opPatternTag').textContent = rec.pattern === '2+2'
+        ? (LANG === 'en' ? '2+2 Multi-Producer' : '2+2 多生产井网')
+        : (LANG === 'en' ? '4+1 Five-Spot' : '4+1 五点井网');
+      $('opMetrics').innerHTML = `
+        <div class="m-chip">
+          <div class="ml">${LANG === 'en' ? 'Injected → Conserved Produced' : '注入流量 → 守恒产出流量'}</div>
+          <div class="mv" style="color:var(--t-safe)">${rec.q_inj_kgs.toFixed(2)} → ${rec.q_prod_conserved_kgs.toFixed(2)} kg/s</div>
+          <div class="ms">${prodFlows} kg/s</div>
+        </div>
+        <div class="m-chip">
+          <div class="ml">${LANG === 'en' ? 'Pore Storage Accumulation' : '全储层孔隙密度蓄积'}</div>
+          <div class="mv" style="color:var(--t-num)">+${rec.pore_storage_accumulation_kgs.toFixed(3)} kg/s</div>
+          <div class="ms">${LANG === 'en' ? 'Mean Δρ' : '平均密度变化'}: ${rec.mean_rho_shift_kg_m3.toFixed(2)} kg/m³</div>
+        </div>
+        <div class="m-chip">
+          <div class="ml">${LANG === 'en' ? 'Max Annual Mass Residual' : '最大年度守恒残差'}</div>
+          <div class="mv" style="color:var(--t-safe)">${residual} kg/s</div>
+          <div class="ms">${LANG === 'en' ? '4D Field' : '四维输出'}: [${(rec.field_shape || [1,80,80,5,21,2]).join('×')}]</div>
+        </div>
+        <div class="m-chip">
+          <div class="ml">${LANG === 'en' ? 'Yr-20 Mean T / P &amp; Field Hash' : '第 20 年均值温压与场哈希'}</div>
+          <div class="mv" style="color:var(--t-num)">${rec.year20_mean_temperature_C.toFixed(2)} °C · ${rec.year20_mean_pressure_MPa.toFixed(2)} MPa</div>
+          <div class="ms">SHA-256: ${hashShort}… · ${timing}</div>
+        </div>
+      `;
+      const banner = $('opStatusBanner');
+      if (sourceMode === 'live') {
+        banner.className = 'status-banner safe';
+        banner.innerHTML = LANG === 'en'
+          ? `<strong>Live 42.86M PyTorch Forward Pass Complete</strong> — Executed real <code>geopce_v31_seed7</code> EMA weights (step 2904) on blind Case ${String(rec.case_id).padStart(4, '0')} (${rec.pattern}) at ${rec.injection_multiplier.toFixed(2)}× injection (${rec.pressure_perturbation_MPa >= 0 ? '+' : ''}${rec.pressure_perturbation_MPa.toFixed(2)} MPa offset).`
+          : `<strong>本地 4,286 万参数 PyTorch 实时前向推理完成</strong> — 已对盲测算例 Case ${String(rec.case_id).padStart(4, '0')}（${rec.pattern} 井网）在 ${rec.injection_multiplier.toFixed(2)}× 注水倍率（压差微调 ${rec.pressure_perturbation_MPa >= 0 ? '+' : ''}${rec.pressure_perturbation_MPa.toFixed(2)} MPa）下完成真实 <code>geopce_v31_seed7</code> EMA 权重推演与孔隙质量闭合。`;
+      } else {
+        banner.className = 'status-banner safe';
+        banner.innerHTML = LANG === 'en'
+          ? `<strong>Verified RTX 5080 Real-Weight Snapshot</strong> — Nearest archived forward pass of <code>geopce_v31_seed7</code> (42,856,021 params, EMA step 2904) for Case ${String(rec.case_id).padStart(4, '0')} (${rec.pattern}) at ${rec.injection_multiplier.toFixed(2)}×. Launch <code>python3 scripts/ce/demo_server.py</code> locally to query any continuous multiplier and pressure perturbation live.`
+          : `<strong>经核验 RTX 5080 真实权重实测归档快照</strong> — 展示 <code>geopce_v31_seed7</code>（42,856,021 参数，EMA 步数 2904）在盲测 Case ${String(rec.case_id).padStart(4, '0')}（${rec.pattern} 井网、${rec.injection_multiplier.toFixed(2)}× 倍率）下的真实前向输出。本地启动 <code>python3 scripts/ce/demo_server.py</code> 可实时推演任意连续倍率与压差微调。`;
+      }
+    }
+
+    async function renderOperatorProbe(triggerLive) {
+      if (!DATA) return;
+      const cid = parseInt($('opCaseSelect').value, 10);
+      const mult = parseFloat($('opMultSlider').value);
+      const dp = parseFloat($('opPressSlider').value);
+      $('opMultVal').textContent = `${mult.toFixed(2)}×`;
+      $('opPressVal').textContent = `${dp >= 0 ? '+' : ''}${dp.toFixed(2)} MPa`;
+
+      if (LIVE_API && triggerLive) {
+        $('opStatusBanner').className = 'status-banner';
+        $('opStatusBanner').textContent = LANG === 'en'
+          ? 'Running real 42.86M geopce_v31_seed7 PyTorch forward pass locally (first cold load takes ~6–18 s)…'
+          : '正在本地执行 4,286 万参数 geopce_v31_seed7 真实前向推演（首次冷加载约需 6–18 秒）……';
+        try {
+          const resp = await fetch('/api/operator-probe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ case_id: cid, injection_multiplier: mult, pressure_perturbation_MPa: dp }),
+          });
+          if (resp.ok) {
+            const d = await resp.json();
+            renderOperatorMetrics(d, 'live');
+            return;
+          }
+        } catch {}
+      }
+
+      const samples = DATA.operator_probe_archive.samples.filter((s) => s.case_id === cid);
+      let best = samples[0];
+      for (const s of samples) {
+        if (Math.abs(s.injection_multiplier - mult) < Math.abs(best.injection_multiplier - mult)) best = s;
+      }
+      renderOperatorMetrics(best, 'archive');
+    }
+
+    /* Lab 2: ORC Explorer */
     function computeLocalOrcProxy(rating, cap, Tprod, mNom) {
-      // Deterministic physics-grounded offline fallback matching CoolProp R245fa sliding-pressure behavior
-      const mults = [];
-      const r245 = [];
-      const carnot = [];
-      const pot = [];
-      const adm = [];
+      const mults = [], r245 = [], carnot = [], pot = [], adm = [];
       for (let i = 0; i < 13; i++) {
         const m = +(0.70 + 0.05 * i).toFixed(2);
         mults.push(m);
@@ -618,15 +1111,10 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
       const meanR = r245.reduce((a, b) => a + b, 0) / r245.length;
       const meanC = carnot.reduce((a, b) => a + b, 0) / carnot.length;
       return {
-        multipliers: mults,
-        potential_MW: pot,
-        admitted_MW: adm,
-        r245fa_net_MW: r245,
-        carnot_net_MW: carnot,
-        reverses: dropKW < -0.5,
-        peak_mult: mults[bestI],
-        reversal_drop_kW: dropKW,
-        red_pct: +((1 - meanR / Math.max(meanC, 1e-6)) * 100).toFixed(1),
+        multipliers: mults, potential_MW: pot, admitted_MW: adm,
+        r245fa_net_MW: r245, carnot_net_MW: carnot,
+        reverses: dropKW < -0.5, peak_mult: mults[bestI],
+        reversal_drop_kW: dropKW, red_pct: +((1 - meanR / Math.max(meanC, 1e-6)) * 100).toFixed(1),
       };
     }
 
@@ -641,7 +1129,6 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
       const xOf = (i) => L + (i / (series.multipliers.length - 1)) * cw;
       const yOf = (v) => T + ch - ((v - yMin) / (yMax - yMin)) * ch;
 
-      // Grid & axes
       for (let k = 0; k <= 4; k++) {
         const v = yMin + (k / 4) * (yMax - yMin);
         const y = yOf(v);
@@ -673,7 +1160,6 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
         }));
       });
 
-      // Legend & title
       svg.appendChild(svgEl('text', { x: L, y: 20, fill: '#1F2421', 'font-size': 13.5, 'font-weight': 800 }, titleText));
       svg.appendChild(svgEl('line', { x1: W - 360, y1: 16, x2: W - 332, y2: 16, stroke: '#1D4E89', 'stroke-width': 2.4, 'stroke-dasharray': '6 4' }));
       svg.appendChild(svgEl('text', { x: W - 325, y: 20, fill: '#1D4E89', 'font-size': 12, 'font-weight': 700 },
@@ -681,6 +1167,27 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
       svg.appendChild(svgEl('line', { x1: W - 185, y1: 16, x2: W - 157, y2: 16, stroke: '#A63A2B', 'stroke-width': 3.2 }));
       svg.appendChild(svgEl('text', { x: W - 150, y: 20, fill: '#A63A2B', 'font-size': 12, 'font-weight': 700 },
         LANG === 'en' ? 'Real-Fluid R245fa' : '真实工质 R245fa'));
+    }
+
+    function populateOrcDropdown() {
+      const sel = $('orcCaseSelect');
+      const prev = sel.value || '0419';
+      sel.innerHTML = '';
+      const keys = Object.keys(DATA.orc_cases).sort((a, b) => {
+        const ra = DATA.orc_cases[a].reverses ? 0 : 1;
+        const rb = DATA.orc_cases[b].reverses ? 0 : 1;
+        return ra !== rb ? ra - rb : a.localeCompare(b);
+      });
+      keys.forEach((k) => {
+        const c = DATA.orc_cases[k];
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = LANG === 'en'
+          ? `${c.case} (${c.pattern}) — ${c.reverses ? 'Reverses ' + c.reversal_drop_kW + ' kW' : 'Monotonic'}`
+          : `${c.case}（${c.pattern}）— ${c.reverses ? '反转 ' + c.reversal_drop_kW + ' kW' : '单调递增'}`;
+        sel.appendChild(opt);
+      });
+      sel.value = prev;
     }
 
     async function renderOrc() {
@@ -724,22 +1231,17 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
             if (resp.ok) {
               const d = await resp.json();
               res = {
-                multipliers: d.multipliers,
-                r245fa_net_MW: d.r245fa_net_MW,
-                carnot_net_MW: d.carnot_net_MW,
-                reverses: d.reverses,
-                peak_mult: d.peak_multiplier,
-                reversal_drop_kW: d.reversal_drop_kW,
-                red_pct: d.mean_reduction_vs_carnot_pct,
-                engine: d.engine,
+                multipliers: d.multipliers, r245fa_net_MW: d.r245fa_net_MW, carnot_net_MW: d.carnot_net_MW,
+                reverses: d.reverses, peak_mult: d.peak_multiplier, reversal_drop_kW: d.reversal_drop_kW,
+                red_pct: d.mean_reduction_vs_carnot_pct, engine: d.engine,
               };
             }
           } catch {}
         }
         if (!res) res = computeLocalOrcProxy(rating, cap, Tprod, mNom);
         const title = LANG === 'en'
-          ? `Turbine ${rating} MWth / Heat Cap ${cap} MWth · ${res.engine || 'Offline Real-Fluid Model'}`
-          : `滑压透平 ${rating} MWth / 吸热上限 ${cap} MWth · ${res.engine ? 'CoolProp 实时后端' : '离线热力学模型'}`;
+          ? `Turbine ${rating} / Cap ${cap} MWth · ${res.engine ? 'Live CoolProp' : 'Offline Approx.'}`
+          : `透平 ${rating} / 上限 ${cap} MWth · ${res.engine ? 'CoolProp 实时后端' : '浏览器离线近似'}`;
         drawOrcChart(res, title);
         const peakVal = Math.max(...res.r245fa_net_MW);
         const endVal = res.r245fa_net_MW[res.r245fa_net_MW.length - 1];
@@ -752,6 +1254,166 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
       }
     }
 
+    /* Lab 3: Safety-Envelope & K-Budget Plan Verifier */
+    function populatePvDropdown() {
+      const sel = $('pvCaseSelect');
+      const prev = sel.value || '419';
+      sel.innerHTML = '';
+      const featured = DATA.plan_verify.featured_cases;
+      const featuredIds = new Set(featured.map((c) => c.case_id));
+      featured.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = String(c.case_id);
+        opt.textContent = `${c.label} (${c.pattern}) — ${LANG === 'en' ? c.tag_en : c.tag_zh}`;
+        sel.appendChild(opt);
+      });
+      if (LIVE_API) {
+        DATA.plan_verify.all_case_ids.forEach((cid) => {
+          if (featuredIds.has(cid)) return;
+          const oc = DATA.orc_cases[String(cid).padStart(4, '0')] || {};
+          const opt = document.createElement('option');
+          opt.value = String(cid);
+          opt.textContent = `Case ${String(cid).padStart(4, '0')} (${oc.pattern || '4+1'}) — ${LANG === 'en' ? 'Live 31-case query' : '本地全库实时核验'}`;
+          sel.appendChild(opt);
+        });
+      }
+      sel.value = prev;
+    }
+
+    function drawPvChart(d) {
+      const svg = $('pvSvg');
+      svg.innerHTML = '';
+      const W = 880, H = 155, L = 215, R = 95, T = 26;
+      const cw = W - L - R;
+      const oracle = d.oracle_best_kUSD || 0;
+      const winVal = d.winner ? d.winner.true_npv_kUSD : 0;
+      const maxV = Math.max(Math.abs(oracle), Math.abs(winVal), 200) * 1.12;
+      const barW = (v) => Math.max(6, (Math.max(0, v) / maxV) * cw);
+
+      const items = [
+        {
+          label: LANG === 'en' ? `Selected Plan (K = ${d.K})` : `当前中选方案 (K = ${d.K})`,
+          val: d.winner ? winVal : null,
+          color: !d.winner ? '#A63A2B' : (d.winner.physically_safe ? '#176B5B' : '#A63A2B'),
+          note: !d.winner
+            ? (LANG === 'en' ? 'No plan admitted (false rejection)' : '无方案准入（过度保守误弃）')
+            : (LANG === 'en'
+              ? `Plan #${d.winner.candidate} · $${winVal.toFixed(1)}k (${d.winner.physically_safe ? 'Within Limits' : 'Exceeds Limit!'})`
+              : `方案 #${d.winner.candidate} · ${(winVal / 10).toFixed(1)} 万美元（${d.winner.physically_safe ? '符合约束' : '超出约束！'}）`),
+        },
+        {
+          label: LANG === 'en' ? '77-Plan Full-Physics Upper Bound' : '77 方案全物理上界基准',
+          val: oracle,
+          color: '#1D4E89',
+          note: LANG === 'en' ? `$${oracle.toFixed(1)}k (77 open-DARTS runs)` : `${(oracle / 10).toFixed(1)} 万美元（77 次全物理仿真）`,
+        },
+      ];
+
+      items.forEach((it, idx) => {
+        const y = T + idx * 58;
+        svg.appendChild(svgEl('text', { x: L - 12, y: y + 22, 'text-anchor': 'end', fill: '#1F2421', 'font-size': 13, 'font-weight': 700 }, it.label));
+        svg.appendChild(svgEl('rect', { x: L, y: y + 6, width: cw, height: 24, rx: 6, fill: '#EAE4D8' }));
+        if (it.val !== null && it.val > 0) {
+          svg.appendChild(svgEl('rect', { x: L, y: y + 6, width: barW(it.val), height: 24, rx: 6, fill: it.color }));
+        } else if (it.val === null) {
+          svg.appendChild(svgEl('rect', { x: L, y: y + 6, width: 12, height: 24, rx: 6, fill: '#A63A2B' }));
+        }
+        svg.appendChild(svgEl('text', { x: L + 10, y: y + 46, fill: it.color, 'font-size': 12.5, 'font-weight': 700 }, it.note));
+      });
+    }
+
+    async function renderPlanVerifier() {
+      if (!DATA) return;
+      const cid = parseInt($('pvCaseSelect').value || '419', 10);
+      const oc = DATA.orc_cases[String(cid).padStart(4, '0')] || {};
+      $('pvPatternTag').textContent = `${oc.pattern || '4+1'} · Case ${String(cid).padStart(4, '0')}`;
+      const m = DATA.plan_verify.margins[pvEnv];
+      $('pvMarginTag').textContent = `ΔT ${m[0].toFixed(2)} °C · ΔP ${m[1].toFixed(2)} MPa`;
+      $('pvKTag').textContent = `K = ${pvK} (${((pvK / 77) * 100).toFixed(1)}%)`;
+
+      let d = null;
+      if (LIVE_API) {
+        try {
+          const resp = await fetch('/api/plan-verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ case_id: cid, envelope: pvEnv, K: pvK }),
+          });
+          if (resp.ok) d = await resp.json();
+        } catch {}
+      }
+      if (!d) {
+        const snapK = [0, 3, 7].includes(pvK) ? pvK : 3;
+        d = DATA.plan_verify.precomputed[`${cid}_${pvEnv}_${snapK}`]
+          || DATA.plan_verify.precomputed[`419_${pvEnv}_${snapK}`];
+      }
+      if (!d) return;
+
+      drawPvChart(d);
+      const w = d.winner;
+      const ratioPct = (w && d.oracle_best_kUSD > 0) ? ((w.true_npv_kUSD / d.oracle_best_kUSD) * 100).toFixed(1) + '%' : '—';
+      const winNpvStr = w
+        ? (LANG === 'en' ? `#${w.candidate} · $${w.true_npv_kUSD.toFixed(1)}k` : `#${w.candidate} · ${(w.true_npv_kUSD / 10).toFixed(1)} 万美元`)
+        : (LANG === 'en' ? 'None Admitted' : '无方案准入');
+      const envLabelMap = {
+        joint95: LANG === 'en' ? 'Joint 95%' : '联合 95% 分位',
+        joint90: LANG === 'en' ? 'Joint 90%' : '联合 90% 分位',
+        empirical: LANG === 'en' ? 'Empirical' : '经验裕度',
+      };
+      const envLabel = envLabelMap[d.envelope] || d.envelope;
+      $('pvMetrics').innerHTML = `
+        <div class="m-chip">
+          <div class="ml">${LANG === 'en' ? 'Selected Plan &amp; True NPV' : '中选方案与真实净现值'}</div>
+          <div class="mv" style="color:${w && w.physically_safe ? 'var(--t-safe)' : 'var(--t-event)'}">${winNpvStr}</div>
+          <div class="ms">${LANG === 'en' ? 'Capture vs. 77-plan bound' : '逼近 77 方案上界'}: ${ratioPct}</div>
+        </div>
+        <div class="m-chip">
+          <div class="ml">${LANG === 'en' ? 'Winner Thermal / Pressure Check' : '中选方案温降与注压实测'}</div>
+          <div class="mv" style="color:${w && w.physically_safe ? 'var(--t-safe)' : 'var(--t-event)'}">${w ? `${w.obs_drawdown_C.toFixed(2)} °C · ${w.obs_bhp_MPa.toFixed(2)} MPa` : '—'}</div>
+          <div class="ms">${LANG === 'en' ? 'Limits: ≤10.0 °C · ≤35.0 MPa' : '安全红线：≤10.0 °C · ≤35.0 MPa'}</div>
+        </div>
+        <div class="m-chip">
+          <div class="ml">${LANG === 'en' ? 'Admitted Pool (Initial → Final)' : '准入方案池（初筛 → 终选）'}</div>
+          <div class="mv" style="color:var(--t-num)">${d.initial_admitted_count} → ${d.final_admitted_count} / 77</div>
+          <div class="ms">${LANG === 'en' ? 'Unverified unsafe remaining' : '池内残余未核验越限'}: ${d.remaining_unsafe_admitted}</div>
+        </div>
+        <div class="m-chip">
+          <div class="ml">${LANG === 'en' ? 'Unsafe Plans Intercepted' : '靶向核验拦截越限数'}</div>
+          <div class="mv" style="color:${d.intercepted_unsafe > 0 ? 'var(--t-event)' : 'var(--t-safe)'}">${d.intercepted_unsafe}</div>
+          <div class="ms">${d.published_mismatches === 0 ? (LANG === 'en' ? '7,161-row replay: 0 mismatches' : '7,161 行实时重算：0 差异') : (LANG === 'en' ? 'Exact Eqs. (9)–(10) match' : '精确复现式 (9)–(10) 规则')}</div>
+        </div>
+      `;
+
+      const interceptedSet = new Set(d.intercepted_candidates || []);
+      const pills = (d.queried_candidates || []).map((q) => {
+        const isBlocked = interceptedSet.has(q);
+        const isWin = w && w.candidate === q;
+        const cls = isBlocked ? 'cand-pill blocked' : (isWin ? 'cand-pill winner' : 'cand-pill');
+        const suffix = isBlocked ? (LANG === 'en' ? ' (blocked)' : '（拦截）') : (isWin ? (LANG === 'en' ? ' (selected)' : '（中选）') : '');
+        return `<span class="${cls}">#${q}${suffix}</span>`;
+      }).join('');
+
+      const banner = $('pvNarrative');
+      banner.className = (w && w.physically_safe) ? 'status-banner safe' : 'status-banner warn';
+      const queriedHtml = d.K > 0
+        ? `<div class="cand-pills"><strong style="font-size:12.5px;margin-right:4px;">${LANG === 'en' ? 'Queried open-DARTS plans:' : '靶向物理核验次序：'}</strong>${pills}</div>`
+        : '';
+      if (!w) {
+        banner.innerHTML = (LANG === 'en'
+          ? `<strong>Surrogate-Only False Rejection (K = 0):</strong> Conservative safety margins rejected all 77 candidates even though feasible plans up to <strong>$${d.oracle_best_kUSD.toFixed(1)}k</strong> exist. Switch to <strong>K = 3</strong> to see alternating verification immediately recover the reservoir.`
+          : `<strong>纯代理过度保守误弃（K = 0）：</strong>安全包络拒选了全部 77 组候选，尽管该储层存在高达 <strong>${(d.oracle_best_kUSD / 10).toFixed(1)} 万美元</strong>的可行方案。请点击 <strong>K = 3</strong> 观察交替核验如何即时挽回优质储层。`) + queriedHtml;
+      } else if (!w.physically_safe) {
+        banner.innerHTML = (LANG === 'en'
+          ? `<strong>Physical Limit Exceeded (${envLabel}, K = ${d.K}):</strong> Selected Plan #${w.candidate} reaches <strong>${w.obs_drawdown_C.toFixed(2)} °C</strong> drawdown (&gt; 10 °C limit). Switch to <strong>Joint 95% + K = 3</strong> to intercept this thermal violation.`
+          : `<strong>触发热-压物理越限（${envLabel}，K = ${d.K}）：</strong>中选方案 #${w.candidate} 实际降温达 <strong>${w.obs_drawdown_C.toFixed(2)} °C</strong>（超出 10 °C 红线）。切换至 <strong>联合 95% 分位 + K = 3</strong> 即可精准拦截该越限方案。`) + queriedHtml;
+      } else {
+        banner.innerHTML = (LANG === 'en'
+          ? `<strong>Verified Compliant Winner (#${w.candidate}):</strong> Selected plan satisfies all thermal and pressure limits (${w.obs_drawdown_C.toFixed(2)} °C ≤ 10 °C, ${w.obs_bhp_MPa.toFixed(2)} MPa ≤ 35 MPa) with true NPV <strong>$${w.true_npv_kUSD.toFixed(1)}k</strong>${d.intercepted_unsafe > 0 ? ` after intercepting <strong>${d.intercepted_unsafe}</strong> unsafe candidate(s)` : ''}.`
+          : `<strong>中选方案符合全部物理约束（#${w.candidate}）：</strong>实际降温 ${w.obs_drawdown_C.toFixed(2)} °C（≤10 °C）、注水井底压力 ${w.obs_bhp_MPa.toFixed(2)} MPa（≤35 MPa），真实净现值 <strong>${(w.true_npv_kUSD / 10).toFixed(1)} 万美元</strong>${d.intercepted_unsafe > 0 ? `，并成功拦截 <strong>${d.intercepted_unsafe}</strong> 个越限高风险方案` : ''}。`) + queriedHtml;
+      }
+    }
+
+    /* Lab 4: Strategy Ladder & Utah FORGE */
     function renderStrat() {
       if (!DATA) return;
       const svg = $('stratSvg');
@@ -777,6 +1439,8 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
             svg.appendChild(svgEl('text', { x: xOf(i), y: H - B + 18, 'text-anchor': 'middle', fill: '#5A625D', 'font-size': 11.5 }, m.toFixed(2) + '×'));
           }
         });
+        svg.appendChild(svgEl('text', { x: L + cw / 2, y: H - 6, 'text-anchor': 'middle', fill: '#1F2421', 'font-size': 12.5, 'font-weight': 700 },
+          LANG === 'en' ? 'Circulation Multiplier on Utah FORGE Corridor' : 'Utah FORGE 深层花岗岩连通带循环倍率'));
         const pOf = (arr) => arr.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
         svg.appendChild(svgEl('path', { d: pOf(uf.zeroshot_drop_C), fill: 'none', stroke: '#1D4E89', 'stroke-width': 2.6, 'stroke-dasharray': '6 4' }));
         svg.appendChild(svgEl('path', { d: pOf(uf.physics_drop_C), fill: 'none', stroke: '#A63A2B', 'stroke-width': 3.2 }));
@@ -785,22 +1449,28 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
         });
         svg.appendChild(svgEl('text', { x: L, y: 20, fill: '#1F2421', 'font-size': 13.5, 'font-weight': 800 },
           LANG === 'en' ? 'Utah FORGE Granite Corridor: Zero-Shot Drawdown ≥14.78 °C Rejects All 13 Rates → Full-Physics Sweep' : 'Utah FORGE 深层花岗岩算例：零样本预测全线超限（≥14.78 °C）触发全物理扫描'));
+        svg.appendChild(svgEl('line', { x1: L + 16, y1: T + 16, x2: L + 44, y2: T + 16, stroke: '#1D4E89', 'stroke-width': 2.6, 'stroke-dasharray': '6 4' }));
+        svg.appendChild(svgEl('text', { x: L + 52, y: T + 20, fill: '#1D4E89', 'font-size': 12, 'font-weight': 700 },
+          LANG === 'en' ? 'Zero-Shot Surrogate' : '零样本神经代理'));
+        svg.appendChild(svgEl('line', { x1: L + 16, y1: T + 36, x2: L + 44, y2: T + 36, stroke: '#A63A2B', 'stroke-width': 3.2 }));
+        svg.appendChild(svgEl('text', { x: L + 52, y: T + 40, fill: '#A63A2B', 'font-size': 12, 'font-weight': 700 },
+          LANG === 'en' ? 'Full-Physics open-DARTS' : '全物理 open-DARTS 真值'));
         $('stratTableWrap').innerHTML = `
           <div class="metrics-strip">
             <div class="m-chip"><div class="ml">${LANG === 'en' ? 'Zero-Shot Min Drawdown' : '零样本最低预测降温'}</div><div class="mv" style="color:var(--t-event)">14.78 °C (&gt;10 °C)</div></div>
             <div class="m-chip"><div class="ml">${LANG === 'en' ? 'Surrogate Admitted Plans' : '代理准入方案数'}</div><div class="mv" style="color:var(--t-num)">0 / 13</div></div>
             <div class="m-chip"><div class="ml">${LANG === 'en' ? 'Peak Full-Physics Depletion' : '全物理高倍率热衰竭'}</div><div class="mv" style="color:var(--t-event)">~50 °C</div></div>
-            <div class="m-chip"><div class="ml">${LANG === 'en' ? 'Compliant Window R245fa NPV' : '合规窗口真实 R245fa 净现值'}</div><div class="mv" style="color:var(--t-event)">-$2.48M</div></div>
+            <div class="m-chip"><div class="ml">${LANG === 'en' ? 'Compliant Window R245fa NPV' : '合规窗口真实 R245fa 净现值'}</div><div class="mv" style="color:var(--t-event)">${LANG === 'en' ? '-$2.48M' : '-248 万美元'}</div></div>
           </div>`;
         return;
       }
 
       const isDisp = stratView === 'dispatch';
       $('stratHeadline').textContent = isDisp
-        ? (LANG === 'en' ? '2.05× Mean (+$304k) · 2.32× Median' : '均值 2.05× (+30.4 万美元) · 中位 2.32×')
-        : (LANG === 'en' ? '1.52× Mean (+$253k) · 2.32× Median' : '均值 1.52× (+25.3 万美元) · 中位 2.32×');
+        ? (LANG === 'en' ? '2.05× Mean (+$304k) · 2.32× Median' : '均值 2.05×（+30.4 万美元）· 中位 2.32×')
+        : (LANG === 'en' ? '1.52× Mean (+$253k) · 2.32× Median' : '均值 1.52×（+25.3 万美元）· 中位 2.32×');
 
-      const W = 880, H = 280, L = 260, R = 90, T = 26, B = 24;
+      const W = 880, H = 280, L = 260, R = 132, T = 26, B = 24;
       const cw = W - L - R, ch = H - T - B;
       const rows = DATA.strategies;
       const maxV = isDisp ? 650 : 800;
@@ -819,12 +1489,12 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
           LANG === 'en' ? s.name_en : s.name_zh));
         svg.appendChild(svgEl('rect', { x: L, y, width: bw, height: bh, rx: 5, fill: col, opacity: isGeo ? 0.95 : 0.78 }));
         svg.appendChild(svgEl('text', { x: L + bw + 8, y: y + bh * 0.7, fill: '#1F2421', 'font-size': 12, 'font-weight': 700 },
-          `$${val.toFixed(1)}k (${ratio.toFixed(2)}×)`));
+          LANG === 'en' ? `$${val.toFixed(1)}k (${ratio.toFixed(2)}×)` : `${(val / 10).toFixed(1)} 万美元 (${ratio.toFixed(2)}×)`));
       });
 
       const hdr = LANG === 'en'
         ? '<tr><th>Operating Strategy</th><th>Evals</th><th>Sims</th><th>Time (s)</th><th>Mean NPV (kUSD)</th><th>Gain vs. Preset [95% CI]</th></tr>'
-        : '<tr><th>运行策略</th><th>代理评估</th><th>物理仿真</th><th>耗时 (s)</th><th>均值净现值 (万美元)</th><th>相对预设增益 [95% CI]</th></tr>';
+        : '<tr><th>运行策略</th><th>代理评估</th><th>物理仿真</th><th>耗时（秒）</th><th>均值净现值（万美元）</th><th>相对预设增益 [95% 置信区间]</th></tr>';
       const body = rows.map((s) => {
         const isGeo = s.id.startsWith('geopce');
         const val = isDisp ? s.dispatch_kUSD : s.preinv_kUSD;
@@ -839,6 +1509,91 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
       }).join('');
       $('stratTableWrap').innerHTML = `<table class="data-tbl"><thead>${hdr}</thead><tbody>${body}</tbody></table>`;
     }
+
+    /* Publication Figure Gallery + Lightbox */
+    function renderGallery() {
+      const wrap = $('figGallery');
+      wrap.innerHTML = FIGURES.map((f, idx) => `
+        <article class="fig-card" data-fig-idx="${idx}" tabindex="0" role="button">
+          <div class="fig-thumb"><img src="${f.src}" alt="${LANG === 'en' ? f.title_en : f.title_zh}" loading="lazy" /></div>
+          <div class="fig-meta">
+            <div class="fig-tag">${LANG === 'en' ? f.tag_en : f.tag_zh}</div>
+            <h3>${LANG === 'en' ? f.title_en : f.title_zh}</h3>
+            <p>${LANG === 'en' ? f.desc_en : f.desc_zh}</p>
+          </div>
+        </article>
+      `).join('');
+      wrap.querySelectorAll('.fig-card').forEach((card) => {
+        const open = () => openLightbox(parseInt(card.dataset.figIdx, 10));
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+    }
+
+    function openLightbox(idx) {
+      const f = FIGURES[idx];
+      if (!f) return;
+      $('lbTitle').textContent = `${LANG === 'en' ? f.tag_en : f.tag_zh} — ${LANG === 'en' ? f.title_en : f.title_zh}`;
+      $('lbImg').src = f.src;
+      $('lbImg').alt = LANG === 'en' ? f.title_en : f.title_zh;
+      $('lbDesc').textContent = LANG === 'en' ? f.desc_en : f.desc_zh;
+      let links = `<a class="btn" href="${f.src}" target="_blank" rel="noopener">${LANG === 'en' ? 'Open Full PNG' : '打开高清原图'}</a>`;
+      if (f.pptx) {
+        links += ` <a class="btn" href="${f.pptx}" target="_blank" rel="noopener">${LANG === 'en' ? 'Download Editable PPTX' : '下载可编辑 PPTX'}</a>`;
+      }
+      $('lbLinks').innerHTML = links;
+      $('figLightbox').classList.add('open');
+    }
+
+    $('lbClose').addEventListener('click', () => $('figLightbox').classList.remove('open'));
+    $('figLightbox').addEventListener('click', (e) => { if (e.target === $('figLightbox')) $('figLightbox').classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('figLightbox').classList.remove('open'); });
+
+    function applyLang() {
+      document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+      document.documentElement.dataset.lang = LANG;
+      document.title = LANG === 'en'
+        ? 'GeoPCE — A Physics-Guided Agent for Twenty-Year Geothermal Power Planning'
+        : 'GeoPCE — 面向二十年深层地热发电规划的物理引导智能体';
+      $('langToggle').textContent = LANG === 'en' ? '中文' : 'EN';
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        const val = LANG === 'en' ? el.dataset.en : el.dataset.zh;
+        if (val) el.innerHTML = val;
+      });
+      // Translate operator select options
+      const opSel = $('opCaseSelect');
+      opSel.options[0].textContent = LANG === 'en' ? 'Case 0675 (4+1 Five-Spot)' : 'Case 0675（4+1 五点井网）';
+      opSel.options[1].textContent = LANG === 'en' ? 'Case 0062 (2+2 Multi-Producer)' : 'Case 0062（2+2 多生产井）';
+      updateBackendBadges();
+      renderGallery();
+      if (DATA) {
+        populateOrcDropdown();
+        populatePvDropdown();
+        renderMassConservationTable();
+        renderOperatorProbe(false);
+        renderOrc();
+        renderPlanVerifier();
+        renderStrat();
+      }
+    }
+
+    $('langToggle').addEventListener('click', () => {
+      LANG = LANG === 'en' ? 'zh' : 'en';
+      applyLang();
+    });
+
+    /* Event bindings */
+    $('opCaseSelect').addEventListener('change', () => renderOperatorProbe(LIVE_API));
+    $('opMultSlider').addEventListener('input', () => {
+      $('opMultVal').textContent = `${parseFloat($('opMultSlider').value).toFixed(2)}×`;
+      if (!LIVE_API) renderOperatorProbe(false);
+    });
+    $('opMultSlider').addEventListener('change', () => renderOperatorProbe(LIVE_API));
+    $('opPressSlider').addEventListener('input', () => {
+      const dp = parseFloat($('opPressSlider').value);
+      $('opPressVal').textContent = `${dp >= 0 ? '+' : ''}${dp.toFixed(2)} MPa`;
+    });
+    $('opRunBtn').addEventListener('click', () => renderOperatorProbe(LIVE_API));
 
     $('orcModeBlind').addEventListener('click', () => {
       orcMode = 'blind';
@@ -857,19 +1612,36 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
       renderOrc();
     });
     ['slRating', 'slCap', 'slTemp', 'slFlow'].forEach((id) => $(id).addEventListener('input', renderOrc));
+    $('orcPreset8').addEventListener('click', () => { $('slRating').value = 8; $('slCap').value = 8; $('slTemp').value = 158; $('slFlow').value = 24; renderOrc(); });
+    $('orcPreset12').addEventListener('click', () => { $('slRating').value = 12; $('slCap').value = 12; $('slTemp').value = 158; $('slFlow').value = 24; renderOrc(); });
     $('orcCaseSelect').addEventListener('change', renderOrc);
     document.querySelectorAll('.orc-quick').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        $('orcCaseSelect').value = btn.dataset.case;
-        renderOrc();
-      });
+      btn.addEventListener('click', () => { $('orcCaseSelect').value = btn.dataset.case; renderOrc(); });
     });
 
-    const stratBtns = [
-      ['stratDispatch', 'dispatch'],
-      ['stratPreinv', 'preinv'],
-      ['stratForge', 'forge'],
-    ];
+    $('pvCaseSelect').addEventListener('change', renderPlanVerifier);
+    document.querySelectorAll('.pv-env').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pvEnv = btn.dataset.env;
+        document.querySelectorAll('.pv-env').forEach((b) => b.classList.toggle('active', b === btn));
+        renderPlanVerifier();
+      });
+    });
+    document.querySelectorAll('.pv-k').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pvK = parseInt(btn.dataset.k, 10);
+        $('pvKSlider').value = String(pvK);
+        document.querySelectorAll('.pv-k').forEach((b) => b.classList.toggle('active', b === btn));
+        renderPlanVerifier();
+      });
+    });
+    $('pvKSlider').addEventListener('input', () => {
+      pvK = parseInt($('pvKSlider').value, 10);
+      document.querySelectorAll('.pv-k').forEach((b) => b.classList.toggle('active', parseInt(b.dataset.k, 10) === pvK));
+      renderPlanVerifier();
+    });
+
+    const stratBtns = [['stratDispatch', 'dispatch'], ['stratPreinv', 'preinv'], ['stratForge', 'forge']];
     stratBtns.forEach(([id, v]) => {
       $(id).addEventListener('click', () => {
         stratView = v;
@@ -878,39 +1650,34 @@ python3 scripts/ce/demo_server.py   # Launch local live CoolProp + Eq.(9)-(10) s
       });
     });
 
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = $(btn.dataset.copy).textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = LANG === 'en' ? 'Copied ✓' : '已复制 ✓';
+          setTimeout(() => { btn.textContent = LANG === 'en' ? btn.dataset.en : btn.dataset.zh; }, 1600);
+        } catch {}
+      });
+    });
+
     async function init() {
       const resp = await fetch('assets/ce_site_data.json');
       DATA = await resp.json();
 
-      // Populate 31 blind reservoirs sorted cleanly (reversing first, then monotonic)
-      const sel = $('orcCaseSelect');
-      const keys = Object.keys(DATA.orc_cases).sort((a, b) => {
-        const ra = DATA.orc_cases[a].reverses ? 0 : 1;
-        const rb = DATA.orc_cases[b].reverses ? 0 : 1;
-        return ra !== rb ? ra - rb : a.localeCompare(b);
-      });
-      keys.forEach((k) => {
-        const c = DATA.orc_cases[k];
-        const opt = document.createElement('option');
-        opt.value = k;
-        opt.textContent = `${c.case} (${c.pattern}) — ${c.reverses ? 'Reverses ' + c.reversal_drop_kW + ' kW' : 'Monotonic'}`;
-        sel.appendChild(opt);
-      });
-      sel.value = '0419';
-
-      // Only probe local L4 live backend when running on localhost (zero 404 on static GitHub Pages!)
-      if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+      // Only probe /api/health on local hosts so static GitHub Pages generates zero 404 console errors
+      const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+      if (isLocal) {
         try {
           const h = await fetch('/api/health');
           if (h.ok) {
-            const hd = await h.json();
-            LIVE_API = true;
-            $('backendBadge').textContent = `Live CoolProp ${hd.coolprop_version} Backend Connected`;
+            HEALTH = await h.json();
+            if (HEALTH.status === 'ok') LIVE_API = true;
           }
         } catch {}
       }
-      renderOrc();
-      renderStrat();
+
+      applyLang();
     }
 
     init();

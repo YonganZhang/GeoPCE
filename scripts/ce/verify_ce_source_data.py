@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone, zero-external-dependency verifier for all published GeoPCE CE tables.
+"""Standalone verifier for all published GeoPCE CE tables.
 
 Runs cleanly from any clone of https://github.com/YonganZhang/GeoPCE or extracted
 GeoPCE_CE_Source_Data.zip using only Python standard library, NumPy, and pandas.
@@ -10,6 +10,7 @@ Usage:
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import math
@@ -39,6 +40,8 @@ def verify_checksums(data_dir: Path) -> int:
         assert p.is_file(), f"Missing checksummed file: {p}"
         actual = hashlib.sha256(p.read_bytes()).hexdigest()
         assert actual == expected, f"SHA-256 mismatch for {name}: {actual} != {expected}"
+    if len(lines) != 28 or len({line.split(None, 1)[1] for line in lines}) != 28:
+        raise ValueError("Expected 28 unique files in the v06 release")
     return len(lines)
 
 
@@ -127,9 +130,14 @@ def verify_gate_and_calibration(data_dir: Path) -> None:
             recomp_pos[pool.pop(0)] = j + 1
         assert all(recomp_pos[idx] == int(grp.loc[idx, "position"]) for idx in grp.index), f"Query order mismatch on case={case}"
 
+        queried = grp["position"] <= int(pct) * len(grp) // 100
+        assert queried.eq(grp["queried"]).all(), f"Wrong query budget on case={case}, pct={pct}"
+        physical = (grp.obsD <= 10) & (grp.obsP <= 35) & (grp.obsT >= 100) & (grp.obsB >= 8)
+        assert physical.eq(grp.safe).all(), f"Physical limit mismatch on case={case}"
         admitted = (grp["queried"] & grp["safe"]) | ((~grp["queried"]) & grp["pass0"])
         assert bool((admitted == grp["admitted"]).all()), f"Admitted mismatch on case={case}, pct={pct}"
         adm_grp = grp[admitted]
+        assert grp["selected_winner"].sum() == int(len(adm_grp) > 0)
         if len(adm_grp) > 0:
             scores = np.where(adm_grp["queried"], adm_grp["NPV"], adm_grp["value"])
             best_cand = int(adm_grp.iloc[int(np.argmax(scores))]["candidate"])
@@ -177,7 +185,11 @@ def verify_mass_orc_forge(data_dir: Path) -> None:
 
 
 def main() -> None:
-    data_dir = resolve_data_dir()
+    if not __debug__:
+        raise RuntimeError("Verification requires assertions. Run Python without -O.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, help="Directory containing SHA256SUMS.txt")
+    data_dir = parser.parse_args().data_dir or resolve_data_dir()
     n_files = verify_checksums(data_dir)
     verify_table1(data_dir)
     verify_gate_and_calibration(data_dir)

@@ -32,7 +32,7 @@ def test_initial_parity_shape_finiteness_and_bridge_gradient():
 
 
 def test_frozen_split_and_nan_safe_slice_totals():
-    split = read_split(Path('experiments/capsule-split.json'))
+    split = read_split(Path(__file__).resolve().parents[1] / 'code_ocean_capsule/experiments/capsule-split.json')
     assert {k:len(v) for k,v in split.items()} == {'fit':16,'val':4,'test':4}
     x = torch.zeros(1,5,5,3,21,14)
     x[:,2,2,1,:,2] = 1

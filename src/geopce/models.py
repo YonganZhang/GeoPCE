@@ -12,6 +12,8 @@ CAPSULE_PADDING = (8,8,2,2,16,16,16,16)
 M2_PADDING = (3,3,1,1,4,4,4,4)
 
 UPSTREAM = Path(__file__).resolve().parents[2] / 'upstream/capsule-8000337/code'
+if not UPSTREAM.is_dir():
+    UPSTREAM = Path(__file__).resolve().parents[2] / 'code_ocean_capsule/code/upstream/capsule-8000337/code'
 previous_bytecode_setting = sys.dont_write_bytecode
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(UPSTREAM))

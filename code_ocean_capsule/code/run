@@ -17,7 +17,7 @@ if ! "$PYTHON_BIN" -c "import torch, iapws, pytest" >/dev/null 2>&1; then
 fi
 
 echo "=== [1/2] Running GeoPCE Core Physics & Lifecycle Test Suite ==="
-"$PYTHON_BIN" -m pytest -q code/tests/ | tee results/pytest_report.txt
+"$PYTHON_BIN" -m pytest -q -p no:cacheprovider code/tests/ | tee results/pytest_report.txt
 
 echo "=== [2/2] Running Offline CPU Smoke Verification Pipeline ==="
 "$PYTHON_BIN" code/smoke_eval.py | tee results/smoke_report.txt

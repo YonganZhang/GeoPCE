@@ -53,7 +53,7 @@
 
 ## 📄 Abstract
 
-Deep geothermal reservoirs provide weather-independent, zero-carbon baseload electricity, yet commercial multi-well development stalls because flow surrogates distort economic rankings under gentle drawdowns, simplified power formulas ignore real-fluid turbine saturation, and surrogate-only planning struggles to reconcile thermal safety with lifecycle return. **GeoPCE** unites a directed thermo-hydraulic neural operator, parameter-free pore-volume mass conservation, a real-fluid `CoolProp` R245fa off-design organic Rankine cycle, and physics-verified intelligent planning across twenty-year horizons. Across blind heterogeneous formations, GeoPCE accelerates three-dimensional forecasting **321× as an ensemble** (**963× per single model**), cuts multi-well flow error **over tenfold** to restore mean value-ranking correlation above **0.94**, reveals a prevalent **net-power reversal across 58.1% of blind formations**, and adds roughly **USD 300 thousand per reservoir** over preset multi-stage scheduling—doubling fixed-pattern dispatch value (**2.05×**) and more than doubling median value (**2.32×**).
+Deep geothermal reservoirs offer weather-independent, zero-carbon baseload electricity, yet commercial multi-well development stalls at three cross-system gaps: flow surrogates scramble economic rankings under gentle drawdowns, simplified power formulas miss real-fluid turbine saturation, and surrogate-only search struggles to balance thermal safety with lifecycle return. **GeoPCE** unites a directed thermo-hydraulic neural operator, parameter-free pore-volume mass conservation, a real-fluid `CoolProp` R245fa turbine model, and targeted physical verification across twenty-year horizons. Across blind heterogeneous formations, GeoPCE accelerates three-dimensional forecasting **321× as an ensemble** (**963× per single model**), cuts multi-well flow error **over tenfold** to restore mean value-ranking correlation above **0.94**, exposes a prevalent **net-power reversal across 58.1% (18/31) of blind formations**, and adds roughly **~$300k per reservoir** over preset multi-stage scheduling—doubling fixed-pattern dispatch value (**2.05×**), lifting symmetric pre-investment mean value to **1.52×**, and raising median value to **2.32×**.
 
 ---
 
@@ -61,10 +61,10 @@ Deep geothermal reservoirs provide weather-independent, zero-carbon baseload ele
 
 | Icon | Core Contribution |
 |---|---|
-| 🌊 | **Proposing a Directed Thermo-Hydraulic Neural Operator**: Routes Darcy velocity and cumulative advective sweep unidirectionally from near-well refined pressure into upwind thermal fronts (`1.50%` temperature & `0.40%` pressure error across `115` blind reservoirs). |
-| ⚖️ | **Uncovering Near-Well Distortion & Mass-Conservation Closure**: Shows how gentle `0.25 MPa` drawdowns collapse unprojected rankings near zero (`-0.023 / 0.047`), while parameter-free pore-volume mass conservation cuts flow error by `~96%` and saves `~95%` of top-choice selection loss. |
-| ⚡ | **Discovering the Multi-Reservoir Net-Power Reversal Law**: Reveals high-flow net-power drops across `18/31` (`58.1%`) blind formations under real-fluid R245fa ORC saturation (`-51.1%` vs. Carnot), establishing a turbine-area and injection co-design rule. |
-| 🛡️ | **Establishing Transferable Physics-Verified Intelligent Planning**: Pairs validation-calibrated quantile safety envelopes with targeted verification of `<10%` (`3–7`) candidates to keep every selected plan within physical operating limits while doubling benchmark value and flagging severe domain shift on Utah FORGE. |
+| 🌊 | **Directed Thermo-Hydraulic Neural Operator**: Routes Darcy velocity and cumulative advective sweep unidirectionally from pressure into upwind thermal fronts (`1.50%` temperature & `0.40%` pressure error across `115` blind reservoirs). |
+| ⚖️ | **Near-Well Distortion & Pore-Volume Mass Closure**: Shows how gentle `0.25 MPa` drawdowns collapse raw value rankings near zero (`-0.023 / 0.047`), while parameter-free pore-volume conservation cuts flow error by `~96%` and removes `~95%` of top-choice selection loss. |
+| ⚡ | **Multi-Reservoir Net-Power Reversal Law**: Reveals high-flow net-power drops across `58.1%` (`18/31`) of blind formations under real-fluid R245fa ORC saturation (`-51.1%` vs. Carnot; `37.5%` of candidate plans turning NPV-negative), establishing a turbine-area and injection co-design rule. |
+| 🛡️ | **Transferable Physics-Verified Planning**: Pairs validation-calibrated quantile safety envelopes with targeted verification of `<10%` (`3–7`) candidates to keep every selected plan within physical operating limits, double benchmark dispatch value (`2.05×`), and flag severe domain shift on Utah FORGE. |
 
 ---
 
@@ -77,7 +77,10 @@ git clone https://github.com/YonganZhang/GeoPCE.git && cd GeoPCE
 # 2. Verify all 28 SHA-256 Source Data tables, Table 1 CIs, and 7,161 Eq.(9)-(10) rows (< 5 s, CPU)
 python3 scripts/ce/verify_ce_source_data.py --data-dir ce_source_data
 
-# 3. Run the live L4 real-fluid CoolProp ORC & safety-envelope interactive portal locally
+# 3. Run the self-contained Code Ocean reproducibility capsule (23/23 invariant tests + offline smoke)
+bash code_ocean_capsule/code/run
+
+# 4. Run the live L4 portal locally (real CoolProp 8.1.0 R245fa + 42.86M seed-7 EMA neural operator)
 python3 scripts/ce/demo_server.py
 ```
 
@@ -113,7 +116,7 @@ Pressure equilibrates elliptically across the entire formation while cold water 
   <img src="assets/discovery_flow.svg" width="100%" alt="Mass conservation and net-power reversal">
 </p>
 
-Under gentle `0.25 MPa` production drawdowns, sub-megapascal near-well pressure errors distort local Peaceman inflow by over `20%` and scramble economic rankings until parameter-free pore-volume conservation restores flow accuracy by over an order of magnitude. Downstream, once wellhead heat saturates the `8 MWth` plant ceiling while pumping work keeps climbing, `58.1%` of blind reservoirs lose net electricity unless sliding-pressure turbine flow area expands in concert.
+Under gentle `0.25 MPa` production drawdowns, tiny near-well pressure errors distort local Peaceman inflow by over `20%` and scramble economic rankings until parameter-free pore-volume conservation restores flow accuracy by over an order of magnitude (`ρ > 0.94`). Downstream, once wellhead heat saturates the `8 MWth` plant ceiling while pumping work keeps climbing, `58.1% (18/31)` of blind reservoirs lose net electricity (`-51.1%` vs. Carnot; `37.5%` of candidate plans turning NPV-negative) unless sliding-pressure turbine flow area expands in concert.
 
 ### Q3 · How much value does minimal physical verification unlock over surrogate-only search?
 
@@ -121,7 +124,7 @@ Under gentle `0.25 MPa` production drawdowns, sub-megapascal near-well pressure 
   <img src="assets/results_flow.svg" width="100%" alt="GeoPCE strategy value ladder">
 </p>
 
-Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely moves non-fallback reservoir returns (`< USD 400`). Spending just `3` or `7` key `open-DARTS` simulations (`4.2%–9.4%` of full-grid compute) recovers falsely rejected formations, keeps every selected plan within physical operating limits, doubles fixed-pattern dispatch value (`2.05×`), and more than doubles median value (`2.32×`).
+Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely moves non-fallback reservoir returns (`< USD 400`). Spending just `3` or `7` targeted `open-DARTS` simulations (`4.2%–9.4%` of full-grid compute) recovers falsely rejected formations, keeps every selected plan within physical operating limits, adds roughly `~$300k` per reservoir over preset scheduling, doubles fixed-pattern dispatch value (`2.05×`), raises pre-investment mean value to `1.52×`, and lifts median value to `2.32×`.
 
 ---
 
@@ -166,7 +169,7 @@ Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely mo
 ## ❓ FAQ & Troubleshooting
 
 - **How do I reproduce all manuscript numbers without a GPU?** Run `python3 scripts/ce/verify_ce_source_data.py --data-dir ce_source_data`. It uses only the Python standard library, NumPy, and pandas to verify all 28 SHA-256 checksums, Table 1 bootstrap CIs, all 7,161 Eq. (9)–(10) rows, the 31-reservoir ORC sweep, and Utah FORGE parity in under 5 seconds.
-- **How do I test the live CoolProp R245fa solver interactively?** Install `CoolProp` (`conda env create -f environment.yml`) and run `python3 scripts/ce/demo_server.py`, then open `http://127.0.0.1:8765/`. The static GitHub Pages site at [`yonganzhang.github.io/GeoPCE`](https://yonganzhang.github.io/GeoPCE/) automatically uses our verified offline `ce_site_data.json` bundle with zero 404 errors.
+- **How do I test the live CoolProp R245fa solver and trained neural operator interactively?** Install dependencies (`conda env create -f environment.yml`) and run `python3 scripts/ce/demo_server.py`, then open `http://127.0.0.1:8765/`. The local server executes live `CoolProp 8.1.0` R245fa sweeps, exact `7,161`-row Eqs. (9)–(10) verification, and real `42.86M`-parameter `geopce_v31_seed7` EMA forward passes (auto-cached from Hugging Face with SHA-256 checks). The static GitHub Pages site at [`yonganzhang.github.io/GeoPCE`](https://yonganzhang.github.io/GeoPCE/) automatically serves the verified offline `ce_site_data.json` bundle with zero 404 errors.
 - **Where are the trained model weights?** All three trained GeoPCE seed checkpoints and benchmark archives are openly hosted on Hugging Face at [`ZhangYA9989/GeoPCE-Geothermal-Benchmark`](https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark).
 
 ---
@@ -179,6 +182,8 @@ Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely mo
 | `scripts/ce/core/orc.py` | Standalone `CoolProp` `HEOS` R245fa off-design sliding-pressure ORC solver |
 | `scripts/ce/verify_ce_source_data.py` | Clean-environment zero-hardcoded-path verifier (`28` SHA-256 files & `7,161` Eq. 9–10 rows) |
 | `scripts/ce/demo_server.py` | Live `L4` local inference server (`/api/orc-simulate`, `/api/plan-verify`, `/api/operator-probe`) |
+| `scripts/ce/live_operator.py` | SHA-256 verified `42.86M` `geopce_v31_seed7` EMA neural-operator & pore-volume closure loader |
+| `code_ocean_capsule/` | Self-contained reproducibility capsule (`bash code/run`, `23/23` tests + offline smoke) |
 | `ce_source_data/` | Complete `28`-file SHA-256 checksummed *Communications Engineering* Source Data archive |
 | `docs/` | Bilingual interactive project portal published at `https://yonganzhang.github.io/GeoPCE/` |
 | `figures/` | Publication-grade Main Figs. 1–5, Supplementary Figs. 1–5, and editable `Supplementary_Fig_1_architecture.pptx` |

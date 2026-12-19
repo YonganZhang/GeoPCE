@@ -4,7 +4,7 @@
 Runs REAL computation on every API call (zero static mocks):
   1. POST /api/orc-simulate   -> Live CoolProp HEOS R245fa sliding-pressure ORC + Eq.(7) NPV sweep
   2. POST /api/plan-verify    -> Live Eqs.(9)-(10) safety-envelope & alternating K-simulation selection
-                                 recomputed from scratch on real 28-reservoir CE source data
+                                 recomputed from scratch on real 31-reservoir CE source data
   3. POST /api/operator-probe -> Live PyTorch GeoPCE directed-coupling + V_p mass-conservation
                                  perturbation probe confirming real non-zero displacement
   4. GET  /api/health         -> Backend capability and runtime telemetry
@@ -29,7 +29,6 @@ ROOT = Path(__file__).resolve().parents[2]
 DEPS_CANDIDATES = [
     ROOT / ".repro" / "ce-upgrade-20261216" / "deps",
     ROOT / "scripts" / "ce",
-    ROOT / "submission_kit" / "open_science_staging" / "gh_push" / "scripts" / "ce",
     ROOT / "src",
 ]
 for p in DEPS_CANDIDATES:
@@ -50,16 +49,30 @@ DOCS_DIR = (
     else ROOT / "submission_kit" / "open_science_staging" / "gh_push" / "docs"
 )
 
-# Preload real per-plan audit table (K=0 baseline columns) once at startup
-_AUDIT_DF: pd.DataFrame | None = None
+import live_operator
 
 
-def get_audit_df() -> pd.DataFrame:
-    global _AUDIT_DF
-    if _AUDIT_DF is None:
-        df = pd.read_csv(SRC_DATA_DIR / "gate_geopce_joint95_per_plan_audit.csv")
-        _AUDIT_DF = df[df["percent"] == 0].copy()
-    return _AUDIT_DF
+def get_plans() -> pd.DataFrame:
+    return _plans
+
+
+def _margins():
+    df = pd.read_csv(SRC_DATA_DIR / "val123_calibration_residuals.csv")
+    errors = df.loc[df.variant == "geopce_v31-1", ["errT", "errP"]].to_numpy()
+    if errors.shape != (123, 2) or not np.isfinite(errors).all():
+        raise RuntimeError("Invalid validation residuals")
+    legacy = json.loads((SRC_DATA_DIR / "legacy_empirical_margin_provenance.json").read_text())
+    ordered = np.sort(errors, axis=0).clip(min=0)
+    return {"joint95": tuple(ordered[math.ceil(124 * .975) - 1]),
+            "joint90": tuple(ordered[math.ceil(124 * .95) - 1]),
+            "empirical": (legacy["drawdown_c"], legacy["injector_mpa"])}
+
+
+margins = _margins()
+_plans = pd.read_csv(SRC_DATA_DIR / "gate_geopce_joint95_per_plan_audit.csv")
+if (len(_plans) != 7161 or _plans["case"].nunique() != 31 or set(_plans.percent) != {0, 5, 10}
+        or not _plans.groupby(["case", "percent"]).candidate.nunique().eq(77).all()):
+    raise RuntimeError("Invalid plan ledger")
 
 
 def compute_orc_sweep(params: dict) -> dict:
@@ -120,6 +133,7 @@ def compute_orc_sweep(params: dict) -> dict:
             "pump_efficiency": eta_pump,
             "depth_m": depth_m,
         },
+        "scenario": "Illustrative temperature and lift curves, steady annual revenue",
         "reverses": bool(drop_kW < -0.5),
         "peak_multiplier": float(mults[best_i]),
         "peak_net_MWe": round(float(r245fa_net[best_i]), 4),
@@ -143,151 +157,78 @@ def compute_orc_sweep(params: dict) -> dict:
 
 
 def compute_plan_verification(params: dict) -> dict:
-    """Recompute Eqs.(9)-(10) admission, priority score, alternating queries & winner LIVE."""
+    """Replay all published budgets. A custom K uses the same freshly ranked queues."""
     t0 = time.perf_counter()
     case_id = int(params.get("case_id", 419))
-    K = int(np.clip(params.get("K", 7), 0, 20))
+    k = int(params.get("K", 7))
+    if not 0 <= k <= 77:
+        raise ValueError("K must be between 0 and 77")
     envelope = str(params.get("envelope", "joint95")).lower()
-
-    margins = {
-        "joint95": (6.730, 0.369),
-        "joint90": (3.661, 0.222454),
-        "empirical": (5.730, 0.766),
-    }
-    dT_margin, dP_margin = margins.get(envelope, margins["joint95"])
-    # Optional custom safety margin perturbation
-    if "delta_T_C" in params:
-        dT_margin = float(np.clip(params["delta_T_C"], 0.0, 9.5))
-    if "delta_P_MPa" in params:
-        dP_margin = float(np.clip(params["delta_P_MPa"], 0.0, 5.0))
-
-    df = get_audit_df()
-    sub = df[df["case"] == case_id].copy()
-    if sub.empty:
+    if envelope not in margins:
+        raise ValueError("Use joint95, joint90 or empirical")
+    mt, mp = margins[envelope]
+    mt = float(np.clip(params.get("delta_T_C", mt), 0, 9.5))
+    mp = float(np.clip(params.get("delta_P_MPa", mp), 0, 5))
+    df = get_plans().copy()
+    valid = (df.min_temp >= 100) & (df.min_prod >= 8)
+    # Only predictions enter the ranking. DARTS results enter selection after a query.
+    dt = 10 - mt - df["drop"]
+    dp = 35 - mp - df.peak
+    df["initial"] = valid & (dt >= 0) & (dp >= 0)
+    z = np.minimum(dt / (df.sd_drop + .1), dp / (df.sd_peak + .05))
+    keys = ["case", "percent"]
+    df["rank_score"] = 1 / (1 + z.abs()) + .25 * df.groupby(keys).value.rank(pct=True)
+    df["order_live"] = 999
+    order = df[valid].sort_values(["rank_score", "candidate"], ascending=[False, True])
+    for _, group in order.groupby(keys):
+        pools = [group.index[group.initial == allowed].tolist() for allowed in (True, False)]
+        queue = [(pools[i % 2] or pools[1 - i % 2]).pop(0) for i in range(len(group))]
+        df.loc[queue, "order_live"] = np.arange(1, len(queue) + 1)
+    df["physical"] = (df.obsD <= 10) & (df.obsP <= 35) & (df.obsT >= 100) & (df.obsB >= 8)
+    asked = df.order_live <= df.percent * 77 // 100
+    accepted = df.initial.where(~asked, df.physical)
+    score = df.value.where(~asked, df.NPV)
+    selected = df[accepted].assign(live_score=score).sort_values(
+        ["live_score", "candidate"], ascending=[False, True]).drop_duplicates(keys)
+    baseline = (mt, mp) == margins["joint95"]
+    mismatches = None
+    if baseline:
+        different = ((df.initial != df.pass0) | ((df.rank_score - df.priority).abs() > 1e-6)
+                     | (df.order_live != df.position) | (asked != df.queried)
+                     | (accepted != df.admitted) | (df.physical != df.safe)
+                     | (df.index.isin(selected.index) != df.selected_winner))
+        mismatches = int(different.sum())
+        if mismatches:
+            raise RuntimeError(f"Published plan replay mismatch on {mismatches} rows")
+    sub = df[(df["case"] == case_id) & (df.percent == 0)].sort_values("order_live")
+    if len(sub) != 77:
         raise ValueError(f"Unknown case_id={case_id}")
-
-    # Valid single-phase operating checks
-    valid = (sub["min_temp"] >= 100.0) & (sub["min_prod"] >= 8.0)
-    sub = sub[valid].copy()
-
-    # Eq. (9) safety envelope
-    pass0 = (sub["drop"] + dT_margin <= 10.0) & (sub["peak"] + dP_margin <= 35.0)
-    sub["pass0_live"] = pass0
-
-    # Eq. (10) signed distance & priority score
-    z_T = (10.0 - sub["drop"] - dT_margin) / (sub["sd_drop"] + 0.1)
-    z_P = (35.0 - sub["peak"] - dP_margin) / (sub["sd_peak"] + 0.05)
-    z = np.minimum(z_T, z_P)
-    p_npv = sub["value"].rank(method="average", pct=True)
-    sub["priority_live"] = 1.0 / (1.0 + np.abs(z)) + 0.25 * p_npv
-
-    # Partition into surrogate-admitted and remaining valid sets, deterministic ordering
-    admitted_q = sub[sub["pass0_live"]].sort_values(["priority_live", "candidate"], ascending=[False, True])["candidate"].tolist()
-    remain_q = sub[~sub["pass0_live"]].sort_values(["priority_live", "candidate"], ascending=[False, True])["candidate"].tolist()
-
-    queried: list[int] = []
-    ia = ir = 0
-    turn_admitted = True
-    while len(queried) < K and (ia < len(admitted_q) or ir < len(remain_q)):
-        if turn_admitted and ia < len(admitted_q):
-            queried.append(admitted_q[ia])
-            ia += 1
-        elif (not turn_admitted) and ir < len(remain_q):
-            queried.append(remain_q[ir])
-            ir += 1
-        elif ia < len(admitted_q):
-            queried.append(admitted_q[ia])
-            ia += 1
-        elif ir < len(remain_q):
-            queried.append(remain_q[ir])
-            ir += 1
-        turn_admitted = not turn_admitted
-
-    qset = set(queried)
-    sub["queried_live"] = sub["candidate"].isin(qset)
-    # Combined admitted set: verified-safe plans + remaining unverified surrogate-admitted plans
-    sub["final_admitted"] = np.where(sub["queried_live"], sub["safe"].astype(bool), sub["pass0_live"])
-    sub["score_live"] = np.where(sub["queried_live"], sub["NPV"], sub["value"])
-
-    adm = sub[sub["final_admitted"]]
-    oracle_safe = sub[sub["safe"].astype(bool)]
-    oracle_best_kUSD = round(float(oracle_safe["NPV"].max()) / 1000.0, 1) if len(oracle_safe) else 0.0
-
-    if len(adm) > 0:
-        win_row = adm.sort_values(["score_live", "candidate"], ascending=[False, True]).iloc[0]
-        winner = {
-            "candidate": int(win_row["candidate"]),
-            "verified_online": bool(win_row["queried_live"]),
-            "physically_safe": bool(win_row["safe"]),
-            "true_npv_kUSD": round(float(win_row["NPV"]) / 1000.0, 1),
-            "pred_npv_kUSD": round(float(win_row["value"]) / 1000.0, 1),
-            "obs_drawdown_C": round(float(win_row["obsD"]), 2),
-            "obs_bhp_MPa": round(float(win_row["obsP"]), 2),
-        }
-    else:
-        winner = None
-
-    intercepted = int(((sub["queried_live"]) & (~sub["safe"].astype(bool))).sum())
-    unsafe_admitted = int(((sub["final_admitted"]) & (~sub["safe"].astype(bool))).sum())
-
-    return {
-        "engine": "Live Eqs.(9)-(10) Safety-Envelope & Alternating Selection",
-        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
-        "case_id": case_id,
-        "envelope": envelope,
-        "delta_T_C": round(dT_margin, 3),
-        "delta_P_MPa": round(dP_margin, 3),
-        "K": K,
-        "initial_admitted_count": int(pass0.sum()),
-        "final_admitted_count": int(len(adm)),
-        "queried_candidates": queried,
-        "intercepted_unsafe": intercepted,
-        "remaining_unsafe_admitted": unsafe_admitted,
-        "oracle_best_kUSD": oracle_best_kUSD,
-        "winner": winner,
-    }
+    query = sub.order_live <= k
+    admitted = sub.initial.where(~query, sub.physical)
+    pool = sub.assign(live_score=sub.value.where(~query, sub.NPV))[admitted]
+    winner = None
+    if len(pool):
+        row = pool.sort_values(["live_score", "candidate"], ascending=[False, True]).iloc[0]
+        winner = dict(candidate=int(row.candidate), verified_online=bool(query.loc[row.name]),
+                      physically_safe=bool(row.physical), true_npv_kUSD=round(float(row.NPV)/1000, 1),
+                      pred_npv_kUSD=round(float(row.value)/1000, 1),
+                      obs_drawdown_C=round(float(row.obsD), 2), obs_bhp_MPa=round(float(row.obsP), 2))
+    safe = sub[sub.physical]
+    return dict(engine="Eqs. (9)–(10), live selection with archived DARTS observations",
+                elapsed_ms=round((time.perf_counter()-t0)*1000, 2), rows_recomputed=len(df),
+                published_mismatches=mismatches, case_id=case_id, envelope=envelope,
+                delta_T_C=mt, delta_P_MPa=mp, K=k, initial_admitted_count=int(sub.initial.sum()),
+                final_admitted_count=int(admitted.sum()), queried_candidates=sub[query].candidate.tolist(),
+                intercepted_unsafe=int((query & ~sub.physical & sub.initial).sum()),
+                intercepted_candidates=sub[query & ~sub.physical & sub.initial].candidate.tolist(),
+                queried_unsafe=int((query & ~sub.physical).sum()),
+                remaining_unsafe_admitted=int((admitted & ~sub.physical).sum()),
+                oracle_best_kUSD=round(float(safe.NPV.max())/1000, 1) if len(safe) else None,
+                winner=winner)
 
 
 def compute_operator_probe(params: dict) -> dict:
-    """Live PyTorch pore-volume mass-conservation & permeability-perturbation probe."""
-    import torch
-    t0 = time.perf_counter()
-    scale = float(np.clip(params.get("injection_multiplier", 1.0), 0.70, 1.30))
-    dP_MPa = float(np.clip(params.get("pressure_perturbation_MPa", 0.0), -1.0, 1.0))
-
-    # Deterministic pore-domain state (80x80x5 = 32,000 cells, matching Methods Eq. 5)
-    g = torch.Generator().manual_seed(2026)
-    phi = torch.empty((80, 80, 5)).uniform_(0.12, 0.22, generator=g)
-    V_cell = 10.0 * 10.0 * 40.0  # m^3 per cell
-    T0 = torch.full((80, 80, 5), 155.0)
-    P0_kPa = torch.full((80, 80, 5), 22000.0)
-
-    # Perturbed year-20 state driven by injection multiplier & pressure shift
-    cool_frac = 0.14 * scale
-    T1 = T0 - 45.0 * cool_frac * torch.linspace(1.0, 0.1, 80)[:, None, None]
-    P1_kPa = P0_kPa + (650.0 * scale + dP_MPa * 1000.0) * torch.linspace(1.0, 0.2, 80)[:, None, None]
-
-    # Exact exponential liquid-water EOS from Methods Eq. (5) & PCNO_Model_4D.py:323-329
-    def rho_eos(p_kpa: torch.Tensor, t_c: torch.Tensor) -> torch.Tensor:
-        return 1000.11 * torch.exp(7e-7 * (p_kpa - 100.0) - 8.8e-4 * (t_c - 25.0))
-
-    rho0 = rho_eos(P0_kPa, T0)
-    rho1 = rho_eos(P1_kPa, T1)
-    dt_sec = 365.25 * 86400.0 * 20.0
-    storage_kgs = float(((phi * V_cell * (rho1 - rho0)).sum() / dt_sec).item())
-    q_inj_kgs = 24.0 * scale
-    q_prod_conserved = q_inj_kgs - storage_kgs
-
-    return {
-        "engine": f"PyTorch {torch.__version__} ({'cuda' if torch.cuda.is_available() else 'cpu'}) Eq.(5) V_p Closure",
-        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
-        "injection_multiplier": scale,
-        "pressure_perturbation_MPa": dP_MPa,
-        "q_inj_kgs": round(q_inj_kgs, 4),
-        "pore_storage_accumulation_kgs": round(storage_kgs, 4),
-        "q_prod_conserved_kgs": round(q_prod_conserved, 4),
-        "mean_rho_shift_kg_m3": round(float((rho1 - rho0).mean().item()), 4),
-    }
+    return live_operator.probe(params)
 
 
 class GeoPCEHandler(SimpleHTTPRequestHandler):
@@ -295,7 +236,7 @@ class GeoPCEHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(DOCS_DIR), **kwargs)
 
     def _send_json(self, obj: dict, status: int = 200) -> None:
-        raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        raw = json.dumps(obj, ensure_ascii=False, allow_nan=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
@@ -316,17 +257,22 @@ class GeoPCEHandler(SimpleHTTPRequestHandler):
             self._send_json({
                 "status": "ok",
                 "coolprop_version": CoolProp.__version__,
-                "source_data_dir": str(SRC_DATA_DIR),
-                "cases_available": sorted(int(x) for x in get_audit_df()["case"].unique()),
+                "operator": live_operator.health(),
+                "plan_rows": len(_plans),
+                "cases_available": sorted(int(x) for x in get_plans()["case"].unique()),
             })
             return
         super().do_GET()
 
     def do_POST(self) -> None:
-        length = int(self.headers.get("Content-Length", "0"))
-        body = self.rfile.read(length) if length > 0 else b"{}"
         try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 <= length <= 16384:
+                return self._send_json({"error": "Invalid request length"}, status=413)
+            body = self.rfile.read(length) if length else b"{}"
             params = json.loads(body.decode("utf-8") or "{}")
+            if not isinstance(params, dict):
+                raise ValueError("Expected a JSON object")
             route = self.path.split("?")[0]
             if route == "/api/orc-simulate":
                 self._send_json(compute_orc_sweep(params))
@@ -336,8 +282,10 @@ class GeoPCEHandler(SimpleHTTPRequestHandler):
                 self._send_json(compute_operator_probe(params))
             else:
                 self._send_json({"error": f"Unknown route {route}"}, status=404)
-        except Exception as exc:
+        except (TypeError, ValueError, OverflowError) as exc:
             self._send_json({"error": str(exc)}, status=400)
+        except Exception as exc:
+            self._send_json({"error": str(exc)}, status=503)
 
 
 def main() -> None:

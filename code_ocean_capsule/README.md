@@ -1,41 +1,24 @@
-# GeoPCE Reproducible Code Ocean Capsule
+# GeoPCE reproducibility capsule
 
-**Paper:** *A physics-coupled neural operator agent for autonomous lifecycle geothermal resource development*  
-**Authors:** Yongan Zhang (1,2), Junwei Zhang* (2,3), Yizheng Li (1,2), Yuntian Chen* (2), Zhangxing Chen* (2)  
-**Funding:** None
+**Study** · Lifecycle power planning for multi-well geothermal systems with a physics-guided agent
 
-## Overview
+**Target journal** · Communications Engineering
 
-This capsule follows the standard Code Ocean layout (`environment/`, `code/`, `data/`, `results/`) and packages the core GeoPCE physics-coupled neural operator modules, unit and physics-conservation test suite, and an offline CPU smoke verification pipeline over bundled blind-test reservoir trajectories (`m2-0675` and `m2-0062`), validation safety calibration (`n = 123`), the 10,000-plan design-space summary, and the 30 full-physics open-DARTS verification replays.
+**Authors** · Yongan Zhang, Junwei Zhang, Yizheng Li, An Gong, Yuntian Chen and Zhangxing Chen
 
-> **Verification Scope Note:** The capsule has been verified locally offline on CPU across all 23 unit/physics tests and the end-to-end smoke pipeline (`code/run`), and is structured cleanly in Code Ocean format for hosted execution. Full 962-case training checkpoints and raw open-DARTS grid archives are hosted separately to keep this reproducible capsule lightweight (10-50 MB class).
+This work was supported by the Major Scientific and Technological Projects of CNPC (Grant No. ZD2019-183-004) and the Fundamental Research Funds for the Central Universities (Grant No. 20CX05019A).
 
-## Directory Layout
+## Run offline
 
-```text
-code_ocean_capsule/
-├── README.md
-├── LICENSE
-├── environment/
-│   └── requirements.txt
-├── code/
-│   ├── run                    # Executable Code Ocean entrypoint (pytest + offline CPU smoke)
-│   ├── smoke_eval.py          # Offline CPU physics, operator, safety, and lifecycle verification
-│   ├── src/geopce/            # Core GeoPCE modules (no __pycache__)
-│   ├── tests/                 # 23 invariant, operator, and lifecycle unit tests
-│   └── upstream/              # Required upstream PCNO backbone definitions
-├── data/
-│   ├── normalizer.pt
-│   ├── safety.json
-│   ├── val_residuals.npz
-│   ├── sample_reservoirs/     # Blind Case 0675 (4+1 channeling) & Case 0062 (2+2 tight-zone)
-│   ├── summaries/             # Blind geology, 10,000-plan static exploration, 30 DARTS replays
-│   └── figures/               # Final publication figures (fig1..6.png)
-└── results/                   # Output directory populated by code/run
-```
-
-## Local Offline Execution
+Use Python 3.12 with the packages in `environment/requirements.txt`. From the capsule root run
 
 ```bash
+sha256sum -c SHA256SUMS.txt
 bash code/run
 ```
+
+The first step checks the distributed files. The second runs 23 tests, then a CPU smoke test of the operator, pore-volume mass balance and calibration. It reads the bundled 20-year blind trajectories for cases 0675 and 0062. Reports in `results/` are regenerated on each run and are excluded from the manifest. The small smoke network checks execution only.
+
+The older 10,000-control exploration and 30 simulator runs in `data/summaries/` are retained as smoke-test fixtures. For the current 31-reservoir comparison use the [source tables and trained models](https://huggingface.co/datasets/ZhangYA9989/GeoPCE-Geothermal-Benchmark) and [verification scripts](https://github.com/YonganZhang/GeoPCE/tree/main/scripts/ce). The live inference endpoint loads the trained seed-7 checkpoint separately.
+
+`data/figures/` contains the five main and five supplementary figures. Upstream PCNO code retains its [own license](code/upstream/capsule-8000337/code/LICENSE).
