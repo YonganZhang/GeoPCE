@@ -8,7 +8,8 @@ Runs REAL computation on every API call (zero static mocks):
   3. POST /api/operator-probe -> Live PyTorch GeoPCE directed-coupling + V_p mass-conservation
                                  perturbation probe confirming real non-zero displacement
   4. GET  /api/health         -> Backend capability and runtime telemetry
-  5. Static files             -> Serves docs/ interactive portal locally
+  5. GET /api/samples and POST /api/run-input-file -> JSON scenarios and CSV schedules
+  6. Static files             -> Serves docs/ interactive portal locally
 """
 from __future__ import annotations
 
@@ -50,6 +51,7 @@ DOCS_DIR = (
 )
 
 import live_operator
+import input_files
 
 
 def get_plans() -> pd.DataFrame:
@@ -75,6 +77,27 @@ if (len(_plans) != 7161 or _plans["case"].nunique() != 31 or set(_plans.percent)
     raise RuntimeError("Invalid plan ledger")
 
 
+def _plant(T_vec, floor_vec, rates, mults, cap, rating, depth_m, eta_pump):
+    r = orc_dispatch(T_vec, floor_vec, rates, cap=cap, rating=rating)
+
+    # Producer wellbore lift scaling realistically with flow rate and hydraulic head
+    # Friction + drawdown head grows quadratically with flow rate
+    lift_dp_MPa = 0.50 + 0.35 * (depth_m / 2400.0) * (mults ** 1.85) * 4.5
+    rho = 940.0
+    lift_MW = (rates / rho) * lift_dp_MPa / eta_pump
+
+    r245fa_net = r["cycle_MW"] - lift_MW
+
+    # Simplified Carnot-fraction benchmark (Eq. 8) on identical thermal & lift footing
+    q_th = r["potential_MW"]
+    q_cap = np.minimum(q_th, cap)
+    part_load = 1.0 - 0.25 * (1.0 - np.clip(q_th / cap, 0.0, 1.0)) ** 2
+    carnot_gross = q_cap * 0.5 * (1.0 - 298.15 / (273.15 + T_vec)) * part_load
+    carnot_net = carnot_gross - lift_MW
+
+    return r, lift_MW, r245fa_net, carnot_net
+
+
 def compute_orc_sweep(params: dict) -> dict:
     """Run live CoolProp HEOS R245fa sliding-pressure ORC across 13 circulation multipliers."""
     t0 = time.perf_counter()
@@ -94,22 +117,9 @@ def compute_orc_sweep(params: dict) -> dict:
     T_vec = np.maximum(T_inj + 25.0, T_prod - 3.2 * (mults - 0.70) ** 1.35)
     floor_vec = np.full_like(rates, T_inj)
 
-    r = orc_dispatch(T_vec, floor_vec, rates, cap=cap, rating=rating)
-
-    # Producer wellbore lift scaling realistically with flow rate and hydraulic head
-    # Friction + drawdown head grows quadratically with flow rate
-    lift_dp_MPa = 0.50 + 0.35 * (depth_m / 2400.0) * (mults ** 1.85) * 4.5
-    rho = 940.0
-    lift_MW = (rates / rho) * lift_dp_MPa / eta_pump
-
-    r245fa_net = r["cycle_MW"] - lift_MW
-
-    # Simplified Carnot-fraction benchmark (Eq. 8) on identical thermal & lift footing
+    r, lift_MW, r245fa_net, carnot_net = _plant(
+        T_vec, floor_vec, rates, mults, cap, rating, depth_m, eta_pump)
     q_th = r["potential_MW"]
-    q_cap = np.minimum(q_th, cap)
-    part_load = 1.0 - 0.25 * (1.0 - np.clip(q_th / cap, 0.0, 1.0)) ** 2
-    carnot_gross = q_cap * 0.5 * (1.0 - 298.15 / (273.15 + T_vec)) * part_load
-    carnot_net = carnot_gross - lift_MW
 
     # 20-year discounted surface-plant NPV (Eq. 7)
     annuity = sum(1.0 / ((1.0 + disc) ** y) for y in range(1, 21))
@@ -231,6 +241,66 @@ def compute_operator_probe(params: dict) -> dict:
     return live_operator.probe(params)
 
 
+def get_samples():
+    return input_files.samples(DOCS_DIR / "assets" / "samples")
+
+
+def compute_schedule(rows):
+    """Use the supplied production rate directly. The multiplier sets hydraulic head."""
+    started = time.perf_counter()
+    real = simple = -2_000_000.
+    annual = []
+    for item in rows:
+        r, lift, net, carnot = _plant(
+            np.array([item["T_prod_C"]]), np.array([65.]), np.array([item["m_kgs"]]),
+            np.array([item["multiplier"]]), item["heat_cap_MW"], item["turbine_rating_MW"],
+            2400., .75)
+        factor = 1.07 ** -item["year"]
+        real += (8760 * 60 * float(net[0]) - 35000) * factor
+        simple += (8760 * 60 * float(carnot[0]) - 35000) * factor
+        annual.append(dict(item, r245fa_net_MW=float(net[0]), carnot_net_MW=float(carnot[0]),
+                           potential_MW=float(r["potential_MW"][0]), admitted_MW=float(r["admitted_MW"][0]),
+                           gross_MW=float(r["gross_MW"][0]), lift_MW=float(lift[0]),
+                           cooling_MW=float(r["cooling_MW"][0]), feed_MW=float(r["pump_MW"][0]),
+                           r245fa_npv_kUSD=real / 1000, carnot_npv_kUSD=simple / 1000))
+    mean_net = math.fsum(x["r245fa_net_MW"] for x in annual) / len(annual)
+    mean_simple = math.fsum(x["carnot_net_MW"] for x in annual) / len(annual)
+    return dict(mode="csv_schedule", rows=annual,
+                engine=f"CoolProp {CoolProp.__version__} HEOS R245fa",
+                elapsed_ms=round((time.perf_counter()-started)*1000, 2),
+                assumptions=dict(T_inj_C=65, depth_m=2400, pump_efficiency=.75, tariff_USD_MWh=60,
+                                 discount_rate=.07, hours_per_year=8760, annual_opex_USD=35000,
+                                 capex_USD=2000000, rate_basis="m_kgs is actual flow. Multiplier sets lift head."),
+                summary=dict(years=len(annual), r245fa_npv_kUSD=real/1000, carnot_npv_kUSD=simple/1000,
+                             mean_r245fa_net_MW=mean_net, mean_carnot_net_MW=mean_simple,
+                             mean_reduction_vs_carnot_pct=100*(1-mean_net/mean_simple) if mean_simple > 0 else None,
+                             npv_reduction_vs_carnot_pct=100*(1-real/simple) if simple > 0 else None))
+
+
+PLAN_PATTERNS = _plans.groupby("case").pattern.first().to_dict()
+
+
+def run_input_file(payload):
+    scenario = input_files.parse_upload(payload, {**PLAN_PATTERNS, 62: "2+2"})
+    if payload["format"] == "csv":
+        return compute_schedule(scenario)
+    case = scenario["case_id"]
+    requested = payload.get("run_operator", scenario.get("run_operator", False))
+    orc = compute_orc_sweep(scenario["orc"])
+    plan = operator = None
+    if case in PLAN_PATTERNS:
+        plan = compute_plan_verification(dict(case_id=case, **scenario.get("plan", {})))
+    if requested and case in (62, 675):
+        operator = compute_operator_probe(scenario)
+    summary = dict(case_id=case, peak_net_MWe=orc["peak_net_MWe"], reverses=orc["reverses"],
+                   reversal_drop_kW=orc["reversal_drop_kW"], plan_available=plan is not None,
+                   operator_requested=requested, operator_available=case in (62, 675),
+                   operator_ran=operator is not None, winner=plan["winner"] if plan else None,
+                   scope="Independent plant sweep, archived plan checks and reservoir probe.")
+    return dict(mode="json_scenario", parsed_input=scenario, orc=orc, plan=plan,
+                operator=operator, summary=summary)
+
+
 class GeoPCEHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(DOCS_DIR), **kwargs)
@@ -253,6 +323,11 @@ class GeoPCEHandler(SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self) -> None:
+        if self.path.split("?")[0] == "/api/samples":
+            try:
+                return self._send_json(get_samples())
+            except (OSError, ValueError, RuntimeError, KeyError):
+                return self._send_json({"error": "Restore docs/assets/samples and its manifest."}, 503)
         if self.path.split("?")[0] == "/api/health":
             self._send_json({
                 "status": "ok",
@@ -266,15 +341,20 @@ class GeoPCEHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         try:
+            route = self.path.split("?")[0]
+            upload = route == "/api/run-input-file"
             length = int(self.headers.get("Content-Length", "0"))
-            if not 0 <= length <= 16384:
+            if not 0 <= length <= (input_files.MAX_BODY if upload else 16384):
+                if upload:
+                    raise ValueError("Use one input file of at most 64 KiB.")
                 return self._send_json({"error": "Invalid request length"}, status=413)
             body = self.rfile.read(length) if length else b"{}"
-            params = json.loads(body.decode("utf-8") or "{}")
+            params = input_files.parse_json(body.decode("utf-8-sig"))
             if not isinstance(params, dict):
                 raise ValueError("Expected a JSON object")
-            route = self.path.split("?")[0]
-            if route == "/api/orc-simulate":
+            if upload:
+                self._send_json(run_input_file(params))
+            elif route == "/api/orc-simulate":
                 self._send_json(compute_orc_sweep(params))
             elif route == "/api/plan-verify":
                 self._send_json(compute_plan_verification(params))

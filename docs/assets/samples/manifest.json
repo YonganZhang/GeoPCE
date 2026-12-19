@@ -1,0 +1,62 @@
+[
+  {
+    "filename": "01_case0675_4p1_nominal.json",
+    "format": "json",
+    "title_en": "Four injectors, one producer",
+    "title_zh": "四注一采基准工况",
+    "description_en": "Check how much injected water reaches the producer over 20 years in case 0675.",
+    "description_zh": "查看 0675 号储层在 20 年内的注入、储存和采出流量。",
+    "regime_en": "Nominal injection",
+    "regime_zh": "基准注水"
+  },
+  {
+    "filename": "02_case0062_2p2_deep_split.json",
+    "format": "json",
+    "title_en": "Two producers at depth",
+    "title_zh": "深层双生产井分流",
+    "description_en": "Compare annual production at the two wells in case 0062. This case has no planning ledger.",
+    "description_zh": "比较 0062 号储层两口生产井的逐年流量。该储层没有规划记录。",
+    "regime_en": "Flow sharing",
+    "regime_zh": "井间分配"
+  },
+  {
+    "filename": "03_case0419_orc_reversal.json",
+    "format": "json",
+    "title_en": "Net power at 8 MWth",
+    "title_zh": "8 MWth 下的净电反转",
+    "description_en": "Locate the net power peak. In the separate case 0419 plan check, compare K = 0 with K = 3.",
+    "description_zh": "找到净电峰值。在独立的 0419 号储层方案核验中，比较 K = 0 与 K = 3 的选择。",
+    "regime_en": "Power reversal",
+    "regime_zh": "净电反转"
+  },
+  {
+    "filename": "04_case0839_thermal_intercept.json",
+    "format": "json",
+    "title_en": "Screen for thermal breakthrough",
+    "title_zh": "识别热突破风险",
+    "description_en": "Check which plan exceeds the temperature limit in case 0839 after three physical checks.",
+    "description_zh": "查看 0839 号储层经三次物理核验后，哪个方案的温降超出限值。",
+    "regime_en": "Thermal limit",
+    "regime_zh": "温降限值"
+  },
+  {
+    "filename": "05_codesign_12mw_turbine.json",
+    "format": "json",
+    "title_en": "Turbine and heat exchanger at 12 MWth",
+    "title_zh": "透平与换热器同步扩至 12 MWth",
+    "description_en": "Compare the smaller drop in net power with the 8 MWth sweep. The case 0419 ledger uses its original plant.",
+    "description_zh": "与 8 MWth 扫描比较净电反转降幅。0419 号储层的方案核验沿用原设备参数。",
+    "regime_en": "Joint expansion",
+    "regime_zh": "协同扩容"
+  },
+  {
+    "filename": "06_custom_20yr_schedule.csv",
+    "format": "csv",
+    "title_en": "A 20-year production schedule",
+    "title_zh": "20 年阶梯生产日程",
+    "description_en": "Edit annual wellhead temperature and total flow from the staged case 0859 replay. Recalculate plant cash flows with the demo lift curve.",
+    "description_zh": "编辑 0859 号储层分阶段回放的逐年井口温度与总流量，按演示举升曲线重算电站现金流。",
+    "regime_en": "Annual dispatch",
+    "regime_zh": "逐年调度"
+  }
+]

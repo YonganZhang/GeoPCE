@@ -181,7 +181,9 @@ print(f"12 MWth 机组净电出力: {res_12mw['cycle_MW'][0]:.3f} MWe (吸热 {r
 | `src/geopce/` | 定向水热耦合神经算子与无参数孔隙体积质量守恒投影模块 |
 | `scripts/ce/core/orc.py` | 独立 `CoolProp` `HEOS` R245fa 变工况滑压有机朗肯循环模块 |
 | `scripts/ce/verify_ce_source_data.py` | 洁净环境零硬编码源数据核验脚本（28 份 SHA-256 与 7,161 行推演重算） |
-| `scripts/ce/demo_server.py` | 本地 `L4` 实时物理计算后端（`/api/orc-simulate`、`/api/plan-verify`、`/api/operator-probe`） |
+| `scripts/ce/demo_server.py` | 本地 `L4` 实时物理计算后端（`/api/samples`、`/api/run-input-file`、`/api/orc-simulate`、`/api/plan-verify`、`/api/operator-probe`） |
+| `scripts/ce/input_files.py` | 标准化 `.json` 储层工况与 20 年 `.csv` 日程上传解析及校验引擎 |
+| `docs/assets/samples/` | 六套可下载/可上传的标准基准输入文件（`01`–`05` `.json` 场景 + `06` 二十年 `.csv` 生产日程） |
 | `scripts/ce/live_operator.py` | 经 SHA-256 校验的 `4,286 万`参数 `geopce_v31_seed7` EMA 神经算子与质量守恒推理模块 |
 | `code_ocean_capsule/` | 独立自包含复现胶囊（`bash code/run`，23/23 项核验全通过） |
 | `ce_source_data/` | 完整 `28` 份经 SHA-256 校验的 *Communications Engineering* 源数据归档 |

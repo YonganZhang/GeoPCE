@@ -211,6 +211,26 @@ def compute_plan_verify_bundle(orc_cases: dict) -> dict:
     }
 
 
+def export_inputs():
+    from demo_server import run_input_file
+    from input_files import samples
+
+    bundle = samples(OUT_JSON.parent / "samples")
+    results = {}
+    for entry in bundle["manifest"]:
+        name = entry["filename"]
+        result = run_input_file(dict(filename=name, format=entry["format"], content=bundle["files"][name]))
+        result["precomputed"] = True
+        # Exclude transient latency and avoid presenting archived results as live requests.
+        for key in ("orc", "plan", "operator", None):
+            part = result.get(key) if key else result
+            if part and "engine" in part:
+                part.pop("elapsed_ms", None)
+                part["engine"] = part["engine"].replace(" (live)", "").replace("live selection", "selection")
+        results[name] = result
+    return dict(bundle, results=results)
+
+
 def main() -> None:
     # 1. Table 1 dual-perspective strategies
     t1 = pd.read_csv(SRC / "table1_dual_perspective_with_ci.csv")
@@ -335,9 +355,12 @@ def main() -> None:
         "gate_configs": gate_configs,
         "plan_verify": plan_verify,
         "operator_probe_archive": VERIFIED_OPERATOR_ARCHIVE,
+        "sample_inputs": export_inputs(),
     }
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    tmp = OUT_JSON.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, indent=2, allow_nan=False), encoding="utf-8")
+    tmp.replace(OUT_JSON)
     print(f"Wrote {OUT_JSON} ({OUT_JSON.stat().st_size:,} bytes, {len(orc_cases)} ORC cases, {len(plan_verify['precomputed'])} plan-verify presets)")
 
 

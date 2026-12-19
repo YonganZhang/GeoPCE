@@ -181,7 +181,9 @@ Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely mo
 | `src/geopce/` | Directed thermo-hydraulic neural operator (`PCNO_Model_4D`) & pore-volume mass-conservation projection (`V_p`) |
 | `scripts/ce/core/orc.py` | Standalone `CoolProp` `HEOS` R245fa off-design sliding-pressure ORC solver |
 | `scripts/ce/verify_ce_source_data.py` | Clean-environment zero-hardcoded-path verifier (`28` SHA-256 files & `7,161` Eq. 9–10 rows) |
-| `scripts/ce/demo_server.py` | Live `L4` local inference server (`/api/orc-simulate`, `/api/plan-verify`, `/api/operator-probe`) |
+| `scripts/ce/demo_server.py` | Live `L4` local inference server (`/api/samples`, `/api/run-input-file`, `/api/orc-simulate`, `/api/plan-verify`, `/api/operator-probe`) |
+| `scripts/ce/input_files.py` | Standardized `.json` scenario & 20-year `.csv` schedule parser/validator powering the interactive file-upload workbench |
+| `docs/assets/samples/` | Six downloadable/uploadable benchmark input files (`01`–`05` `.json` scenarios + `06` 20-year `.csv` schedule) |
 | `scripts/ce/live_operator.py` | SHA-256 verified `42.86M` `geopce_v31_seed7` EMA neural-operator & pore-volume closure loader |
 | `code_ocean_capsule/` | Self-contained reproducibility capsule (`bash code/run`, `23/23` tests + offline smoke) |
 | `ce_source_data/` | Complete `28`-file SHA-256 checksummed *Communications Engineering* Source Data archive |

@@ -1,0 +1,17 @@
+{
+  "case_id": 419,
+  "pattern": "4+1",
+  "injection_multiplier": 1.0,
+  "pressure_perturbation_MPa": 0.0,
+  "orc": {
+    "T_prod_C": 164,
+    "m_nom_kgs": 25.5,
+    "turbine_rating_MW": 12,
+    "heat_cap_MW": 12
+  },
+  "plan": {
+    "envelope": "joint95",
+    "K": 7
+  },
+  "run_operator": false
+}

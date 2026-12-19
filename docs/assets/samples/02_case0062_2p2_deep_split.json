@@ -1,0 +1,13 @@
+{
+  "case_id": 62,
+  "pattern": "2+2",
+  "injection_multiplier": 1.0,
+  "pressure_perturbation_MPa": 0.0,
+  "orc": {
+    "T_prod_C": 174,
+    "m_nom_kgs": 26.3,
+    "turbine_rating_MW": 8,
+    "heat_cap_MW": 8
+  },
+  "run_operator": true
+}
