@@ -1515,7 +1515,7 @@ python3 scripts/ce/demo_server.py</code></pre>
       const wrap = $('figGallery');
       wrap.innerHTML = FIGURES.map((f, idx) => `
         <article class="fig-card" data-fig-idx="${idx}" tabindex="0" role="button">
-          <div class="fig-thumb"><img src="${f.src}" alt="${LANG === 'en' ? f.title_en : f.title_zh}" loading="lazy" /></div>
+          <div class="fig-thumb"><img src="${f.src}" alt="${LANG === 'en' ? f.title_en : f.title_zh}" /></div>
           <div class="fig-meta">
             <div class="fig-tag">${LANG === 'en' ? f.tag_en : f.tag_zh}</div>
             <h3>${LANG === 'en' ? f.title_en : f.title_zh}</h3>
