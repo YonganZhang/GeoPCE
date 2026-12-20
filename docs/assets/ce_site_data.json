@@ -56,8 +56,8 @@
     },
     {
       "id": "surr_feedback",
-      "name_en": "Surrogate-only feedback control",
-      "name_zh": "\u7eaf\u4ee3\u7406\u52a8\u6001\u53cd\u9988\u8c03\u63a7",
+      "name_en": "Rolling feedback control (surrogate)",
+      "name_zh": "\u6eda\u52a8\u53cd\u9988\u8c03\u63a7\uff08\u4ee3\u7406\u641c\u7d22\uff09",
       "surrogate_evals": 480,
       "physical_sims": 0,
       "wall_clock_s": 213.1,

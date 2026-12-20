@@ -134,11 +134,13 @@ Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely mo
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Preset multi-stage scheduling | 0 | 0 | 0 | 290 | `1.00×` (ref.) | 486 | 423 (`1.00×`) |
 | Surrogate-only static planning | 77 | 0 | 34 | 429 | `1.48×` (`+138`) | 577 (`1.19×`) | 601 |
-| Surrogate-only feedback control | 480 | 0 | 213 | 464 | `1.60×` (`+174`) | 609 (`1.25×`) | 604 |
+| Rolling feedback control (surrogate) | 480 | 0 | 213 | 464 | `1.60×` (`+174`) | 609 (`1.25×`) | 604 |
 | Surrogate-only open-loop planning | 480 | 0 | 213 | 466 | `1.61×` (`+176`) | 611 (`1.26×`) | 604 |
 | **Physics-verified planning (3 sims)** | **77** | **3** | **458** | **584** | **`2.01×` (`+293`)** | **728 (`1.50×`)** | **951 (`2.25×`)** |
 | **Physics-verified planning (7 sims)** | **77** | **7** | **1,024** | **594** | **`2.05×` (`+304`)** | **739 (`1.52×`)** | **981 (`2.32×`)** |
 | 77-plan static grid upper bound | 0 | 77 | 10,888 | 598 | `2.06×` (`+307`) | 742 (`1.53×`) | 995 (`2.35×`) |
+
+*Note: All surrogate-derived strategies share the 77-plan static pre-screening anchor (34 s); rolling feedback and open-loop add 213 s of planning-stage surrogate search (480 evaluations; rolling feedback additionally reads annual open-DARTS temperature states during execution).*
 
 <details>
 <summary>📈 Expand Mechanism Comparison: Mass Conservation Closure Across 28 Blind Formations (2,156 Plans)</summary>
@@ -216,4 +218,4 @@ Expanding zero-simulation surrogate search sixfold (`480` evaluations) barely mo
 
 ## 📜 License
 
-Code and verification scripts are released under the [MIT License](LICENSE). Benchmark artifacts and Source Data are released under **CC-BY-4.0**.
+Code and verification scripts are released under the [MIT License](LICENSE) (with upstream reservoir-stencil utilities in `src/geopce/physics.py` retaining their original GPL-3.0 attribution). Benchmark artifacts and Source Data are released under **CC-BY-4.0**.
